@@ -26,7 +26,7 @@ const STEP_MS = 220;
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 const ACCENTS: Record<Accent, string> = {
-  sky: "#38BDF8",
+  sky: "#7A92F0",
   emerald: "#34D399",
   amber: "#FBBF24",
   violet: "#A78BFA",
@@ -49,7 +49,7 @@ const FEATURES: FeatureItem[] = [
   {
     id: "ask-ai",
     accent: "sky",
-    eyebrow: "01 / 06 · AI EXAMINER",
+    eyebrow: "01 / 06 · AI examiner",
     title: "Ask AI — Mark-Scheme Precision",
     subtitle: "Line-by-line AQA/Edexcel grading and examiner trap alerts",
     description:
@@ -75,7 +75,7 @@ const FEATURES: FeatureItem[] = [
   {
     id: "exam-papers",
     accent: "emerald",
-    eyebrow: "02 / 06 · EXAM PAPERS",
+    eyebrow: "02 / 06 · Exam papers",
     title: "Exam Papers & Grade Predictor",
     subtitle: "Bespoke 1–20 question papers with live A*–U tracking",
     description:
@@ -101,7 +101,7 @@ const FEATURES: FeatureItem[] = [
   {
     id: "speed-blitz",
     accent: "amber",
-    eyebrow: "03 / 06 · SPEED BLITZ",
+    eyebrow: "03 / 06 · Speed blitz",
     title: "Speed Blitz — Recall Arcade",
     subtitle: "60s Sprint & 3-Lives Sudden Death across 300 questions",
     description:
@@ -126,7 +126,7 @@ const FEATURES: FeatureItem[] = [
   {
     id: "revision-chess",
     accent: "violet",
-    eyebrow: "04 / 06 · REVISION CHESS",
+    eyebrow: "04 / 06 · Revision chess",
     title: "Revision Chess",
     subtitle: "Answer-to-move A-Level chess with 3 lives and adaptive ELO bots",
     description:
@@ -152,7 +152,7 @@ const FEATURES: FeatureItem[] = [
   {
     id: "flashcards",
     accent: "cyan",
-    eyebrow: "05 / 06 · FLASHCARDS",
+    eyebrow: "05 / 06 · Flashcards",
     title: "Flashcards",
     subtitle: "Custom topic decks, AI card generation, and inline tutor explanations",
     description:
@@ -179,7 +179,7 @@ const FEATURES: FeatureItem[] = [
   {
     id: "required-practicals",
     accent: "rose",
-    eyebrow: "06 / 06 · PRACTICALS",
+    eyebrow: "06 / 06 · Required practicals",
     title: "Required Practicals",
     subtitle: "All 24 AQA Biology and Chemistry practicals with video walkthroughs, printable lab notebook, and AI help",
     description:
@@ -253,7 +253,7 @@ const styles = {
     overflow: "hidden",
     padding: "20px",
     borderRadius: "24px",
-    backgroundColor: "#0B0E15",
+    backgroundColor: "#0E1630",
     border: "1px solid rgba(255, 255, 255, 0.08)",
     boxShadow:
       "0 1px 0 rgba(255,255,255,0.04) inset, 0 2px 6px rgba(0,0,0,0.4), 0 18px 40px rgba(0,0,0,0.45), 0 48px 100px rgba(0,0,0,0.55)",
@@ -276,7 +276,7 @@ const styles = {
     padding: "0 12px",
     borderRadius: "999px",
     border: "1px solid rgba(255, 255, 255, 0.08)",
-    backgroundColor: "#0D1017",
+    backgroundColor: "#141E3D",
     fontSize: "10.5px",
     fontWeight: 600,
     letterSpacing: "0.16em",
@@ -290,7 +290,7 @@ const styles = {
     height: "32px",
     borderRadius: "10px",
     border: "1px solid rgba(255, 255, 255, 0.08)",
-    backgroundColor: "#0D1017",
+    backgroundColor: "#141E3D",
     color: "#8A94A8",
     fontSize: "13px",
   },
@@ -313,10 +313,10 @@ const styles = {
   },
   eyebrow: {
     margin: 0,
-    fontSize: "10.5px",
+    fontSize: "13px",
     fontWeight: 600,
-    letterSpacing: "0.16em",
-    textTransform: "uppercase",
+    letterSpacing: "0",
+    textTransform: "none",
   },
   headline: {
     margin: 0,
@@ -345,7 +345,7 @@ const styles = {
     padding: "9px 10px",
     borderRadius: "12px",
     border: "1px solid rgba(255, 255, 255, 0.08)",
-    backgroundColor: "#0D1017",
+    backgroundColor: "#141E3D",
     textAlign: "left",
     minWidth: 0,
   },
@@ -357,15 +357,15 @@ const styles = {
     padding: "0 20px",
     borderRadius: "12px",
     border: "1px solid rgba(255, 255, 255, 0.18)",
-    backgroundImage: "linear-gradient(180deg, #7DD3FC 0%, #38BDF8 55%, #22A8EA 100%)",
-    boxShadow: "0 1px 0 rgba(255,255,255,0.3) inset, 0 6px 20px rgba(56,189,248,0.22)",
-    color: "#04121D",
+    backgroundImage: "linear-gradient(180deg, #8DA2F5 0%, #5B7BF0 55%, #4A68D8 100%)",
+    boxShadow: "0 1px 0 rgba(255,255,255,0.3) inset, 0 6px 20px rgba(122,146,240,0.22)",
+    color: "#FFFFFF",
     fontSize: "13.5px",
     fontWeight: 600,
   },
   primaryHover: {
     filter: "brightness(1.07)",
-    boxShadow: "0 1px 0 rgba(255,255,255,0.3) inset, 0 8px 28px rgba(56,189,248,0.36)",
+    boxShadow: "0 1px 0 rgba(255,255,255,0.3) inset, 0 8px 28px rgba(122,146,240,0.36)",
   },
   launch: {
     backgroundImage: "linear-gradient(180deg, #6EE7B7 0%, #34D399 55%, #10B981 100%)",
@@ -450,7 +450,7 @@ function Pressable({ base, hover, buttonRef, disabled, children, ...rest }: Pres
         ...(hovered && !disabled ? hover : null),
         ...(pressed && !disabled ? { transform: "scale(0.97)" } : null),
         ...(disabled ? { opacity: 0.4, cursor: "not-allowed", boxShadow: "none" } : null),
-        ...(ring ? { outline: "2px solid #7DD3FC", outlineOffset: "2px" } : null),
+        ...(ring ? { outline: "2px solid #A9BAFF", outlineOffset: "2px" } : null),
       }}
     >
       {children}
@@ -687,7 +687,7 @@ export default function NameWelcomeModal({ onSave }: NameWelcomeModalProps) {
                 transition: "background-color 300ms ease",
               }}
             />
-            MOBIC AI
+            Mobic AI
           </span>
           <Pressable
             type="button"
@@ -725,9 +725,9 @@ export default function NameWelcomeModal({ onSave }: NameWelcomeModalProps) {
                       ...styles.eyebrow,
                       padding: "6px 11px",
                       borderRadius: "999px",
-                      border: "1px solid rgba(56, 189, 248, 0.26)",
-                      backgroundColor: "rgba(56, 189, 248, 0.08)",
-                      color: "#7DD3FC",
+                      border: "1px solid rgba(122, 146, 240, 0.26)",
+                      backgroundColor: "rgba(122, 146, 240, 0.08)",
+                      color: "#A9BAFF",
                     }}
                   >
                     AQA · Edexcel · A-Level STEM
@@ -767,7 +767,7 @@ export default function NameWelcomeModal({ onSave }: NameWelcomeModalProps) {
             >
               <div style={styles.scroll}>
                 <div style={{ margin: "auto 0", padding: "12px 0" }}>
-                  <p style={{ ...styles.eyebrow, color: "#7DD3FC" }}>Step 1 of 2 · Personalise</p>
+                  <p style={{ ...styles.eyebrow, color: "#A9BAFF" }}>Step 1 of 2 · Personalise</p>
                   <h2
                     id="mobic-welcome-title"
                     style={{ ...styles.headline, marginTop: "12px", fontSize: "26px" }}
@@ -799,14 +799,14 @@ export default function NameWelcomeModal({ onSave }: NameWelcomeModalProps) {
                       padding: "0 16px",
                       borderRadius: "14px",
                       border: `1px solid ${
-                        inputFocused ? "rgba(56, 189, 248, 0.7)" : "rgba(148, 163, 184, 0.18)"
+                        inputFocused ? "rgba(122, 146, 240, 0.7)" : "rgba(148, 163, 184, 0.18)"
                       }`,
-                      backgroundColor: "#070A10",
+                      backgroundColor: "#0B1226",
                       boxShadow: inputFocused
-                        ? "0 0 0 4px rgba(56, 189, 248, 0.14)"
+                        ? "0 0 0 4px rgba(122, 146, 240, 0.14)"
                         : "0 1px 2px rgba(0,0,0,0.4) inset",
                       color: "#F8FAFC",
-                      caretColor: "#38BDF8",
+                      caretColor: "#7A92F0",
                       fontFamily: "inherit",
                       fontSize: "16px",
                       outline: "none",
@@ -866,7 +866,7 @@ export default function NameWelcomeModal({ onSave }: NameWelcomeModalProps) {
                       ...styles.body,
                       marginTop: "14px",
                       marginBottom: "-10px",
-                      color: "#7DD3FC",
+                      color: "#A9BAFF",
                       fontWeight: 500,
                       overflowWrap: "anywhere",
                     }}
@@ -903,7 +903,7 @@ export default function NameWelcomeModal({ onSave }: NameWelcomeModalProps) {
                         padding: "6px 10px",
                         borderRadius: "999px",
                         border: "1px solid rgba(255, 255, 255, 0.08)",
-                        backgroundColor: "#0D1017",
+                        backgroundColor: "#141E3D",
                         color: "#C5CDDC",
                         fontSize: "11.5px",
                         fontWeight: 500,
@@ -931,7 +931,7 @@ export default function NameWelcomeModal({ onSave }: NameWelcomeModalProps) {
                           borderColor: active
                             ? `${itemAccent}66`
                             : "rgba(255, 255, 255, 0.08)",
-                          backgroundColor: active ? "#0D1017" : "#090B10",
+                          backgroundColor: active ? "#141E3D" : "#0B1226",
                           boxShadow: active ? `0 0 0 1px ${itemAccent}26 inset` : "none",
                           transition: `border-color 220ms ${EASE}, background-color 220ms ${EASE}, box-shadow 220ms ${EASE}`,
                         }}

@@ -3,10 +3,10 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body { background: #050505; color: #F4F4F5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+html, body { background: #0E1630; color: #F4F4F5; font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif; }
 ::selection { background: #0284C755; }
 *::-webkit-scrollbar { width: 8px; height: 8px; }
-*::-webkit-scrollbar-thumb { background: #1C1E24; border-radius: 8px; }
+*::-webkit-scrollbar-thumb { background: #3a3d5c; border-radius: 8px; }
 *::-webkit-scrollbar-track { background: transparent; }
 
 .md { font-size: .875rem; line-height: 1.65; color: #B4B7C0; overflow-wrap: anywhere; }
@@ -18,8 +18,39 @@ html, body { background: #050505; color: #F4F4F5; font-family: ui-sans-serif, sy
 .md ul { list-style: disc; }
 .md ol { list-style: decimal; }
 .md code { background: #12141A; border: 1px solid #1C1E24; border-radius: 4px; padding: .05em .35em; font-size: .85em; }
-.md pre { background: #12141A; border: 1px solid #1C1E24; border-radius: 8px; padding: .75rem; overflow-x: auto; }
+.md pre { background: #12141A; border: 1px solid #3a3d5c; border-radius: 8px; padding: .75rem; overflow-x: auto; }
 .md table { border-collapse: collapse; margin: .5em 0; }
 .md th, .md td { border: 1px solid #1C1E24; padding: .25rem .6rem; }
 .md .katex { font-size: 1.05em; color: #F4F4F5; }
 .md .katex-display { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; margin: .5em 0; }
+
+h1, h2, .font-display { font-family: var(--font-display), var(--font-body), sans-serif; letter-spacing: -0.02em; }
+::selection { background: #FFD84D88; color: #0E1630; }
+/* graph-paper grid, used behind the hero */
+.graph-paper {
+  background-image:
+    linear-gradient(to right, rgb(var(--m-primary-rgb) / 0.10) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--m-primary-rgb) / 0.10) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+@keyframes tick-draw { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+.tick-draw { stroke-dasharray: 40; animation: tick-draw .6s .35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .tick-draw { animation: none; } }
+/* Focus ring (WCAG 2.4.7 / 1.4.11): dark-blue on light surfaces (8:1), yellow on dark ones (13:1).
+   !important so it also beats the inline `outline: none` used by a few form fields. */
+:focus-visible:not([tabindex="-1"]) { outline: 3px solid #1E40AF !important; outline-offset: 2px !important; box-shadow: 0 0 0 2px #fff; }
+[data-theme="dark"] :focus-visible:not([tabindex="-1"]),
+[data-focus="dark"] :focus-visible:not([tabindex="-1"]),
+[data-mobic-welcome] :focus-visible { outline-color: #FFD84D !important; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* chunky "pressable" primary button */
+.btn-chunk {
+  background: rgb(var(--m-primary-rgb)); color: #fff; font-weight: 700; font-size: 15px;
+  padding: 12px 22px; border-radius: 14px; box-shadow: 0 4px 0 0 rgb(var(--m-primary-rgb) / 0.55);
+  filter: saturate(1.05); transition: transform .08s, box-shadow .08s, filter .15s;
+}
+.btn-chunk:hover { filter: brightness(1.08); }
+.btn-chunk:active { transform: translateY(4px); box-shadow: none; }

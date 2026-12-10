@@ -147,15 +147,15 @@ const BOARD_THEMES: Record<BoardThemeName, { light: string; dark: string }> = {
 };
 
 const C = {
-  bg: "#090B10",
-  panel: "#0D1017",
-  matte: "#11151E",
+  bg: "#0B1226",
+  panel: "#141E3D",
+  matte: "#141E3D",
   raised: "#171C27",
   border: "rgba(255,255,255,0.08)",
   borderStrong: "rgba(255,255,255,0.22)",
   text: "#F8FAFC",
   muted: "#94A3B8",
-  faint: "#64748B",
+  faint: "#8B9BB4",
   positive: "#8FBF9F",
   negative: "#E09090",
 };
@@ -1350,10 +1350,10 @@ function pieceBody(type: PieceSymbol, detail: string): ReactNode {
 
 function ChessPiece({ type, color, silhouette = false }: { type: PieceSymbol; color: Color; silhouette?: boolean }) {
   const white = color === "w";
-  const flat = white ? "#CBD5E1" : "#64748B";
+  const flat = white ? "#CBD5E1" : "#8B9BB4";
   const fill = silhouette ? flat : white ? "#F9F9F6" : "#3A3936";
   const stroke = silhouette ? flat : white ? "#33322E" : "#141413";
-  const detail = silhouette ? "#11151E" : white ? "#33322E" : "#D6D3C8";
+  const detail = silhouette ? "#141E3D" : white ? "#33322E" : "#D6D3C8";
   return (
     <svg
       viewBox="0 0 45 45"
@@ -1597,10 +1597,10 @@ function Board({
                   />
                 )}
                 {displayCol === 0 && (
-                  <span style={{ ...coordStyle, top: 3, left: 3, color: labelColor }}>{8 - r}</span>
+                  <span aria-hidden="true" style={{ ...coordStyle, top: 3, left: 3, color: labelColor }}>{8 - r}</span>
                 )}
                 {displayRow === 7 && (
-                  <span style={{ ...coordStyle, bottom: 2, right: 3, color: labelColor }}>{FILES[c]}</span>
+                  <span aria-hidden="true" style={{ ...coordStyle, bottom: 2, right: 3, color: labelColor }}>{FILES[c]}</span>
                 )}
                 {piece && (
                   <span
@@ -1710,12 +1710,13 @@ const buttonStyle: CSSProperties = {
 };
 
 const primaryButtonStyle: CSSProperties = {
-  padding: "12px 22px",
-  borderRadius: 8,
-  border: "1px solid #F8FAFC",
-  background: "#F8FAFC",
-  color: "#0B0E14",
-  fontSize: 14,
+  padding: "12px 24px",
+  borderRadius: 14,
+  border: "1px solid #4560D8",
+  background: "#4560D8",
+  color: "#FFFFFF",
+  boxShadow: "0 4px 0 0 #2C3F9E",
+  fontSize: 15,
   fontWeight: 700,
   cursor: "pointer",
 };
@@ -1763,8 +1764,8 @@ const GLOBAL_CSS = `
 .mc-range { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; cursor: pointer; margin: 0; }
 .mc-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.14); }
 .mc-range::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.14); }
-.mc-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; border: 3px solid #11151E; background: #F8FAFC; box-shadow: 0 0 0 1px rgba(255,255,255,0.3); }
-.mc-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; border: 3px solid #11151E; background: #F8FAFC; box-shadow: 0 0 0 1px rgba(255,255,255,0.3); }
+.mc-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; border: 3px solid #141E3D; background: #F8FAFC; box-shadow: 0 0 0 1px rgba(255,255,255,0.3); }
+.mc-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; border: 3px solid #141E3D; background: #F8FAFC; box-shadow: 0 0 0 1px rgba(255,255,255,0.3); }
 @keyframes mcFade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .mc-root * { animation: none !important; transition: none !important; } }
 `;

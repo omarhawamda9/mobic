@@ -11,8 +11,8 @@ export interface RequiredPracticalsProps {
   onClose?: () => void;
 }
 
-const C = { bg: "#090B10", panel: "#0D1017", line: "#1E2533", text: "#F8FAFC", mute: "#94A3B8" };
-const ACCENT: Record<Subject, string> = { Biology: "#38BDF8", Chemistry: "#34D399" };
+const C = { bg: "#0B1226", panel: "#141E3D", line: "#1F2A52", text: "#F8FAFC", mute: "#94A3B8" };
+const ACCENT: Record<Subject, string> = { Biology: "#7A92F0", Chemistry: "#34D399" };
 
 const card: React.CSSProperties = { background: C.panel, border: `1px solid ${C.line}`, borderRadius: 12, padding: 20, minWidth: 0 };
 const heading: React.CSSProperties = { margin: "0 0 12px", fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" };
@@ -152,9 +152,9 @@ function LabSheet({ practical, onClose }: { practical: RequiredPractical; onClos
 
   const css = `
     .mrp-overlay{position:fixed;inset:0;z-index:2147483000;overflow:auto;background:rgba(3,5,9,.82);padding:24px 12px;animation:mrp-fade .2s ease}
-    .mrp-sheet{max-width:794px;margin:0 auto;background:#fff;color:#0F172A;border-radius:6px;padding:24px 24px 40px 72px;font-family:ui-sans-serif,system-ui,sans-serif;
+    .mrp-sheet{max-width:794px;margin:0 auto;background:#fff;color:#0E1630;border-radius:6px;padding:24px 24px 40px 72px;font-family:ui-sans-serif,system-ui,sans-serif;
       background-image:linear-gradient(90deg,transparent 55px,#EF4444 55px,#EF4444 56px,transparent 56px);animation:mrp-rise .25s ease}
-    .mrp-lines{width:100%;box-sizing:border-box;border:0;outline:0;resize:none;overflow:hidden;padding:0;margin:0;color:#0F172A;font:15px/28px ui-sans-serif,system-ui,sans-serif;
+    .mrp-lines{width:100%;box-sizing:border-box;border:0;outline:0;resize:none;overflow:hidden;padding:0;margin:0;color:#0E1630;font:15px/28px ui-sans-serif,system-ui,sans-serif;
       background:repeating-linear-gradient(#fff 0,#fff 27px,#CBD5E1 27px,#CBD5E1 28px)}
     .mrp-print-text{display:none;white-space:pre-wrap;overflow-wrap:anywhere}
     @keyframes mrp-fade{from{opacity:0}}
@@ -178,10 +178,10 @@ function LabSheet({ practical, onClose }: { practical: RequiredPractical; onClos
           <span style={{ marginRight: "auto", fontSize: 12, color: saved ? "#475569" : "#B91C1C" }}>
             {saved ? "Saved on this device as you type" : "Could not save: print or copy your notes"}
           </span>
-          <button type="button" style={{ ...button, color: "#0F172A", borderColor: "#CBD5E1" }} onClick={() => window.print()}>Print Notes</button>
-          <button type="button" style={{ ...button, color: "#0F172A", borderColor: "#CBD5E1" }} onClick={onClose}>Close</button>
+          <button type="button" style={{ ...button, color: "#0E1630", borderColor: "#CBD5E1" }} onClick={() => window.print()}>Print Notes</button>
+          <button type="button" style={{ ...button, color: "#0E1630", borderColor: "#CBD5E1" }} onClick={onClose}>Close</button>
         </div>
-        <div style={{ borderBottom: "2px solid #0F172A", paddingBottom: 10, marginBottom: 12 }}>
+        <div style={{ borderBottom: "2px solid #0E1630", paddingBottom: 10, marginBottom: 12 }}>
           <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em" }}>{practical.code} · LAB NOTEBOOK</div>
           <div style={{ fontSize: 17, fontWeight: 600, marginTop: 4 }}>{practical.title}</div>
         </div>

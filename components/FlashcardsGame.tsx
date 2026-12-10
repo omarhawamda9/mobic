@@ -90,15 +90,15 @@ const STORAGE_KEY = "mobic_flashcard_decks_v1";
 const SUBJECTS: Subject[] = ["Biology", "Chemistry", "Mathematics"];
 
 const C = {
-  bg: "#090B10",
-  panel: "#0D1017",
-  panel2: "#11151E",
+  bg: "#0B1226",
+  panel: "#141E3D",
+  panel2: "#141E3D",
   panel3: "#151A25",
   line: "rgba(255,255,255,0.08)",
   line2: "rgba(255,255,255,0.14)",
   text: "#F8FAFC",
   muted: "#94A3B8",
-  dim: "#64748B",
+  dim: "#8B9BB4",
   green: "#7FB59A",
   greenInk: "#A9D3BF",
   red: "#C9868F",
@@ -106,9 +106,9 @@ const C = {
 };
 
 const SUBJECT_COLOR: Record<Subject, string> = {
-  Biology: "#7FB59A",
-  Chemistry: "#8FA8D4",
-  Mathematics: "#C9A55C",
+  Biology: "#34D399",
+  Chemistry: "#FBBF24",
+  Mathematics: "#38BDF8",
 };
 
 const THEMES: CardTheme[] = [
@@ -717,11 +717,11 @@ function Icon({ name, size = 15 }: { name: IconName; size?: number }) {
 
 function btn(variant: "primary" | "ghost" | "danger" | "green" | "red" = "ghost", extra?: React.CSSProperties): React.CSSProperties {
   const base: React.CSSProperties = {
-    border: "1px solid " + C.line,
-    borderRadius: 8,
-    padding: "8px 14px",
-    fontSize: 13,
-    fontWeight: 500,
+    border: "1px solid " + C.line2,
+    borderRadius: 12,
+    padding: "9px 15px",
+    fontSize: 13.5,
+    fontWeight: 600,
     cursor: "pointer",
     fontFamily: "inherit",
     display: "inline-flex",
@@ -734,7 +734,7 @@ function btn(variant: "primary" | "ghost" | "danger" | "green" | "red" = "ghost"
     letterSpacing: "-.005em",
   };
   if (variant === "primary") {
-    Object.assign(base, { background: C.text, color: C.bg, border: "1px solid " + C.text, fontWeight: 600 });
+    Object.assign(base, { background: "#4560D8", color: "#FFFFFF", border: "1px solid #4560D8", fontWeight: 700, boxShadow: "0 4px 0 0 #2C3F9E" });
   } else if (variant === "danger") {
     Object.assign(base, { background: "transparent", color: C.redInk, border: "1px solid rgba(201,134,143,.28)" });
   } else if (variant === "green") {
@@ -972,6 +972,14 @@ function FlipCard({
       <div
         onClick={onFlip}
         role="button"
+        tabIndex={0}
+        aria-pressed={flipped}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onFlip();
+          }
+        }}
         aria-label="Flip flashcard"
         style={{
           position: "relative",
@@ -1003,29 +1011,29 @@ function TutorAvatar() {
         borderRadius: 14,
         overflow: "hidden",
         border: "1px solid " + C.line2,
-        background: "#171D2A",
+        background: "#1A2650",
         boxSizing: "border-box",
       }}
       aria-label="AI tutor"
       role="img"
     >
       <svg width="68" height="68" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style={{ display: "block" }}>
-        <rect width="64" height="64" fill="#171D2A" />
+        <rect width="64" height="64" fill="#1A2650" />
 
         {/* navy V-neck jumper, cropped at the chest */}
         <path d="M3 64 C3 52 17 46 32 46 C47 46 61 52 61 64 Z" fill="#1E3A8A" />
-        <path d="M3 64 C3 58 6 54.5 10 52 L10 64 Z" fill="#172554" />
-        <path d="M61 64 C61 58 58 54.5 54 52 L54 64 Z" fill="#172554" />
+        <path d="M3 64 C3 58 6 54.5 10 52 L10 64 Z" fill="#1E2D6B" />
+        <path d="M61 64 C61 58 58 54.5 54 52 L54 64 Z" fill="#1E2D6B" />
 
         {/* neck */}
         <path d="M26.5 36 H37.5 V47 Q32 50 26.5 47 Z" fill="#D2A37E" />
 
         {/* sky-blue shirt visible through the V */}
-        <polygon points="22.5,46 32,60.5 41.5,46 32,49.5" fill="#38BDF8" />
+        <polygon points="22.5,46 32,60.5 41.5,46 32,49.5" fill="#7A92F0" />
 
         {/* collar points */}
-        <polygon points="20.5,44.5 32,56 26,59 17.5,49" fill="#7DD3FC" />
-        <polygon points="43.5,44.5 32,56 38,59 46.5,49" fill="#7DD3FC" />
+        <polygon points="20.5,44.5 32,56 26,59 17.5,49" fill="#A9BAFF" />
+        <polygon points="43.5,44.5 32,56 38,59 46.5,49" fill="#A9BAFF" />
 
         {/* ears */}
         <circle cx="18.2" cy="29" r="3.2" fill="#C6926B" />
@@ -1040,9 +1048,9 @@ function TutorAvatar() {
         {/* short tight curly hair: cap + sculpted curl edge */}
         <path
           d="M17.6 27.5 C15 16 21.5 6.6 32 6.6 C42.5 6.6 49 16 46.4 27.5 C46 23 44.2 19.4 41.2 17.6 C37 19.6 27 19.6 22.8 17.6 C19.8 19.4 18 23 17.6 27.5 Z"
-          fill="#18181B"
+          fill="#141E3D"
         />
-        <g fill="#18181B">
+        <g fill="#141E3D">
           <circle cx="22.6" cy="18.2" r="2.7" />
           <circle cx="27.2" cy="19" r="2.7" />
           <circle cx="32" cy="19.2" r="2.7" />
@@ -1059,11 +1067,11 @@ function TutorAvatar() {
         </g>
 
         {/* matte-black rounded rectangular sunglasses */}
-        <rect x="18.2" y="26" width="2.6" height="1.5" rx="0.7" fill="#090B10" />
-        <rect x="43.2" y="26" width="2.6" height="1.5" rx="0.7" fill="#090B10" />
-        <rect x="20.2" y="24.4" width="11" height="7.6" rx="2.6" fill="#090B10" />
-        <rect x="32.8" y="24.4" width="11" height="7.6" rx="2.6" fill="#090B10" />
-        <rect x="30.6" y="26.4" width="2.8" height="1.7" rx="0.8" fill="#090B10" />
+        <rect x="18.2" y="26" width="2.6" height="1.5" rx="0.7" fill="#0B1226" />
+        <rect x="43.2" y="26" width="2.6" height="1.5" rx="0.7" fill="#0B1226" />
+        <rect x="20.2" y="24.4" width="11" height="7.6" rx="2.6" fill="#0B1226" />
+        <rect x="32.8" y="24.4" width="11" height="7.6" rx="2.6" fill="#0B1226" />
+        <rect x="30.6" y="26.4" width="2.8" height="1.7" rx="0.8" fill="#0B1226" />
 
         {/* calm closed lips, no nose */}
         <path d="M28.6 37.2 Q32 38.6 35.4 37.2 Q32 39.6 28.6 37.2 Z" fill="#9F6B53" />
@@ -2249,9 +2257,10 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
         @keyframes mfcDots { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
         .mfc-btn { transition: background-color .15s ease, border-color .15s ease, filter .15s ease; }
         .mfc-btn:hover:not(:disabled) { filter: brightness(1.12); border-color: rgba(255,255,255,0.2); }
+        .mfc-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: none !important; }
         .mfc-btn:disabled { cursor: not-allowed; }
         .mfc-input:focus { border-color: rgba(255,255,255,0.28) !important; }
-        .mfc-input::placeholder { color: #4B5568; }
+        .mfc-input::placeholder { color: #8B9BB4; }
         .mfc-math .katex-display { margin: .6em 0; overflow-x: auto; overflow-y: hidden; }
         .mfc-math .katex { font-size: 1.08em; }
         .mfc-math .katex-error { color: inherit !important; }
