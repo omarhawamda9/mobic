@@ -1,0 +1,447 @@
+[
+ {
+  "id": "cs-01",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.1.1 Structure and function of the processor",
+  "marks": 2,
+  "question": "State the purpose of the program counter (PC) in the fetch-decode-execute cycle. [2 marks]",
+  "modelAnswer": "The PC holds the address of the next instruction to be fetched, and it is incremented after each fetch (or changed by a branch).",
+  "markScheme": [
+   "Holds the **address of the next instruction** to be fetched / executed (1).",
+   "Incremented after each instruction is fetched / updated by a jump or branch (1)."
+  ]
+ },
+ {
+  "id": "cs-02",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.1.1 Structure and function of the processor",
+  "marks": 4,
+  "question": "Describe the fetch stage of the fetch-decode-execute cycle. [4 marks]",
+  "modelAnswer": "The address in the PC is copied to the MAR. The instruction at that address is fetched from memory along the data bus into the MDR, then copied into the CIR. The PC is then incremented to point at the next instruction.",
+  "markScheme": [
+   "Address in the **program counter** is copied to the **memory address register** (1).",
+   "The instruction is fetched from that memory address (via the address / data bus) (1).",
+   "The instruction is placed in the **memory data register** and then copied to the **current instruction register** (1).",
+   "The program counter is **incremented** (1)."
+  ]
+ },
+ {
+  "id": "cs-03",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.1.1 Structure and function of the processor",
+  "marks": 3,
+  "question": "State three factors that affect the performance of a CPU. [3 marks]",
+  "modelAnswer": "Clock speed, number of cores and cache size.",
+  "markScheme": [
+   "Clock speed (1).",
+   "Number of cores (1).",
+   "Cache size (1). (Accept word size / bus width / pipelining.)"
+  ]
+ },
+ {
+  "id": "cs-04",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.2.4 Types of programming language",
+  "marks": 2,
+  "question": "Distinguish between a compiler and an interpreter. [2 marks]",
+  "modelAnswer": "A compiler translates the whole source program into machine code before it is run. An interpreter translates and executes the program one line at a time.",
+  "markScheme": [
+   "Compiler translates the **whole program** into machine code / object code before it is executed (1).",
+   "Interpreter translates and executes **one statement / line at a time** (1)."
+  ]
+ },
+ {
+  "id": "cs-05",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.2.1 Systems software",
+  "marks": 3,
+  "question": "Describe three functions of an operating system. [3 marks]",
+  "modelAnswer": "Memory management, scheduling of processes, and file management.",
+  "markScheme": [
+   "Any three from: **memory management**; **process scheduling** / managing multitasking; **file management**; **device management** using drivers; providing a **user interface**; **security** and user accounts (1 each)."
+  ]
+ },
+ {
+  "id": "cs-06",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.2.2 Applications generation",
+  "marks": 2,
+  "question": "Describe one advantage and one disadvantage to a business of using open source software. [2 marks]",
+  "modelAnswer": "Advantage: the source code can be modified to meet the business's needs, and it is usually free. Disadvantage: there may be no formal support or guarantee that it works.",
+  "markScheme": [
+   "Advantage: free to obtain / source code can be **modified** to suit the business (1).",
+   "Disadvantage: little or no **formal support** / may contain bugs or security holes with no guarantee (1)."
+  ]
+ },
+ {
+  "id": "cs-07",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.3.3 Networks",
+  "marks": 3,
+  "question": "State three differences between a local area network (LAN) and a wide area network (WAN). [3 marks]",
+  "modelAnswer": "A LAN covers a small geographical area while a WAN covers a large one. A LAN is usually owned and managed by one organisation while a WAN typically uses infrastructure leased from telecoms providers. A LAN usually has a higher data transfer speed.",
+  "markScheme": [
+   "LAN covers a **small area** / one site; WAN covers a **large area** / many sites (1).",
+   "LAN is owned and maintained by one organisation; WAN uses **third-party / leased** infrastructure (1).",
+   "LAN is typically **faster** / lower latency than a WAN (1)."
+  ]
+ },
+ {
+  "id": "cs-08",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.3.2 Databases",
+  "marks": 3,
+  "question": "A database table `Student` has the fields `StudentID`, `Name`, `Year` and `Grade`. Write an SQL statement to display the names of all students in Year 13 who have a grade of 'A', in alphabetical order. [3 marks]",
+  "modelAnswer": "```sql\nSELECT Name\nFROM Student\nWHERE Year = 13 AND Grade = 'A'\nORDER BY Name;\n```",
+  "markScheme": [
+   "`SELECT Name FROM Student` (1).",
+   "`WHERE Year = 13 AND Grade = 'A'` with both conditions joined by `AND` (1).",
+   "`ORDER BY Name` (1)."
+  ]
+ },
+ {
+  "id": "cs-09",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.3.3 Networks",
+  "marks": 2,
+  "question": "Describe the role of a router in a network. [2 marks]",
+  "modelAnswer": "A router forwards data packets between networks, using the destination IP address and its routing table to choose the next hop.",
+  "markScheme": [
+   "Forwards / directs **packets** between different networks (1).",
+   "Uses the **destination IP address** and a **routing table** to decide where to send them (1)."
+  ]
+ },
+ {
+  "id": "cs-10",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.3.1 Compression, encryption and hashing",
+  "marks": 4,
+  "question": "Explain the difference between lossy and lossless compression. Give one situation where each is suitable. [4 marks]",
+  "modelAnswer": "Lossy compression permanently removes data so the original cannot be restored; it is suitable for streaming music or photographs where small quality loss is acceptable. Lossless compression lets the original be rebuilt exactly; it is suitable for text documents or program files.",
+  "markScheme": [
+   "Lossy: some data is **permanently removed** so the original cannot be recreated (1).",
+   "Suitable for e.g. photographs (JPEG) / streamed audio or video where a small loss of quality is acceptable (1).",
+   "Lossless: the original data can be **rebuilt exactly** (1).",
+   "Suitable for e.g. text, program files or medical images where every bit must be kept (1)."
+  ]
+ },
+ {
+  "id": "cs-11",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.4.1 Data types",
+  "marks": 3,
+  "question": "Convert the 8-bit binary number $10110110$ to (a) denary [1 mark] and (b) hexadecimal [2 marks]. [3 marks]",
+  "modelAnswer": "(a) $128+32+16+4+2=182$. (b) The nibbles are $1011=\\mathrm{B}$ and $0110=6$, so $\\mathrm{B6}$.",
+  "markScheme": [
+   "(a) $182$ (1).",
+   "(b) $\\mathrm{B}$ for the upper nibble $1011$ (1).",
+   "$6$ for the lower nibble $0110$ (1)."
+  ]
+ },
+ {
+  "id": "cs-12",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.4.1 Data types",
+  "marks": 3,
+  "question": "Represent the denary number $-45$ as an 8-bit two's complement binary number. [3 marks]",
+  "modelAnswer": "$45=00101101$. Inverting the bits gives $11010010$. Adding $1$ gives $11010011$.",
+  "markScheme": [
+   "$+45$ is $00101101$ (1).",
+   "Invert all the bits: $11010010$ (1).",
+   "Add $1$: $11010011$ (1)."
+  ]
+ },
+ {
+  "id": "cs-13",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.4.2 Data structures",
+  "marks": 3,
+  "question": "An empty stack has the values $5$, $8$ and $2$ pushed onto it in that order. Two items are then popped and the value $9$ is pushed. State the contents of the stack, from bottom to top. [3 marks]",
+  "modelAnswer": "After the three pushes the stack is $5,8,2$. Two pops remove $2$ then $8$, leaving $5$. Pushing $9$ gives $5,9$ from bottom to top.",
+  "markScheme": [
+   "Two pops remove $2$ then $8$ (last in, first out) (1).",
+   "$9$ is pushed on top of $5$ (1).",
+   "Final contents bottom to top: $5, 9$ (1)."
+  ]
+ },
+ {
+  "id": "cs-14",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "2.3.1 Algorithms",
+  "marks": 4,
+  "question": "The sorted list $[3, 8, 12, 19, 25, 31, 40]$ is searched for the value $31$ using a binary search. Describe the steps taken. [4 marks]",
+  "modelAnswer": "The middle item (index 3) is $19$. As $31>19$ the lower half is discarded. The middle of the remaining items (index 5) is $31$, so it is found after two comparisons.",
+  "markScheme": [
+   "Middle value is $19$ (index 3) (1).",
+   "$31>19$ so the lower half is discarded (1).",
+   "The middle of the remaining items is $31$ (index 5) (1).",
+   "Found after **two** comparisons (1)."
+  ]
+ },
+ {
+  "id": "cs-15",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "2.1.1 Thinking abstractly",
+  "marks": 3,
+  "question": "Explain what is meant by abstraction and give one example. [3 marks]",
+  "modelAnswer": "Abstraction is removing unnecessary detail so only the essential features of a problem are represented. For example, a tube map shows stations and connections but not the real distances or geography.",
+  "markScheme": [
+   "Removing / hiding **unnecessary detail** (1).",
+   "So that the focus is on the **essential** features of the problem (1).",
+   "A suitable example, e.g. a tube map / a class modelling only needed attributes (1)."
+  ]
+ },
+ {
+  "id": "cs-16",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "2.3.1 Algorithms",
+  "marks": 4,
+  "question": "Trace the following algorithm and state its output. [4 marks]\n\n```\nx = 1\ntotal = 0\nwhile x <= 4\n    total = total + x * x\n    x = x + 1\nendwhile\nprint(total)\n```",
+  "modelAnswer": "The loop runs for $x=1,2,3,4$. The value of `total` becomes $1$, $5$, $14$, $30$. The output is $30$.",
+  "markScheme": [
+   "The loop runs four times for $x=1$ to $4$ (1).",
+   "`total` values after each pass: $1$, $5$, $14$ (1).",
+   "Final value $30$ (1).",
+   "Output is $30$, printed once after the loop ends (1)."
+  ]
+ },
+ {
+  "id": "cs-17",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "2.2.1 Programming techniques",
+  "marks": 4,
+  "question": "Write a function in pseudocode or Python that takes a list of integers and returns the largest value, without using a built-in maximum function. [4 marks]",
+  "modelAnswer": "```python\ndef largest(numbers):\n    biggest = numbers[0]\n    for n in numbers:\n        if n > biggest:\n            biggest = n\n    return biggest\n```",
+  "markScheme": [
+   "Initialises a variable to the **first element** (or a very small number) (1).",
+   "Iterates through **every** item in the list (1).",
+   "Compares each item and **updates** the variable when a larger one is found (1).",
+   "**Returns** the variable after the loop (1)."
+  ]
+ },
+ {
+  "id": "cs-18",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "2.3.1 Algorithms",
+  "marks": 4,
+  "question": "State the worst-case time complexity (Big O) of (a) a linear search, (b) a binary search and (c) a bubble sort, and explain why a binary search is quicker than a linear search on a large sorted list. [4 marks]",
+  "modelAnswer": "(a) $O(n)$. (b) $O(\\log n)$. (c) $O(n^2)$. A binary search halves the number of items left to search on every comparison.",
+  "markScheme": [
+   "Linear search $O(n)$ (1).",
+   "Binary search $O(\\log n)$ (1).",
+   "Bubble sort $O(n^2)$ (1).",
+   "Binary search **halves the search space** each comparison, so far fewer comparisons are needed (1)."
+  ]
+ },
+ {
+  "id": "cs-19",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "2.2.1 Programming techniques",
+  "marks": 4,
+  "question": "The recursive function `factorial(n)` returns $1$ if $n \\le 1$, otherwise it returns `n * factorial(n - 1)`. Describe what happens to the call stack when `factorial(3)` is called. [4 marks]",
+  "modelAnswer": "The base case is $n\\le1$. The calls `factorial(3)`, `factorial(2)` and `factorial(1)` are pushed onto the stack. `factorial(1)` returns $1$ and is popped. `factorial(2)` returns $2$ and `factorial(3)` returns $6$ as the frames are popped.",
+  "markScheme": [
+   "Base case: $n\\le1$ returns $1$ (1).",
+   "`factorial(3)`, `factorial(2)` and `factorial(1)` are each **pushed** as stack frames (1).",
+   "`factorial(1)` returns $1$ and its frame is popped (1).",
+   "The results $2$ then $6$ are returned as the remaining frames are popped (1)."
+  ]
+ },
+ {
+  "id": "cs-20",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "2.3.1 Algorithms",
+  "marks": 3,
+  "question": "The list $[5, 2, 9, 1]$ is sorted using a bubble sort. Show the state of the list after the first pass. [3 marks]",
+  "modelAnswer": "Comparing $5$ and $2$: swap, giving $[2,5,9,1]$. Comparing $5$ and $9$: no swap. Comparing $9$ and $1$: swap, giving $[2,5,1,9]$.",
+  "markScheme": [
+   "$5$ and $2$ are swapped (1).",
+   "$5$ and $9$ are not swapped (1).",
+   "$9$ and $1$ are swapped: final list $[2, 5, 1, 9]$ (1)."
+  ]
+ },
+ {
+  "id": "cs-21",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "1.4.2 Data structures",
+  "marks": 3,
+  "question": "Describe the difference between a stack and a queue. [3 marks]",
+  "modelAnswer": "A stack is last in, first out (LIFO) and items are added and removed from the same end. A queue is first in, first out (FIFO) and items are added at the back and removed from the front.",
+  "markScheme": [
+   "Stack is **LIFO** / last in first out (1).",
+   "Queue is **FIFO** / first in first out (1).",
+   "Stack uses one end for push and pop; queue adds at the rear and removes from the front (1)."
+  ]
+ },
+ {
+  "id": "cs-22",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "2.2.1 Programming techniques",
+  "marks": 4,
+  "question": "Describe what is meant by (a) encapsulation and (b) inheritance in object-oriented programming. [4 marks]",
+  "modelAnswer": "(a) Encapsulation bundles data and the methods that act on it in a class and restricts direct access to the data, for example with private attributes and getters/setters. (b) Inheritance lets a child class acquire the attributes and methods of a parent class so that code is reused and extended.",
+  "markScheme": [
+   "Encapsulation: data and methods are bundled together in a **class** (1).",
+   "Direct access to attributes is restricted (**private**), accessed via methods (1).",
+   "Inheritance: a **child / subclass** acquires the attributes and methods of a **parent / superclass** (1).",
+   "The child can reuse, extend or override them (1)."
+  ]
+ },
+ {
+  "id": "cs-23",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "1.5.1 Computing related legislation",
+  "marks": 3,
+  "question": "State three offences that the Computer Misuse Act 1990 makes illegal. [3 marks]",
+  "modelAnswer": "Unauthorised access to computer material; unauthorised access with intent to commit or facilitate further offences; unauthorised modification of computer material.",
+  "markScheme": [
+   "Unauthorised **access** to computer material (1).",
+   "Unauthorised access **with intent** to commit further offences (1).",
+   "Unauthorised **modification** of computer material (e.g. spreading malware) (1)."
+  ]
+ },
+ {
+  "id": "cs-24",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.4.3 Boolean algebra",
+  "marks": 4,
+  "question": "A security light $Q$ is switched on when sensors $A$ and $B$ are both active, or when the master switch $C$ is off. (a) Write a Boolean expression for $Q$. [3 marks] (b) State the value of $Q$ when $A=1$, $B=0$ and $C=1$. [1 mark]",
+  "modelAnswer": "(a) $Q=(A\\land B)\\lor\\lnot C$. (b) $(1\\land0)\\lor\\lnot1=0\\lor0=0$.",
+  "markScheme": [
+   "$A\\land B$ (1).",
+   "$\\lnot C$ (1).",
+   "The two parts joined by $\\lor$ (OR): $Q=(A\\land B)\\lor\\lnot C$ (1).",
+   "(b) $Q=0$ (1)."
+  ]
+ },
+ {
+  "id": "cs-25",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "2.3.1 Algorithms",
+  "marks": 3,
+  "question": "Describe how a binary search finds an item in a sorted list. [3 marks]",
+  "modelAnswer": "Compare the middle item with the target. If it matches, stop. Otherwise discard the half that cannot contain the target and repeat on the remaining half until the item is found or no items remain.",
+  "markScheme": [
+   "Compare the **middle item** with the target (1).",
+   "**Discard half** of the list that cannot contain the target (1).",
+   "**Repeat** on the remaining half until found or the list is empty (1)."
+  ]
+ },
+ {
+  "id": "cs-26",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.4.1 Data types",
+  "marks": 2,
+  "question": "Convert the denary number 45 into 8-bit binary. [2 marks]",
+  "modelAnswer": "45 = 32 + 8 + 4 + 1, which is 00101101.",
+  "markScheme": [
+   "Correct method, such as repeated division by 2 or place values 32 + 8 + 4 + 1 (1).",
+   "**00101101** (1)."
+  ]
+ },
+ {
+  "id": "cs-27",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.1.1 Structure and function of the processor",
+  "marks": 2,
+  "question": "Explain the purpose of cache memory in a CPU. [2 marks]",
+  "modelAnswer": "Cache stores frequently or recently used data and instructions close to the CPU. It is faster to access than RAM, so the CPU spends less time waiting.",
+  "markScheme": [
+   "Stores **frequently / recently used** data or instructions (1).",
+   "It is **faster than RAM**, so the processor waits less (1)."
+  ]
+ },
+ {
+  "id": "cs-28",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.3.3 Networks",
+  "marks": 1,
+  "question": "State what is meant by a network protocol. [1 mark]",
+  "modelAnswer": "A set of rules that governs how devices communicate.",
+  "markScheme": [
+   "A **set of rules** for how devices communicate / transmit data (1)."
+  ]
+ },
+ {
+  "id": "cs-29",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "2.2.1 Programming techniques",
+  "marks": 2,
+  "question": "Explain the difference between a local variable and a global variable. [2 marks]",
+  "modelAnswer": "A local variable is declared inside a subroutine and can only be used there. A global variable is declared outside subroutines and can be used anywhere in the program.",
+  "markScheme": [
+   "**Local**: can only be accessed within the subroutine where it is declared (1).",
+   "**Global**: can be accessed from anywhere in the program (1)."
+  ]
+ },
+ {
+  "id": "cs-30",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "2.3.1 Algorithms",
+  "marks": 3,
+  "question": "Describe how a bubble sort works. [3 marks]",
+  "modelAnswer": "Compare each pair of adjacent items and swap them if they are in the wrong order. Repeat passes through the list until a complete pass makes no swaps.",
+  "markScheme": [
+   "Compare **adjacent** items (1).",
+   "**Swap** them if they are in the wrong order (1).",
+   "**Repeat passes** until no swaps are made (1)."
+  ]
+ },
+ {
+  "id": "cs-31",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "1.4.2 Data structures",
+  "marks": 3,
+  "question": "Explain why looking up an item in a hash table is usually faster than a linear search. [3 marks]",
+  "modelAnswer": "A hash function turns the key directly into a position, so the item can be found without checking each item in turn. On average the time taken does not grow with the number of items.",
+  "markScheme": [
+   "A **hash function** is applied to the key to give its position (1).",
+   "The item is found **directly** without searching through the other items (1).",
+   "Time taken is (on average) **constant**, not proportional to the list size (1)."
+  ]
+ },
+ {
+  "id": "cs-32",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "1.3.2 Databases",
+  "marks": 2,
+  "question": "Give two reasons why a database designer would normalise a database. [2 marks]",
+  "modelAnswer": "Normalising reduces duplicated data and keeps the data consistent, because each fact is stored in one place only.",
+  "markScheme": [
+   "Reduces **redundancy / duplicated data** (1).",
+   "Improves **integrity / consistency**, avoiding update anomalies (1)."
+  ]
+ }
+]

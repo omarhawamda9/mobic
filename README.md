@@ -14,3 +14,4 @@
 ## Connect
 - **Live App:** [mobicai.vercel.app](https://mobicai.vercel.app)
 - **Founder:** Omar Hawamda — [LinkedIn](https://www.linkedin.com/in/omarhawamda/) · [GitHub](https://github.com/omarhawamda9)
+- **Also developed by:** Samuel Martin — [GitHub](https://github.com/S-MartinDev)

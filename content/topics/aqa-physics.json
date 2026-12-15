@@ -1,0 +1,428 @@
+[
+ {
+  "id": "3-1-1-use-of-si-units-and-their-prefixes",
+  "code": "3.1.1",
+  "name": "3.1.1 Use of SI units and their prefixes",
+  "unit": "3.1 Measurements and their errors",
+  "year": 12,
+  "keywords": [
+   "si unit",
+   "base unit",
+   "prefix",
+   "unit of",
+   "dimension",
+   "kilo",
+   "nano"
+  ],
+  "aliases": [
+   "Measurements and errors"
+  ]
+ },
+ {
+  "id": "3-1-2-limitation-of-physical-measurements",
+  "code": "3.1.2",
+  "name": "3.1.2 Limitation of physical measurements",
+  "unit": "3.1 Measurements and their errors",
+  "year": 12,
+  "keywords": [
+   "uncertainty",
+   "error",
+   "precision",
+   "accuracy",
+   "random error",
+   "systematic",
+   "resolution",
+   "percentage uncertainty",
+   "repeat"
+  ],
+  "aliases": [
+   "Measurements and errors"
+  ]
+ },
+ {
+  "id": "3-1-3-estimation-of-physical-quantities",
+  "code": "3.1.3",
+  "name": "3.1.3 Estimation of physical quantities",
+  "unit": "3.1 Measurements and their errors",
+  "year": 12,
+  "keywords": [
+   "estimate",
+   "order of magnitude",
+   "approximate"
+  ],
+  "aliases": [
+   "Measurements and errors"
+  ]
+ },
+ {
+  "id": "3-2-1-particles",
+  "code": "3.2.1",
+  "name": "3.2.1 Particles",
+  "unit": "3.2 Particles and radiation",
+  "year": 12,
+  "keywords": [
+   "quark",
+   "lepton",
+   "hadron",
+   "baryon",
+   "meson",
+   "antiparticle",
+   "conservation of",
+   "proton",
+   "neutron",
+   "nucleus",
+   "specific charge",
+   "strong nuclear",
+   "beta",
+   "neutrino",
+   "pion",
+   "kaon",
+   "annihilation",
+   "pair production"
+  ],
+  "aliases": [
+   "Particles and radiation"
+  ]
+ },
+ {
+  "id": "3-2-2-electromagnetic-radiation-and-quantum-phenomena",
+  "code": "3.2.2",
+  "name": "3.2.2 Electromagnetic radiation and quantum phenomena",
+  "unit": "3.2 Particles and radiation",
+  "year": 12,
+  "keywords": [
+   "photoelectric",
+   "work function",
+   "photon",
+   "threshold frequency",
+   "de broglie",
+   "wave-particle",
+   "energy level",
+   "excitation",
+   "ionisation energy",
+   "line spectra",
+   "electron diffraction",
+   "planck",
+   "stopping potential"
+  ],
+  "aliases": [
+   "Particles and radiation"
+  ]
+ },
+ {
+  "id": "3-3-1-progressive-and-stationary-waves",
+  "code": "3.3.1",
+  "name": "3.3.1 Progressive and stationary waves",
+  "unit": "3.3 Waves",
+  "year": 12,
+  "keywords": [
+   "wavelength",
+   "frequency",
+   "wave speed",
+   "stationary wave",
+   "node",
+   "antinode",
+   "superposition",
+   "polaris",
+   "transverse",
+   "longitudinal",
+   "phase",
+   "oscillation",
+   "harmonic"
+  ],
+  "aliases": [
+   "Waves"
+  ]
+ },
+ {
+  "id": "3-3-2-refraction-diffraction-and-interference",
+  "code": "3.3.2",
+  "name": "3.3.2 Refraction, diffraction and interference",
+  "unit": "3.3 Waves",
+  "year": 12,
+  "keywords": [
+   "refraction",
+   "refractive index",
+   "critical angle",
+   "total internal",
+   "diffraction",
+   "grating",
+   "double slit",
+   "young",
+   "interference",
+   "path difference",
+   "coheren",
+   "fibre",
+   "snell",
+   "fringe"
+  ],
+  "aliases": [
+   "Waves"
+  ]
+ },
+ {
+  "id": "3-4-1-force-energy-and-momentum",
+  "code": "3.4.1",
+  "name": "3.4.1 Force, energy and momentum",
+  "unit": "3.4 Mechanics and materials",
+  "year": 12,
+  "keywords": [
+   "force",
+   "moment",
+   "vector",
+   "velocity",
+   "acceleration",
+   "projectile",
+   "newton",
+   "momentum",
+   "impulse",
+   "work done",
+   "power",
+   "kinetic energy",
+   "potential energy",
+   "efficiency",
+   "resultant",
+   "equilibrium",
+   "terminal",
+   "collision",
+   "friction",
+   "drag"
+  ],
+  "aliases": [
+   "Mechanics and materials"
+  ]
+ },
+ {
+  "id": "3-4-2-materials",
+  "code": "3.4.2",
+  "name": "3.4.2 Materials",
+  "unit": "3.4 Mechanics and materials",
+  "year": 12,
+  "keywords": [
+   "young modulus",
+   "stress",
+   "strain",
+   "density",
+   "hooke",
+   "elastic",
+   "extension",
+   "spring",
+   "viscosity",
+   "tensile",
+   "brittle",
+   "ductile",
+   "plastic",
+   "force-extension"
+  ],
+  "aliases": [
+   "Mechanics and materials"
+  ]
+ },
+ {
+  "id": "3-5-1-current-electricity",
+  "code": "3.5.1",
+  "name": "3.5.1 Current electricity",
+  "unit": "3.5 Electricity",
+  "year": 12,
+  "keywords": [
+   "current",
+   "resistance",
+   "potential difference",
+   "emf",
+   "internal resistance",
+   "kirchhoff",
+   "ohm",
+   "resistivity",
+   "circuit",
+   "resistor",
+   "thermistor",
+   "ldr",
+   "potential divider",
+   "charge carrier",
+   "drift velocity",
+   "electrical power",
+   "lost volts",
+   "conductor"
+  ],
+  "aliases": [
+   "Electricity"
+  ]
+ },
+ {
+  "id": "3-6-1-periodic-motion",
+  "code": "3.6.1",
+  "name": "3.6.1 Periodic motion",
+  "unit": "3.6 Further mechanics and thermal physics",
+  "year": 13,
+  "keywords": [
+   "simple harmonic",
+   "shm",
+   "circular motion",
+   "centripetal",
+   "angular",
+   "oscillat",
+   "resonance",
+   "damping",
+   "pendulum",
+   "period",
+   "mass-spring"
+  ],
+  "aliases": [
+   "Further mechanics and thermal physics"
+  ]
+ },
+ {
+  "id": "3-6-2-thermal-physics",
+  "code": "3.6.2",
+  "name": "3.6.2 Thermal physics",
+  "unit": "3.6 Further mechanics and thermal physics",
+  "year": 13,
+  "keywords": [
+   "ideal gas",
+   "specific heat capacity",
+   "kinetic theory",
+   "pressure",
+   "absolute zero",
+   "latent heat",
+   "internal energy",
+   "boyle",
+   "charles",
+   "molecules",
+   "avogadro",
+   "brownian",
+   "root mean square",
+   "temperature"
+  ],
+  "aliases": [
+   "Further mechanics and thermal physics"
+  ]
+ },
+ {
+  "id": "3-7-1-fields",
+  "code": "3.7.1",
+  "name": "3.7.1 Fields",
+  "unit": "3.7 Fields and their consequences",
+  "year": 13,
+  "keywords": [
+   "field line",
+   "equipotential",
+   "force field",
+   "field pattern",
+   "describing field"
+  ],
+  "aliases": [
+   "Fields and their consequences"
+  ]
+ },
+ {
+  "id": "3-7-2-gravitational-fields",
+  "code": "3.7.2",
+  "name": "3.7.2 Gravitational fields",
+  "unit": "3.7 Fields and their consequences",
+  "year": 13,
+  "keywords": [
+   "gravitational",
+   "orbit",
+   "satellite",
+   "kepler",
+   "escape velocity",
+   "newton's law of gravitation",
+   "geostationary",
+   "gravitational potential",
+   "planet"
+  ],
+  "aliases": [
+   "Fields and their consequences"
+  ]
+ },
+ {
+  "id": "3-7-3-electric-fields",
+  "code": "3.7.3",
+  "name": "3.7.3 Electric fields",
+  "unit": "3.7 Fields and their consequences",
+  "year": 13,
+  "keywords": [
+   "coulomb",
+   "electric field",
+   "electric potential",
+   "point charge",
+   "parallel plates",
+   "charged particle in field"
+  ],
+  "aliases": [
+   "Fields and their consequences"
+  ]
+ },
+ {
+  "id": "3-7-4-capacitance",
+  "code": "3.7.4",
+  "name": "3.7.4 Capacitance",
+  "unit": "3.7 Fields and their consequences",
+  "year": 13,
+  "keywords": [
+   "capacitor",
+   "capacitance",
+   "time constant",
+   "discharge",
+   "charging",
+   "dielectric",
+   "energy stored"
+  ],
+  "aliases": [
+   "Fields and their consequences"
+  ]
+ },
+ {
+  "id": "3-7-5-magnetic-fields",
+  "code": "3.7.5",
+  "name": "3.7.5 Magnetic fields",
+  "unit": "3.7 Fields and their consequences",
+  "year": 13,
+  "keywords": [
+   "magnetic",
+   "flux density",
+   "flux linkage",
+   "faraday",
+   "lenz",
+   "induced emf",
+   "transformer",
+   "alternating",
+   "generator",
+   "solenoid",
+   "motor effect",
+   "tesla",
+   "rms"
+  ],
+  "aliases": [
+   "Fields and their consequences"
+  ]
+ },
+ {
+  "id": "3-8-1-radioactivity",
+  "code": "3.8.1",
+  "name": "3.8.1 Radioactivity",
+  "unit": "3.8 Nuclear physics",
+  "year": 13,
+  "keywords": [
+   "radioactiv",
+   "half-life",
+   "decay",
+   "activity",
+   "alpha",
+   "gamma",
+   "fission",
+   "fusion",
+   "binding energy",
+   "nuclear radius",
+   "rutherford",
+   "isotope",
+   "becquerel",
+   "chain reaction",
+   "moderator",
+   "control rod"
+  ],
+  "aliases": [
+   "Nuclear physics"
+  ]
+ }
+]

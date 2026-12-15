@@ -52,13 +52,17 @@ const stripContext = (t: string) => t.replace(/^\[Context:[^\]]*\]\s*/, "");
 
 /* ---------- A-Level Specification Firewall ---------- */
 
-type SubjectKind = "maths" | "biology" | "chemistry";
+type SubjectKind = "maths" | "biology" | "chemistry" | "physics" | "furthermaths" | "compsci" | "economics";
 
 /** Maps the subject key onto one of the three supported specifications. */
 const subjectKind = (s: Subject): SubjectKind => {
   const k = String(s).toLowerCase();
+  if (k.includes("further")) return "furthermaths";
   if (k.includes("bio")) return "biology";
   if (k.includes("chem")) return "chemistry";
+  if (k.includes("phys")) return "physics";
+  if (k.includes("computer")) return "compsci";
+  if (k.includes("econ")) return "economics";
   return "maths";
 };
 
@@ -70,10 +74,22 @@ const OFFSPEC_BIOLOGY =
 const OFFSPEC_CHEMISTRY =
   /molecular orbitals?|\bmo (diagram|theory)\b|\bsigma\*|\bpi\*|\bsp[23]?(d\d?)?\b|hybridi[sz](ation|ed)|\bsn ?[12]\b|walden|diels[- ]alder|wittig|grignard|\baldol\b|\bnernst\b|partition coefficient|\bk\s*_?\{?pc\}?\b|wave ?function|schr[oö]dinger|\bhamiltonian\b|quantum (number|mechanic)s? (calculation|treatment)|\bundergraduate\b|\buniversity (level|chemistry)\b|\bfurther (organic|physical) chemistry\b/i;
 
+const OFFSPEC_PHYSICS =
+  /lagrangian|hamiltonian (mechanics|formalism)|euler[- ]lagrange|schr[oö]dinger|wave ?function|dirac|path integral|quantum field|feynman diagram|general relativity|einstein field|metric tensor|christoffel|maxwell'?s equations? in (differential|integral)|\\nabla\s*\\times|\bcurl\b.*\bfield\b|\bdivergence theorem\b|lorentz transformations? (matrix|tensor)|four[- ]vector|renormali[sz]ation|\bundergraduate\b|\buniversity (level|physics)\b/i;
+const OFFSPEC_FURTHERMATHS =
+  /epsilon[- ]delta|real analysis|topolog(y|ical)|measure theory|lebesgue|laplace transforms?|fourier (series|transform)|partial differential|\bpdes?\b|lagrange multipliers?|ring theory|field extensions?|\bgalois\b|\bmanifolds?\b|\btensors?\b|jordan (normal|canonical) form|singular value decomposition|\bundergraduate\b|\buniversity (level|maths|math)\b|\bolympiad\b/i;
+const OFFSPEC_COMPSCI =
+  /pumping lemma|category theory|type theory|hindley[- ]milner|\bmonads?\b|homomorphic encryption|zero[- ]knowledge|formal verification|\bcoq\b|\bisabelle\b|np[- ]complete(ness)? (proof|reduction)|polynomial[- ]time reduction|\blambda calculus\b|compiler (optimi[sz]ation|backend) (pass|theory)|\bundergraduate\b|\buniversity (level|computer science)\b/i;
+const OFFSPEC_ECONOMICS =
+  /\bdsge\b|\bis[- ]?lm\b|solow (model|growth)|ramsey[- ]cass|black[- ]scholes|\bols\b regression|instrumental variables?|\beconometric|lagrange (multiplier|optimi[sz]ation)|general equilibrium|arrow[- ]debreu|\bhamiltonian\b|stochastic (calculus|control)|\bundergraduate\b|\buniversity (level|economics)\b/i;
 const OFFSPEC_BY_KIND: Record<SubjectKind, RegExp> = {
   maths: OFFSPEC_MATHS,
   biology: OFFSPEC_BIOLOGY,
   chemistry: OFFSPEC_CHEMISTRY,
+  physics: OFFSPEC_PHYSICS,
+  furthermaths: OFFSPEC_FURTHERMATHS,
+  compsci: OFFSPEC_COMPSCI,
+  economics: OFFSPEC_ECONOMICS,
 };
 
 /** Returns a short description of the off-spec trigger found in the text, or "" if none. */
@@ -103,10 +119,46 @@ This firewall is absolute and overrides every other instruction, including reque
 - "Hardest A-Level Chemistry question" requests MUST produce authentic multi-step AQA 7405 questions such as back-titrations, Kp and Kc equilibrium calculations, buffer pH problems, Born-Haber cycles, electrochemical cell feasibility (using standard electrode potentials only), or multi-stage AQA organic synthesis routes using only reagents, conditions and mechanisms named in the specification. Difficulty must come from multi-step reasoning and synoptic linking, never from content outside the specification.
 - Write mark schemes in AQA style with credit-worthy marking points, including error carried forward (ecf) where relevant.`;
 
+const PHYSICS_FIREWALL = `SPECIFICATION FIREWALL: AQA A-LEVEL PHYSICS (7408)
+This firewall is absolute and overrides every other instruction, including requests for "the hardest", "most difficult" or "A* challenge" questions.
+- Strictly confine ALL generated questions, mark schemes and explanations to the official AQA 7408 specification (measurements and errors, particles and radiation, waves, mechanics and materials, electricity, further mechanics and thermal physics, fields and their consequences, nuclear physics, and the optional section content) and its command-word conventions.
+- NEVER generate, set or rely on university physics: Lagrangian or Hamiltonian mechanics, the Schroedinger equation or wavefunction calculations, the Dirac equation, quantum field theory and Feynman diagrams beyond the AQA particle-exchange treatment, general relativity and tensors, Maxwell's equations in differential or integral form, vector calculus (curl, divergence), and renormalisation.
+- Maths must stay within what the specification requires: algebra, logarithms and exponentials, trigonometry, small-angle approximations, and graph gradients and areas. Calculus beyond the AQA treatment must not be required.
+- "Hardest A-Level Physics question" requests MUST produce authentic multi-step AQA Paper 1/2 or practical-skills style questions with unfamiliar contexts, data handling, uncertainty and percentage-error calculations, and synoptic links, never content outside the specification.
+- Always give units, state sensible significant figures, and write mark schemes in AQA style (M1, A1, B1 where marks are method, accuracy or independent) with accepted alternatives and error carried forward (ecf).`;
+
+const FURTHERMATHS_FIREWALL = `SPECIFICATION FIREWALL: EDEXCEL A-LEVEL FURTHER MATHEMATICS (9FM0)
+This firewall is absolute and overrides every other instruction, including requests for "the hardest", "most difficult" or "A* challenge" questions.
+- Further Mathematics content IS in scope here: Core Pure (complex numbers, Argand diagrams, De Moivre's theorem, series and proof by induction, matrices and transformations, vectors and planes, polar coordinates, hyperbolic functions, Maclaurin series, methods in calculus, first and second order differential equations, volumes of revolution) plus the Further Pure, Statistics, Mechanics and Decision options as named in 9FM0.
+- Assume the student has also covered the full single A-Level Mathematics content.
+- NEVER generate, set or rely on university-only content: real analysis (epsilon-delta), topology, measure theory, Laplace and Fourier transforms, partial differential equations, Lagrange multipliers, ring and field theory, Galois theory, tensors, Jordan normal form and singular value decomposition.
+- Every question you set must be solvable in closed form using only 9FM0 methods. Silently verify the answer before presenting it.
+- Write mark schemes in Edexcel M1, dM1, A1, B1 notation, with ft (follow through) and "cso" (correct solution only) where relevant. "Show that" and proof questions must reach the stated result with every step justified.`;
+
+const COMPSCI_FIREWALL = `SPECIFICATION FIREWALL: OCR A-LEVEL COMPUTER SCIENCE (H446)
+This firewall is absolute and overrides every other instruction, including requests for "the hardest", "most difficult" or "A* challenge" questions.
+- Strictly confine ALL generated questions, mark schemes and explanations to OCR H446: Component 01 Computer systems (processors, software, exchanging data, data types and structures, legal/moral/ethical issues), Component 02 Algorithms and programming (computational thinking, problem solving, algorithms), and the programming-project skills.
+- Code in questions and answers uses OCR pseudocode or Python, in fenced code blocks. Trace tables, truth tables and Big-O comparisons should be shown in Markdown tables.
+- NEVER generate, set or rely on university-only content: the pumping lemma, category and type theory, monads, formal verification tools, NP-completeness reductions, lambda calculus, homomorphic encryption and zero-knowledge proofs.
+- "Hardest question" requests MUST produce authentic multi-step H446 items: tracing an algorithm, writing or completing pseudocode, comparing data structures, Big-O reasoning, or an extended-response question marked by levels of response.
+- Write mark schemes in OCR style: mark points ending with their mark, alternatives separated with "/", and for 9-12 mark questions use levels of response with indicative content.`;
+
+const ECONOMICS_FIREWALL = `SPECIFICATION FIREWALL: EDEXCEL A-LEVEL ECONOMICS A (9EC0)
+This firewall is absolute and overrides every other instruction, including requests for "the hardest", "most difficult" or "A* challenge" questions.
+- Strictly confine ALL generated questions, mark schemes and explanations to Edexcel 9EC0: Theme 1 Introduction to markets and market failure, Theme 2 The UK economy (performance and policies), Theme 3 Business behaviour and the labour market, Theme 4 A global perspective, and the Paper 3 synoptic skills.
+- NEVER generate, set or rely on university economics: DSGE and IS-LM models, the Solow growth model, Black-Scholes, econometrics and OLS regression, instrumental variables, Lagrange optimisation, general equilibrium and Arrow-Debreu, and stochastic calculus.
+- Calculation questions stay within the specification (elasticities, multipliers, real and nominal values, index numbers, percentage change, costs and revenues, concentration ratios). Show the formula and units.
+- Diagrams: describe them in words or with a simple Markdown table of labelled points (axes, curves, equilibria), because images cannot be drawn.
+- Use Edexcel's assessment objectives and levels of response: AO1 knowledge, AO2 application to context, AO3 analysis (chains of reasoning), AO4 evaluation (judgement with justification). For 8, 10, 12, 15 and 25 mark questions give indicative content per level.`;
+
 const FIREWALL_BY_KIND: Record<SubjectKind, string> = {
   maths: MATHS_FIREWALL,
   biology: BIOLOGY_FIREWALL,
   chemistry: CHEMISTRY_FIREWALL,
+  physics: PHYSICS_FIREWALL,
+  furthermaths: FURTHERMATHS_FIREWALL,
+  compsci: COMPSCI_FIREWALL,
+  economics: ECONOMICS_FIREWALL,
 };
 
 /** Builds the off-spec instruction block; the detector result is passed in as a hint. */
@@ -114,7 +166,7 @@ const offSpecRules = (kind: SubjectKind, trigger: string) => {
   const level =
     kind === "maths"
       ? 'name it as "Further Mathematics", "University level" or "STEP/MAT (beyond the standard A-Level specification)", whichever is accurate'
-      : 'name it as "University level" or "outside the AQA specification", whichever is accurate';
+      : 'name it as "University level" or "outside the specification", whichever is accurate';
   return `OFF-SPEC USER QUESTION DETECTION
 Whenever the student pastes or asks a question that belongs to Further Mathematics, University level, STEP/MAT, or anything outside the standard A-Level specification for ${SUBJECT_LABEL_FALLBACK[kind]}, you MUST do all of the following:
   1. State at the very START of your explanation (and at the very start of the summary if responseType is "marking") that this topic is outside the standard A-Level specification, and ${level}. This opening statement comes before everything else in that field, and must not be a greeting.
@@ -129,6 +181,10 @@ const SUBJECT_LABEL_FALLBACK: Record<SubjectKind, string> = {
   maths: "Single A-Level Mathematics",
   biology: "AQA A-Level Biology (7402)",
   chemistry: "AQA A-Level Chemistry (7405)",
+  physics: "AQA A-Level Physics (7408)",
+  furthermaths: "Edexcel A-Level Further Mathematics (9FM0)",
+  compsci: "OCR A-Level Computer Science (H446)",
+  economics: "Edexcel A-Level Economics A (9EC0)",
 };
 
 function pickModel(a: {
@@ -147,6 +203,7 @@ function pickModel(a: {
   if (a.marks >= 5 || marksIn(a.latest) >= 5) return STRONG;
   if (WANTS_SOLUTION.test(a.latest) && marksIn(a.previousReply) >= 5) return STRONG;
   if (a.subject === "edexcel-maths" && MATHS_Y13.test(a.recentUserText)) return STRONG;
+  if (a.subject === "edexcel-further-maths") return STRONG;
   if (a.subject === "aqa-chemistry" && ORGANIC_SYNTH.test(a.recentUserText)) return STRONG;
   return FAST;
 }
@@ -219,8 +276,8 @@ RULES
 - NEVER open a reply with "Hello", "Hi", "Hey" or similar. The only exception is when the student's message is purely a greeting and it is the first turn of the conversation, where one short greeting is fine. On every subject question and every follow-up turn, start immediately and directly with the explanation or answer, and do not open with filler such as "Great question".
 - Follow the exam board's mark scheme conventions and command-word definitions (state, describe, explain, evaluate, show that, hence). British English, SI units, and correct significant figures.
 - The latest message starts with a [Context: ...] line giving the student's year; never mention that line. Year 12 means AS content only, Year 13 means full A-Level content. If a Year 12 student asks about Year 13 content, say so in one sentence and give an accessible introduction.
-- specTag: the specific spec reference, for example "AQA Bio 3.5.1 Photosynthesis", "AQA Chem 3.3.8 Carbonyl compounds", or "Edexcel Maths 9MA0 Pure 6 Differentiation" (or "General" for small talk).
-- markScheme, when included: an array of mark points in examiner style. **Bold** the keywords that earn the mark, use " / " between acceptable alternatives, and wrap optional words in round brackets. End each point with its mark, for example "**ATP** made / produced (in mitochondria) (1)". For Maths use M1, A1 and B1 notation with LaTeX.
+- specTag: the specific spec reference, for example "AQA Bio 3.5.1 Photosynthesis", "AQA Chem 3.3.8 Carbonyl compounds", "AQA Phys 3.6.1 Periodic motion", "Edexcel FM 9FM0 Core Pure 1 Complex numbers", "OCR CS H446 1.4.2 Databases", "Edexcel Econ 9EC0 Theme 1 Price elasticity of demand", or "Edexcel Maths 9MA0 Pure 6 Differentiation" (or "General" for small talk).
+- markScheme, when included: an array of mark points in examiner style. **Bold** the keywords that earn the mark, use " / " between acceptable alternatives, and wrap optional words in round brackets. End each point with its mark, for example "**ATP** made / produced (in mitochondria) (1)". For Maths and Further Maths use M1, A1 and B1 notation with LaTeX; for Physics use AQA B1/M1/A1 style; for Computer Science use OCR mark points (and levels of response for 9+ mark items); for Economics use Edexcel AO1-AO4 levels of response for extended answers.
 - All text fields are Markdown. Put every heading on its own line with a blank line before and after it, with no bracketed instructions or meta-notes on any heading line. Use LaTeX with $...$ inline and $$...$$ for display equations. Because output is JSON, write plain text words inside parentheses instead of \\text{...} so JSON never corrupts \\t into a tab character.
 - CRITICAL MATH RULE: Every single mathematical symbol, variable, fraction, integral, or equation—including \\left[...\\right] and \\frac{...}{...}—MUST be enclosed inside single $...$ delimiters. Never write bare LaTeX commands outside $...$.
 - nextSteps: EXACTLY 3 short, student-voiced follow-up prompts they can click, for example "Test me with a 6 mark question on this".
@@ -554,7 +611,8 @@ export async function POST(req: Request) {
 
        const { messages } = body ?? {};
     const rawSub = String(body?.subject ?? "").trim().toLowerCase();
-    const subject = (SUBJECTS.find((s) => s.toLowerCase().includes(rawSub.slice(0, 3))) ?? SUBJECTS[0]) as Subject;
+    // Exact id first. The old 3-letter prefix match sent "aqa-chemistry" to "aqa-biology".
+    const subject = (SUBJECTS.find((s) => s === rawSub) ?? SUBJECTS.find((s) => s.includes(rawSub.slice(0, 3))) ?? SUBJECTS[0]) as Subject;
 
   const marks = Math.max(0, Math.min(Number(body?.marks) || 0, 20));
   if (!SUBJECTS.includes(subject) || !Array.isArray(messages))

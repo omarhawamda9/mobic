@@ -1,8 +1,10 @@
 "use client";
 
+import { toSpeakable } from "@/lib/speech";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import katex from "katex";
 import "katex/contrib/mhchem";
+import "katex/dist/katex.min.css"; // bundled with the app: no third-party CDN request
 
 /* ────────────────────────────────────────────────────────────────────────────
    Types
@@ -10,9 +12,13 @@ import "katex/contrib/mhchem";
 
 export interface FlashcardsGameProps {
   onClose?: () => void;
+  /** Inside the app shell: no brand, no back button, no full-height page. */
+  embedded?: boolean;
+  /** Embedded: the course chosen in the app header decides which decks show. */
+  course?: Subject;
 }
 
-type Subject = "Biology" | "Chemistry" | "Mathematics";
+type Subject = "Biology" | "Chemistry" | "Mathematics" | "Physics" | "Further Maths" | "Computer Science" | "Economics";
 type ShapeId = "rounded" | "sharp" | "notched" | "pill" | "tabbed";
 type ViewId = "decks" | "editor" | "study";
 type IconName =
@@ -87,28 +93,33 @@ interface CardTheme {
 ──────────────────────────────────────────────────────────────────────────── */
 
 const STORAGE_KEY = "mobic_flashcard_decks_v1";
-const SUBJECTS: Subject[] = ["Biology", "Chemistry", "Mathematics"];
+const SUBJECTS: Subject[] = ["Biology", "Chemistry", "Mathematics", "Physics", "Further Maths", "Computer Science", "Economics"];
 
 const C = {
-  bg: "#0B1226",
-  panel: "#141E3D",
-  panel2: "#141E3D",
-  panel3: "#151A25",
-  line: "rgba(255,255,255,0.08)",
-  line2: "rgba(255,255,255,0.14)",
-  text: "#F8FAFC",
-  muted: "#94A3B8",
-  dim: "#8B9BB4",
-  green: "#7FB59A",
-  greenInk: "#A9D3BF",
-  red: "#C9868F",
-  redInk: "#E3B0B7",
+  // All app colours come from the theme variables, so this screen follows light, dark, high contrast and warm.
+  bg: "var(--m-canvas)",
+  panel: "var(--m-surface)",
+  panel2: "var(--m-surface)",
+  panel3: "var(--m-box)",
+  line: "var(--m-border)",
+  line2: "var(--m-border-strong)",
+  text: "var(--m-text)",
+  muted: "var(--m-muted)",
+  dim: "var(--m-faint)",
+  green: "var(--m-good)",
+  greenInk: "var(--m-good)",
+  red: "var(--m-bad)",
+  redInk: "var(--m-bad)",
 };
 
 const SUBJECT_COLOR: Record<Subject, string> = {
   Biology: "#34D399",
   Chemistry: "#FBBF24",
   Mathematics: "#38BDF8",
+  Physics: "#E879F9",
+  "Further Maths": "#60A5FA",
+  "Computer Science": "#2DD4BF",
+  Economics: "#FB7185",
 };
 
 const THEMES: CardTheme[] = [
@@ -227,6 +238,118 @@ function makeSeed(): Deck[] {
           themeId: "neon",
           front: "Use the chain rule to differentiate $y = \\sin(3x^2)$.",
           back: "Let $u = 3x^2$, so $\\frac{du}{dx} = 6x$.\n$$\\frac{dy}{dx} = \\cos(3x^2)\\times 6x = 6x\\cos(3x^2)$$",
+        },
+      ],
+    },
+    {
+      id: uid(),
+      subject: "Physics",
+      title: "Photoelectric effect and the Young modulus",
+      cards: [
+        {
+          id: uid(),
+          shape: "rounded",
+          themeId: "violet",
+          front: "State what is meant by the photoelectric effect.",
+          back: "The emission of electrons from a metal surface when electromagnetic radiation with a frequency **above the threshold frequency** is incident on it. Each photon gives all its energy to one electron: $$hf=\\phi+E_{k(max)}$$",
+        },
+        {
+          id: uid(),
+          shape: "tabbed",
+          themeId: "cobalt",
+          front: "Why does increasing the intensity of the light not increase the maximum kinetic energy of the photoelectrons?",
+          back: "Each electron absorbs **one photon**, so $E_{k(max)}=hf-\\phi$ depends only on the frequency. More intensity means more photons per second, so **more** electrons per second (a larger photocurrent), but not more energetic ones.",
+        },
+        {
+          id: uid(),
+          shape: "sharp",
+          themeId: "amber",
+          front: "Define the Young modulus and give its unit.",
+          back: "$$E=\\frac{\\text{tensile stress}}{\\text{tensile strain}}=\\frac{F/A}{\\Delta L/L}$$ The unit is the **pascal** (Pa). It is constant for a material while it obeys Hooke's law (below the limit of proportionality).",
+        },
+      ],
+    },
+    {
+      id: uid(),
+      subject: "Further Maths",
+      title: "Complex numbers",
+      cards: [
+        {
+          id: uid(),
+          shape: "sharp",
+          themeId: "indigo",
+          front: "State De Moivre's theorem.",
+          back: "$$(\\cos\\theta+\\mathrm{i}\\sin\\theta)^n=\\cos n\\theta+\\mathrm{i}\\sin n\\theta$$ so $z^n=r^n(\\cos n\\theta+\\mathrm{i}\\sin n\\theta)$ for integer $n$.",
+        },
+        {
+          id: uid(),
+          shape: "rounded",
+          themeId: "neon",
+          front: "What is the exponential form of a complex number, and what is $\\mathrm{e}^{\\mathrm{i}\\pi}$?",
+          back: "$z=r\\mathrm{e}^{\\mathrm{i}\\theta}$, from Euler's formula $\\mathrm{e}^{\\mathrm{i}\\theta}=\\cos\\theta+\\mathrm{i}\\sin\\theta$. Hence $\\mathrm{e}^{\\mathrm{i}\\pi}=-1$.",
+        },
+        {
+          id: uid(),
+          shape: "tabbed",
+          themeId: "emerald",
+          front: "How do you find the $n$th roots of a complex number?",
+          back: "Write $z=r(\\cos\\theta+\\mathrm{i}\\sin\\theta)$. Then $$z^{1/n}=r^{1/n}\\left[\\cos\\frac{\\theta+2k\\pi}{n}+\\mathrm{i}\\sin\\frac{\\theta+2k\\pi}{n}\\right],\\ k=0,1,\\dots,n-1$$ The roots are equally spaced on a circle of radius $r^{1/n}$.",
+        },
+      ],
+    },
+    {
+      id: uid(),
+      subject: "Computer Science",
+      title: "Processors and translators",
+      cards: [
+        {
+          id: uid(),
+          shape: "rounded",
+          themeId: "teal",
+          front: "Name the registers used in the fetch stage and state the role of each.",
+          back: "**PC**: holds the address of the next instruction. **MAR**: holds the address being accessed in memory. **MDR**: holds the instruction or data fetched from memory. **CIR**: holds the instruction currently being decoded and executed.",
+        },
+        {
+          id: uid(),
+          shape: "notched",
+          themeId: "cobalt",
+          front: "State the difference between RAM and ROM.",
+          back: "**RAM** is volatile read/write memory that holds the programs and data currently in use. **ROM** is non-volatile, normally read-only memory that holds the start-up (bootstrap) instructions.",
+        },
+        {
+          id: uid(),
+          shape: "pill",
+          themeId: "amber",
+          front: "Distinguish between a compiler and an interpreter.",
+          back: "A **compiler** translates the whole program into machine code before it is run, producing an executable. An **interpreter** translates and executes the program one line at a time, so errors appear as the line is reached.",
+        },
+      ],
+    },
+    {
+      id: uid(),
+      subject: "Economics",
+      title: "Elasticity of demand",
+      cards: [
+        {
+          id: uid(),
+          shape: "rounded",
+          themeId: "crimson",
+          front: "State the formula for price elasticity of demand (PED) and explain how to interpret the value.",
+          back: "$$\\text{PED}=\\frac{\\%\\Delta Q_d}{\\%\\Delta P}$$ If $|\\text{PED}|>1$ demand is **elastic**, if $<1$ it is **inelastic**, and if $=1$ it is **unit elastic**. The value is normally negative.",
+        },
+        {
+          id: uid(),
+          shape: "tabbed",
+          themeId: "emerald",
+          front: "State three determinants of price elasticity of demand.",
+          back: "The availability and closeness of **substitutes**; the **proportion of income** spent on the good; whether it is a **necessity or a luxury**; the **time period** (demand is more elastic in the long run); how **narrowly the market** is defined.",
+        },
+        {
+          id: uid(),
+          shape: "sharp",
+          themeId: "indigo",
+          front: "How can a firm use PED when deciding whether to change its price?",
+          back: "If demand is **inelastic**, raising the price **increases** total revenue. If demand is **elastic**, raising the price **reduces** total revenue, so a price cut would raise it. Firms may price discriminate between groups with different PEDs.",
         },
       ],
     },
@@ -716,11 +839,12 @@ function Icon({ name, size = 15 }: { name: IconName; size?: number }) {
 ──────────────────────────────────────────────────────────────────────────── */
 
 function btn(variant: "primary" | "ghost" | "danger" | "green" | "red" = "ghost", extra?: React.CSSProperties): React.CSSProperties {
+  // Soft pills with a tinted fill, like the rest of the app: no outlines unless a state needs one.
   const base: React.CSSProperties = {
-    border: "1px solid " + C.line2,
-    borderRadius: 12,
-    padding: "9px 15px",
-    fontSize: 13.5,
+    border: "1px solid transparent",
+    borderRadius: 999,
+    padding: "9px 18px",
+    fontSize: 14,
     fontWeight: 600,
     cursor: "pointer",
     fontFamily: "inherit",
@@ -728,19 +852,19 @@ function btn(variant: "primary" | "ghost" | "danger" | "green" | "red" = "ghost"
     alignItems: "center",
     justifyContent: "center",
     gap: 7,
-    color: C.text,
-    background: C.panel2,
+    minHeight: 40,
+    color: "var(--m-heading)",
+    background: "var(--m-track)",
     lineHeight: 1.2,
-    letterSpacing: "-.005em",
   };
   if (variant === "primary") {
-    Object.assign(base, { background: "#4560D8", color: "#FFFFFF", border: "1px solid #4560D8", fontWeight: 700, boxShadow: "0 4px 0 0 #2C3F9E" });
+    Object.assign(base, { background: "rgb(var(--m-primary-rgb))", color: "#FFFFFF", fontWeight: 700 });
   } else if (variant === "danger") {
-    Object.assign(base, { background: "transparent", color: C.redInk, border: "1px solid rgba(201,134,143,.28)" });
+    Object.assign(base, { background: "var(--m-bad-bg)", color: C.redInk });
   } else if (variant === "green") {
-    Object.assign(base, { background: "rgba(127,181,154,.07)", color: C.greenInk, border: "1px solid rgba(127,181,154,.35)" });
+    Object.assign(base, { background: "var(--m-good-bg)", color: C.greenInk });
   } else if (variant === "red") {
-    Object.assign(base, { background: "rgba(201,134,143,.07)", color: C.redInk, border: "1px solid rgba(201,134,143,.35)" });
+    Object.assign(base, { background: "var(--m-bad-bg)", color: C.redInk });
   }
   return { ...base, ...extra };
 }
@@ -749,8 +873,8 @@ const inputStyle: React.CSSProperties = {
   width: "100%",
   boxSizing: "border-box",
   background: C.bg,
-  border: "1px solid " + C.line,
-  borderRadius: 8,
+  border: "1px solid var(--m-field)",
+  borderRadius: 14,
   color: C.text,
   padding: "10px 12px",
   fontSize: 14,
@@ -770,9 +894,9 @@ const labelStyle: React.CSSProperties = {
 
 const panelStyle: React.CSSProperties = {
   background: C.panel,
-  border: "1px solid " + C.line,
-  borderRadius: 12,
-  padding: 18,
+  border: "none",
+  borderRadius: 24,
+  padding: 22,
 };
 
 function faceShape(shape: ShapeId, t: CardTheme): React.CSSProperties {
@@ -980,7 +1104,8 @@ function FlipCard({
             onFlip();
           }
         }}
-        aria-label="Flip flashcard"
+        // A screen reader hears the face currently showing, then "flip" tells it how to turn the card.
+        aria-label={`${flipped ? "Answer" : "Question"}: ${toSpeakable(flipped ? card.back : card.front)}. Press to flip.`}
         style={{
           position: "relative",
           height,
@@ -1189,10 +1314,10 @@ function PileStack({ count, color, label, icon }: { count: number; color: string
    Main component
 ──────────────────────────────────────────────────────────────────────────── */
 
-export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
+export function FlashcardsGame({ onClose, embedded = false, course }: FlashcardsGameProps) {
   const [decks, setDecks] = useState<Deck[]>([]);
   const [hydrated, setHydrated] = useState(false);
-  const [subject, setSubject] = useState<Subject>("Biology");
+  const [subject, setSubject] = useState<Subject>(course ?? "Biology");
   const [view, setView] = useState<ViewId>("decks");
   const [storageWarning, setStorageWarning] = useState("");
 
@@ -1208,6 +1333,14 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
 
   // study
   const [study, setStudy] = useState<StudyState | null>(null);
+  // changing course in the app header switches the decks, and leaves any study session or editor
+  useEffect(() => {
+    if (!course) return;
+    setSubject(course);
+    setView("decks");
+    setStudy(null);
+    setEditor(null);
+  }, [course]);
   const [flipped, setFlipped] = useState(false);
   const [typed, setTyped] = useState("");
   const [exiting, setExiting] = useState<"mastered" | "review" | null>(null);
@@ -1219,17 +1352,6 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
   const exitingRef = useRef<"mastered" | "review" | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const explainToken = useRef(0);
-
-  /* KaTeX stylesheet */
-  useEffect(() => {
-    const id = "mfc-katex-css";
-    if (document.getElementById(id)) return;
-    const l = document.createElement("link");
-    l.id = id;
-    l.rel = "stylesheet";
-    l.href = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";
-    document.head.appendChild(l);
-  }, []);
 
   /* Load + seed */
   useEffect(() => {
@@ -1255,7 +1377,25 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
     } catch {
       loaded = null;
     }
-    setDecks(loaded ?? makeSeed());
+    // Subjects added after a student first used the app get their starter deck once.
+    // The "offered" list stops a deleted starter deck from coming back.
+    const OFFERED_KEY = "mobic_flashcard_offered_v1";
+    let offered: string[] = [];
+    try {
+      const raw = window.localStorage.getItem(OFFERED_KEY);
+      if (raw) offered = JSON.parse(raw) as string[];
+    } catch {
+      offered = [];
+    }
+    let initial = loaded ?? makeSeed();
+    if (loaded) {
+      // Existing students: offer starter decks only for the four newer subjects.
+      const fresh = makeSeed().filter(
+        (d) => ["Physics", "Further Maths", "Computer Science", "Economics"].includes(d.subject) && !offered.includes(d.subject),
+      );
+      initial = [...loaded, ...fresh.filter((d) => !loaded!.some((x) => x.subject === d.subject))];
+    }
+    setDecks(initial);
     setHydrated(true);
   }, []);
 
@@ -1264,6 +1404,8 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
     if (!hydrated) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(decks));
+      // Only now that the merged list is saved do we record that every subject's starter deck has been offered.
+      window.localStorage.setItem("mobic_flashcard_offered_v1", JSON.stringify(SUBJECTS));
       setStorageWarning("");
     } catch {
       setStorageWarning("Storage is full. Your latest changes could not be saved. Remove images or delete a deck.");
@@ -1518,16 +1660,16 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
   const header = (
     <div
       style={{
-        background: C.panel,
-        borderBottom: "1px solid " + C.line,
-        padding: "12px 20px",
+        background: embedded ? "transparent" : C.panel,
+        borderBottom: embedded ? "none" : "1px solid " + C.line,
+        padding: embedded ? "0 0 8px" : "12px 20px",
         display: "flex",
         alignItems: "center",
         gap: 14,
         flexWrap: "wrap",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 10, marginRight: 6 }}>
+      {!embedded && <div style={{ display: "flex", alignItems: "center", gap: 10, marginRight: 6 }}>
         <div
           style={{
             width: 28,
@@ -1546,9 +1688,9 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
           M
         </div>
         <div style={{ fontSize: 15, fontWeight: 600, letterSpacing: "-.01em" }}>Mobic Flashcards</div>
-      </div>
+      </div>}
 
-      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", flex: 1 }}>
+      <div style={{ display: embedded && course ? "none" : "flex", gap: 6, flexWrap: "wrap", flex: 1 }}>
         {SUBJECTS.map((s) => {
           const active = s === subject && view === "decks";
           return (
@@ -1580,14 +1722,18 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
       </div>
 
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <button type="button" className="mfc-btn" style={btn("primary")} onClick={openNewDeck}>
-          <Icon name="plus" size={14} />
-          New Deck
-        </button>
-        <button type="button" className="mfc-btn" style={btn("ghost")} onClick={() => onClose?.()}>
-          <Icon name="arrowLeft" size={14} />
-          Back to Mobic AI
-        </button>
+        {(view === "decks" || !embedded) && (
+          <button type="button" className="mfc-btn" style={btn("primary")} onClick={openNewDeck}>
+            <Icon name="plus" size={14} />
+            New Deck
+          </button>
+        )}
+        {!embedded && (
+          <button type="button" className="mfc-btn" style={btn("ghost")} onClick={() => onClose?.()}>
+            <Icon name="arrowLeft" size={14} />
+            Back to Mobic AI
+          </button>
+        )}
       </div>
     </div>
   );
@@ -1597,16 +1743,16 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
   ──────────────────────────────────────────────────────────────────────── */
 
   const decksView = (
-    <div style={{ maxWidth: 1080, margin: "0 auto", padding: "28px 20px 60px" }}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 18, flexWrap: "wrap" }}>
-        <h2 style={{ margin: 0, fontSize: 21, fontWeight: 600, letterSpacing: "-.015em", color: C.text }}>{subject}</h2>
+    <div style={{ maxWidth: embedded ? "none" : 1080, margin: embedded ? 0 : "0 auto", padding: embedded ? "8px 0 60px" : "28px 20px 60px" }}>
+      <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 14, flexWrap: "wrap" }}>
+        {!embedded && <h2 style={{ margin: 0, fontSize: 21, fontWeight: 600, letterSpacing: "-.015em", color: C.text }}>{subject}</h2>}
         <span style={{ color: C.dim, fontSize: 13.5 }}>
-          {counts[subject].decks} topic deck{counts[subject].decks === 1 ? "" : "s"}, {counts[subject].cards} cards
+          {counts[subject].decks} deck{counts[subject].decks === 1 ? "" : "s"} · {counts[subject].cards} card{counts[subject].cards === 1 ? "" : "s"}
         </span>
       </div>
 
       {storageWarning && (
-        <div style={{ ...panelStyle, borderColor: "rgba(201,134,143,.35)", color: C.redInk, marginBottom: 16, padding: 12, fontSize: 13.5 }}>
+        <div style={{ ...panelStyle, borderColor: "var(--m-bad-border)", color: C.redInk, marginBottom: 16, padding: 12, fontSize: 13.5 }}>
           {storageWarning}
         </div>
       )}
@@ -1622,7 +1768,7 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
         </div>
       )}
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: 14 }}>
         {subjectDecks.map((deck) => (
           <div key={deck.id} style={{ ...panelStyle, display: "flex", flexDirection: "column", gap: 14 }}>
             <div>
@@ -1634,10 +1780,10 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
             <div style={{ display: "flex", gap: 6 }}>
               {deck.cards.slice(0, 6).map((c) => {
                 const t = getTheme(c.themeId);
-                return <div key={c.id} style={{ width: 22, height: 14, borderRadius: 3, background: t.bg, border: "1px solid " + t.border, boxSizing: "border-box" }} />;
+                return <div key={c.id} aria-hidden="true" style={{ width: 26, height: 17, borderRadius: 5, background: t.bg, border: "1px solid " + t.border, boxSizing: "border-box" }} />;
               })}
             </div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: "auto" }}>
+            <div style={{ display: "flex", gap: 8, alignItems: "center", marginTop: "auto" }}>
               <button
                 type="button"
                 className="mfc-btn"
@@ -1650,11 +1796,17 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
               </button>
               <button type="button" className="mfc-btn" style={btn("ghost")} onClick={() => openEditDeck(deck)}>
                 <Icon name="edit" size={14} />
-                Edit / Add Cards
+                Edit cards
               </button>
-              <button type="button" className="mfc-btn" style={btn("danger")} onClick={() => deleteDeck(deck)}>
-                <Icon name="trash" size={14} />
-                Delete
+              <button
+                type="button"
+                className="mfc-btn"
+                aria-label={"Delete deck " + deck.title}
+                title="Delete deck"
+                style={btn("danger", { marginLeft: "auto", padding: "0 12px", minWidth: 40 })}
+                onClick={() => deleteDeck(deck)}
+              >
+                <Icon name="trash" size={15} />
               </button>
             </div>
           </div>
@@ -1668,7 +1820,7 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
   ──────────────────────────────────────────────────────────────────────── */
 
   const editorView = editor ? (
-    <div style={{ maxWidth: 1180, margin: "0 auto", padding: "28px 20px 70px" }}>
+    <div style={{ maxWidth: embedded ? "none" : 1180, margin: embedded ? 0 : "0 auto", padding: embedded ? "8px 0 70px" : "28px 20px 70px" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18, flexWrap: "wrap" }}>
         <h2 style={{ margin: 0, fontSize: 21, fontWeight: 600, letterSpacing: "-.015em" }}>{editor.deckId ? "Edit Deck" : "New Deck"}</h2>
         <span style={{ color: C.dim, fontSize: 13.5 }}>Deck Studio</span>
@@ -1982,7 +2134,7 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
     const card = done ? null : study.queue[study.index];
 
     studyView = (
-      <div style={{ maxWidth: 980, margin: "0 auto", padding: "24px 20px 70px" }}>
+      <div style={{ maxWidth: 980, margin: "0 auto", padding: embedded ? "20px 0 70px" : "24px 20px 70px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 12 }}>
           <button type="button" className="mfc-btn" style={btn("ghost", { padding: "7px 12px" })} onClick={backToDecks}>
             <Icon name="arrowLeft" size={14} />
@@ -1993,12 +2145,17 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
             style={{
               fontSize: 11.5,
               fontWeight: 500,
-              color: SUBJECT_COLOR[study.subject],
+              color: C.text,
               border: "1px solid " + C.line2,
               borderRadius: 20,
               padding: "3px 10px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
             }}
           >
+            {/* The subject colour is a dot, so the text itself always follows the theme and stays readable. */}
+            <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: 4, background: SUBJECT_COLOR[study.subject], display: "inline-block" }} />
             {study.subject}
           </span>
           <div style={{ marginLeft: "auto", color: C.dim, fontSize: 13.5 }}>
@@ -2243,8 +2400,8 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
   return (
     <div
       style={{
-        minHeight: "100vh",
-        background: C.bg,
+        minHeight: embedded ? 0 : "100vh",
+        background: embedded ? "transparent" : C.bg,
         color: C.text,
         fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
         WebkitFontSmoothing: "antialiased",
@@ -2256,11 +2413,11 @@ export function FlashcardsGame({ onClose }: FlashcardsGameProps) {
         @keyframes mfcToReview { to { transform: translate(-40%, 40px) scale(.6); opacity: 0; } }
         @keyframes mfcDots { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
         .mfc-btn { transition: background-color .15s ease, border-color .15s ease, filter .15s ease; }
-        .mfc-btn:hover:not(:disabled) { filter: brightness(1.12); border-color: rgba(255,255,255,0.2); }
-        .mfc-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: none !important; }
+        .mfc-btn:hover:not(:disabled) { filter: brightness(0.96); }
+        .mfc-btn:active:not(:disabled) { filter: brightness(0.92); }
         .mfc-btn:disabled { cursor: not-allowed; }
-        .mfc-input:focus { border-color: rgba(255,255,255,0.28) !important; }
-        .mfc-input::placeholder { color: #8B9BB4; }
+        .mfc-input:focus { border-color: var(--m-field) !important; }
+        .mfc-input::placeholder { color: var(--m-faint); }
         .mfc-math .katex-display { margin: .6em 0; overflow-x: auto; overflow-y: hidden; }
         .mfc-math .katex { font-size: 1.08em; }
         .mfc-math .katex-error { color: inherit !important; }

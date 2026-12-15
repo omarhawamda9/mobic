@@ -1,0 +1,252 @@
+[
+ {
+  "term": "Discriminant",
+  "definition": "The expression b^2 - 4ac, which shows how many real roots a quadratic equation has.",
+  "topic": "pure-2-3-quadratic-functions"
+ },
+ {
+  "term": "Asymptote",
+  "definition": "A line that a curve approaches but never reaches.",
+  "topic": "pure-2-7-graphs-of-functions"
+ },
+ {
+  "term": "Gradient",
+  "definition": "The rate of change of y with respect to x; the steepness of a line or curve.",
+  "topic": "pure-7-1-the-derivative-and-the-second-derivative"
+ },
+ {
+  "term": "Derivative",
+  "definition": "The rate of change of a function, also called the gradient function.",
+  "topic": "pure-7-1-the-derivative-and-the-second-derivative"
+ },
+ {
+  "term": "Integration",
+  "definition": "The reverse of differentiation, used to find areas under curves.",
+  "topic": "pure-8-1-the-fundamental-theorem-of-calculus"
+ },
+ {
+  "term": "Stationary point",
+  "definition": "A point on a curve where the gradient is zero.",
+  "topic": "pure-7-3-tangents-normals-and-stationary-points"
+ },
+ {
+  "term": "Point of inflection",
+  "definition": "A point where a curve changes between convex and concave.",
+  "topic": "pure-7-1-the-derivative-and-the-second-derivative"
+ },
+ {
+  "term": "Arithmetic sequence",
+  "definition": "A sequence with a constant difference between consecutive terms.",
+  "topic": "pure-4-4-arithmetic-sequences-and-series"
+ },
+ {
+  "term": "Geometric sequence",
+  "definition": "A sequence in which each term is found by multiplying the previous term by a constant ratio.",
+  "topic": "pure-4-5-geometric-sequences-and-series"
+ },
+ {
+  "term": "Convergent series",
+  "definition": "A series whose sum approaches a finite limit as the number of terms increases.",
+  "topic": "pure-4-5-geometric-sequences-and-series"
+ },
+ {
+  "term": "Logarithm",
+  "definition": "The power to which a base must be raised to give a number.",
+  "topic": "pure-6-3-definition-of-a-logarithm"
+ },
+ {
+  "term": "Radian",
+  "definition": "The angle at the centre of a circle subtended by an arc equal in length to the radius.",
+  "topic": "pure-5-1-trigonometric-ratios-and-triangles"
+ },
+ {
+  "term": "Modulus",
+  "definition": "The magnitude of a number or function, ignoring its sign.",
+  "topic": "pure-2-7-graphs-of-functions"
+ },
+ {
+  "term": "Binomial expansion",
+  "definition": "The expansion of (a + b) raised to a power, written as a sum of terms using binomial coefficients.",
+  "topic": "pure-4-1-binomial-expansion"
+ },
+ {
+  "term": "Vector",
+  "definition": "A quantity with both magnitude and direction.",
+  "topic": "pure-10-1-vectors-in-two-and-three-dimensions"
+ },
+ {
+  "term": "Parametric equations",
+  "definition": "Equations that give x and y separately in terms of a third variable.",
+  "topic": "pure-3-3-parametric-equations"
+ },
+ {
+  "term": "Perpendicular bisector",
+  "definition": "The line that cuts a line segment in half at right angles.",
+  "topic": "pure-3-1-straight-lines"
+ },
+ {
+  "term": "Tangent",
+  "definition": "A straight line that touches a curve at a point and has the same gradient as the curve there.",
+  "topic": "pure-7-3-tangents-normals-and-stationary-points"
+ },
+ {
+  "term": "Domain",
+  "definition": "The set of input values for which a function is defined.",
+  "topic": "pure-2-8-composite-and-inverse-functions"
+ },
+ {
+  "term": "Range",
+  "definition": "The set of output values a function can produce.",
+  "topic": "pure-2-8-composite-and-inverse-functions"
+ },
+ {
+  "term": "Inverse function",
+  "definition": "A function that reverses another function, mapping outputs back to inputs.",
+  "topic": "pure-2-8-composite-and-inverse-functions"
+ },
+ {
+  "term": "Composite function",
+  "definition": "A function formed by applying one function to the result of another.",
+  "topic": "pure-2-8-composite-and-inverse-functions"
+ },
+ {
+  "term": "Proof by contradiction",
+  "definition": "A proof that assumes the opposite of the statement and shows that this leads to an impossibility.",
+  "topic": "pure-1-1-proof"
+ },
+ {
+  "term": "Normal distribution",
+  "definition": "A symmetrical, bell-shaped continuous distribution described by its mean and variance.",
+  "topic": "stats-4-2-the-normal-distribution"
+ },
+ {
+  "term": "Binomial distribution",
+  "definition": "The distribution of the number of successes in a fixed number of independent trials with a constant probability of success.",
+  "topic": "stats-4-1-discrete-and-binomial-distributions"
+ },
+ {
+  "term": "Hypothesis test",
+  "definition": "A procedure that uses sample data to decide between a null and an alternative hypothesis.",
+  "topic": "stats-5-1-language-of-hypothesis-testing"
+ },
+ {
+  "term": "Conditional probability",
+  "definition": "The probability of an event occurring given that another event has already occurred.",
+  "topic": "stats-3-2-conditional-probability"
+ },
+ {
+  "term": "Correlation",
+  "definition": "A measure of the strength and direction of the linear relationship between two variables.",
+  "topic": "stats-2-2-scatter-diagrams-and-regression-lines"
+ },
+ {
+  "term": "Resultant force",
+  "definition": "The single force that has the same effect as all the forces acting on an object.",
+  "topic": "mech-8-5-resultant-forces-and-dynamics"
+ },
+ {
+  "term": "Projectile",
+  "definition": "An object moving through the air under the influence of gravity alone.",
+  "topic": "mech-7-5-projectiles"
+ },
+ {
+  "term": "Surd",
+  "definition": "An irrational root that cannot be written as a fraction, such as the square root of 2.",
+  "topic": "pure-2-2-surds"
+ },
+ {
+  "term": "Polynomial",
+  "definition": "An expression made of terms with non-negative whole-number powers of x.",
+  "topic": "pure-2-6-polynomials-and-the-factor-theorem"
+ },
+ {
+  "term": "Factor theorem",
+  "definition": "If f(a) = 0, then (x - a) is a factor of f(x).",
+  "topic": "pure-2-6-polynomials-and-the-factor-theorem"
+ },
+ {
+  "term": "Remainder theorem",
+  "definition": "When f(x) is divided by (x - a), the remainder is f(a).",
+  "topic": "pure-2-6-polynomials-and-the-factor-theorem"
+ },
+ {
+  "term": "Partial fractions",
+  "definition": "Splitting a rational expression into a sum of simpler fractions.",
+  "topic": "pure-2-10-partial-fractions"
+ },
+ {
+  "term": "Chain rule",
+  "definition": "A rule for differentiating a function of a function: multiply the outer derivative by the inner derivative.",
+  "topic": "pure-7-4-product-quotient-and-chain-rules"
+ },
+ {
+  "term": "Product rule",
+  "definition": "The derivative of uv is u times dv/dx plus v times du/dx.",
+  "topic": "pure-7-4-product-quotient-and-chain-rules"
+ },
+ {
+  "term": "Implicit differentiation",
+  "definition": "Differentiating an equation in which y is not written as a function of x, treating y as a function of x.",
+  "topic": "pure-7-5-implicit-and-parametric-differentiation"
+ },
+ {
+  "term": "Integration by parts",
+  "definition": "A method for integrating a product, based on the product rule for differentiation.",
+  "topic": "pure-8-5-integration-by-substitution-and-by-parts"
+ },
+ {
+  "term": "Trapezium rule",
+  "definition": "A method of estimating the area under a curve by splitting it into trapezia.",
+  "topic": "pure-9-4-numerical-integration"
+ },
+ {
+  "term": "Iteration",
+  "definition": "Repeatedly applying a formula to get closer and closer to a root.",
+  "topic": "pure-9-2-iterative-methods"
+ },
+ {
+  "term": "Separation of variables",
+  "definition": "A method for solving a differential equation by putting all the y terms on one side and all the x terms on the other.",
+  "topic": "pure-8-7-solving-differential-equations-by-integration"
+ },
+ {
+  "term": "Sigma notation",
+  "definition": "A shorthand that uses the Greek letter sigma to show the sum of a sequence of terms.",
+  "topic": "pure-4-3-sigma-notation"
+ },
+ {
+  "term": "Unit vector",
+  "definition": "A vector with a magnitude of one.",
+  "topic": "pure-10-2-magnitude-and-direction-of-a-vector"
+ },
+ {
+  "term": "Position vector",
+  "definition": "A vector giving the position of a point relative to the origin.",
+  "topic": "pure-10-4-position-vectors-and-distances"
+ },
+ {
+  "term": "Acceleration",
+  "definition": "The rate of change of velocity.",
+  "topic": "mech-7-1-the-language-of-kinematics"
+ },
+ {
+  "term": "Mutually exclusive events",
+  "definition": "Events that cannot happen at the same time.",
+  "topic": "stats-3-1-mutually-exclusive-and-independent-events"
+ },
+ {
+  "term": "Independent events",
+  "definition": "Events where the outcome of one does not affect the probability of the other.",
+  "topic": "stats-3-1-mutually-exclusive-and-independent-events"
+ },
+ {
+  "term": "Standard deviation",
+  "definition": "A measure of the spread of data about the mean.",
+  "topic": "stats-2-3-measures-of-central-tendency-and-variation"
+ },
+ {
+  "term": "Critical region",
+  "definition": "The set of values of the test statistic for which the null hypothesis is rejected.",
+  "topic": "stats-5-1-language-of-hypothesis-testing"
+ }
+]

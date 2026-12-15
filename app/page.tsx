@@ -15,22 +15,54 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import "katex/contrib/mhchem";
 import { SUBJECT_LABEL, type ChatMessage, type Subject } from "@/types/mobic";
-import { BIOLOGY_BANK, type ExamQuestion } from "../data/biologybank";
-import { CHEMISTRY_BANK } from "../data/chemistrybank";
-import { MATHS_BANK } from "../data/mathsbank";
+import type { ExamQuestion } from "@/types/exam";
+import { fixTex, katexOpts } from "@/lib/tex";
+import { recordEvidence } from "@/lib/evidence";
+import { loadQuestions, type PaperQuestion } from "@/lib/content";
+import { SUBJECT_LIST, examTitle, gradeFor, starterPrompts } from "@/lib/subjects";
 import BlitzGame from "@/components/BlitzGame";
+import GamesHub from "@/components/GamesHub";
+import GameHost from "@/components/games/GameHost";
+import ProgressView from "@/components/progress/ProgressView";
+import NotesView from "@/components/progress/NotesView";
+import PracticeView, { type PracticeLaunch } from "@/components/practice/PracticeView";
+import TopicPage from "@/components/progress/TopicPage";
+import { allTopics as allTopicsOf, getTopic } from "@/lib/topics";
+import { computeStrengths, rank, why as whyTopic } from "@/lib/strengths";
+import { readEvidence, readRatings } from "@/lib/evidence";
+import StyledHome, { Streak } from "@/components/home/StyledHome";
+import { useSummaries } from "@/components/home/useSummaries";
+import { isContentGame, type ContentGameId } from "@/lib/games";
 import ChessRevisionGame from "@/components/ChessRevisionGame";
 import NameWelcomeModal from "@/components/NameWelcomeModal";
+import Onboarding, { MAX_NAME_LENGTH, NAME_KEY, type OnboardingOption } from "@/components/Onboarding";
 import FlashcardsGame from "@/components/FlashcardsGame";
 import RequiredPracticals from "@/components/RequiredPracticals";
+import AppearanceSettings from "@/components/AppearanceSettings";
+import ListenButton from "@/components/ListenButton";
+import PaperTimer from "@/components/PaperTimer";
+import CoursesModal, { type CourseOption } from "@/components/CoursesModal";
+import { readCourses, seedFromHistory, writeCourses, yearLabel, type Course } from "@/lib/courses";
+import { AppearanceContext, useAppearance } from "@/lib/appearanceContext";
+import {
+  TEXT_ZOOM,
+  DEFAULT_APPEARANCE,
+  applyToDocument,
+  buildVars,
+  loadAppearance,
+  resolveTheme,
+  saveAppearance,
+  systemPrefs,
+  type Appearance,
+  type ResolvedTheme,
+} from "@/lib/appearance";
 
 
 type Year = 12 | 13;
-type View = "chat" | "exam" | "blitz" | "chess" | "flashcards" | "practicals";
+type View = "home" | "chat" | "exam" | "practice" | "progress" | "notes" | "topic" | "games" | "blitz" | "chess" | "flashcards" | "practicals" | ContentGameId;
 type ChemPaper = "Paper 1" | "Paper 2" | "Paper 3";
 type UIMsg = ChatMessage & { images?: string[] };
 type ReplyData = NonNullable<ChatMessage["data"]>;
-type Theme = "dark" | "light";
 type SavedChat = {
   id: string;
   title: string;
@@ -52,37 +84,8 @@ type PaperRecord = {
   dateISO: string;
 };
 
-const SUBJECTS: { id: Subject; label: string }[] = [
-  { id: "aqa-biology", label: "Biology" },
-  { id: "aqa-chemistry", label: "Chemistry" },
-  { id: "edexcel-maths", label: "Maths" },
-];
-const SPEC: Record<Subject, string> = {
-  "aqa-biology": "AQA Specification",
-  "aqa-chemistry": "AQA Specification",
-  "edexcel-maths": "Edexcel Specification",
-};
-const BANKS: Record<Subject, readonly ExamQuestion[]> = {
-  "aqa-biology": BIOLOGY_BANK,
-  "aqa-chemistry": CHEMISTRY_BANK,
-  "edexcel-maths": MATHS_BANK,
-};
 /** The three written papers of AQA A-Level Chemistry (7405). */
 const CHEM_PAPERS: ChemPaper[] = ["Paper 1", "Paper 2", "Paper 3"];
-/** Title printed at the top of the exam sheet. */
-const EXAM_TITLE: Record<Subject, Record<Year, string>> = {
-  "aqa-biology": { 12: "AQA AS BIOLOGY (7401)", 13: "AQA A-LEVEL BIOLOGY (7402)" },
-  "aqa-chemistry": { 12: "AQA AS CHEMISTRY (7404)", 13: "AQA A-LEVEL CHEMISTRY (7405)" },
-  "edexcel-maths": { 12: "EDEXCEL AS MATHEMATICS (8MA0)", 13: "EDEXCEL A-LEVEL MATHEMATICS (9MA0)" },
-};
-/** June 2026 qualification boundaries (minimum % for each grade, highest first). */
-const BOUNDARIES: Record<Subject, [string, number][]> = {
-  "aqa-biology": [["A*", 76.5], ["A", 66.9], ["B", 56.2], ["C", 45.4], ["D", 34.6], ["E", 24.2]],
-  "aqa-chemistry": [["A*", 78.0], ["A", 66.3], ["B", 54.0], ["C", 42.0], ["D", 30.3], ["E", 18.7]],
-  "edexcel-maths": [["A*", 84.3], ["A", 69.3], ["B", 56.3], ["C", 43.3], ["D", 30.7], ["E", 18.0]],
-};
-const gradeFor = (subject: Subject, pct: number) =>
-  BOUNDARIES[subject].find(([, min]) => pct >= min)?.[0] ?? "U";
 
 /** Colour of each grade pill (used in the sidebar, the history modal and the save bar). */
 const GRADE_STYLE: Record<string, string> = {
@@ -95,105 +98,6 @@ const GRADE_STYLE: Record<string, string> = {
   U: "bg-red-950/90 text-red-300 border-red-800/80",
 };
 
-/** 30 starter prompts per subject (Year 12 and Year 13); four are sampled at a time. */
-const PROMPT_BANK: Record<Subject, string[]> = {
-  "aqa-biology": [
-    "Explain how the structure of a mitochondrion relates to ATP production",
-    "Compare competitive and non-competitive inhibition",
-    "Describe the induced-fit model of enzyme action [4 marks]",
-    "Why do phospholipids form bilayers but triglycerides do not?",
-    "Describe how a protein's primary structure determines its tertiary structure [5 marks]",
-    "Teach me semi-conservative replication and the evidence from Meselson and Stahl",
-    "Explain what happens to plant and animal cells in solutions of different water potential",
-    "Describe how glucose is absorbed by co-transport in the ileum [5 marks]",
-    "Catalase released 12 cm³ of oxygen in the first 30 s and 18 cm³ in total by 60 s. Calculate the mean rate for each 30 s interval and explain the change",
-    "A root tip sample has 18 cells in mitosis out of 120. Calculate the mitotic index and explain why root tips are used",
-    "Explain the roles of T cells and B cells in the immune response [6 marks]",
-    "How do monoclonal antibodies work in a pregnancy test?",
-    "Explain how the structure of the alveoli increases the rate of gas exchange",
-    "Teach me the oxyhaemoglobin dissociation curve and the Bohr effect",
-    "Explain the cohesion-tension theory of water transport in the xylem [5 marks]",
-    "Why might a base substitution mutation leave a protein unchanged?",
-    "Explain how PCR amplifies DNA and why each temperature is used",
-    "Explain how antibiotic resistance spreads through natural selection [4 marks]",
-    "A habitat has three species with 10, 20 and 30 individuals. Calculate the index of diversity and explain what it shows",
-    "Give me a 6 mark question on the light-dependent reaction",
-    "Explain how the Calvin cycle uses ATP and reduced NADP",
-    "Compare oxidative phosphorylation and substrate-level phosphorylation",
-    "Why is net primary production lower than gross primary production?",
-    "Describe transmission across a cholinergic synapse [6 marks]",
-    "Explain how an action potential travels along a myelinated axon",
-    "Teach me the sliding filament theory of muscle contraction",
-    "Explain how insulin, glucagon and adrenaline control blood glucose concentration",
-    "Explain the role of ADH in osmoregulation [5 marks]",
-    "In a population, 16% show a recessive phenotype. Use Hardy-Weinberg to find the frequency of heterozygotes",
-    "Explain how transcription factors and epigenetics control gene expression",
-  ],
-  "aqa-chemistry": [
-    "Explain the mechanism for nucleophilic substitution of bromoethane with hydroxide ions",
-    "Give me a 6 mark question on Le Chatelier's principle",
-    "How would I convert propan-1-ol into propylamine?",
-    "Explain the trend in first ionisation energy across Period 3, including the exceptions",
-    "Magnesium is 79% ²⁴Mg, 10% ²⁵Mg and 11% ²⁶Mg. Calculate its relative atomic mass and explain how TOF mass spectrometry measures abundance",
-    "Predict and explain the shapes and bond angles of NH₃, BF₃ and SF₆",
-    "Explain why water has a higher boiling point than hydrogen sulfide [3 marks]",
-    "25.0 cm³ of NaOH is neutralised by 21.40 cm³ of 0.100 mol dm⁻³ HCl. Calculate the NaOH concentration",
-    "Teach me Hess's law using an enthalpy cycle",
-    "Burning 0.40 g of ethanol raised the temperature of 100 g of water by 21.0 °C. Calculate the enthalpy of combustion and explain why it differs from the data book value",
-    "Explain how a catalyst increases reaction rate using a Maxwell-Boltzmann distribution [4 marks]",
-    "Explain the trend in reducing power of halide ions with concentrated sulfuric acid",
-    "How do I test for sulfate, halide and ammonium ions?",
-    "Explain the free-radical substitution of methane with chlorine",
-    "Explain why 2-bromopropane is the major product when HBr reacts with propene [5 marks]",
-    "How can I distinguish primary, secondary and tertiary alcohols in the lab?",
-    "Teach me E/Z isomerism using but-2-ene",
-    "Compare substitution and elimination when halogenoalkanes react with potassium hydroxide",
-    "Explain how a Born-Haber cycle is used to find lattice enthalpy",
-    "Why does Gibbs free energy decide whether a reaction is feasible?",
-    "Doubling [A] doubles the rate and doubling [B] quadruples it. Deduce the rate equation and the units of k",
-    "Explain how to find activation energy from an Arrhenius plot",
-    "Give me a 5 mark Kp calculation",
-    "Calculate the pH of 0.100 mol dm⁻³ ethanoic acid (Ka = 1.74 × 10⁻⁵ mol dm⁻³) and state your assumptions",
-    "Explain how a buffer solution resists changes in pH [4 marks]",
-    "How do standard electrode potentials predict whether a redox reaction is feasible?",
-    "Why are transition metal complexes coloured?",
-    "Plan a synthesis of phenylamine from benzene, giving reagents and conditions",
-    "Explain why KCN and dilute acid react with ethanal to give a racemic product [5 marks]",
-    "An ester C₄H₈O₂ has ¹H NMR peaks at δ 1.3 (triplet, 3H), δ 2.0 (singlet, 3H) and δ 4.1 (quartet, 2H). Identify it and explain why",
-  ],
-  "edexcel-maths": [
-    "Find the stationary point of y = x² ln x and determine its nature",
-    "Prove by contradiction that √2 is irrational",
-    "Solve 2x² − 5x − 3 > 0, giving your answer in set notation",
-    "Find the values of k for which x² + kx + 9 = 0 has two distinct real roots [3 marks]",
-    "Teach me how to complete the square and use it to sketch a quadratic",
-    "Use the factor theorem to fully factorise x³ − 4x² + x + 6",
-    "Find the tangent to the circle x² + y² = 25 at the point (3, 4) [4 marks]",
-    "Expand (2 + 3x)⁵ in ascending powers of x up to the x³ term",
-    "Solve 2sin²x + cos x − 1 = 0 for 0° ≤ x < 360°",
-    "Solve 3²ˣ − 10(3ˣ) + 9 = 0",
-    "Differentiate x³ − 2x from first principles [4 marks]",
-    "Find the area enclosed between the curve y = 4x − x² and the x-axis",
-    "How do logarithms turn y = abˣ into a straight-line graph?",
-    "Given a = 3i − 4j and b = i + 5j, find the magnitude and direction of a + 2b",
-    "A ball is thrown vertically upwards at 14.7 m s⁻¹. Find its maximum height and the time taken to return",
-    "Masses of 3 kg and 5 kg hang over a smooth pulley. Find the acceleration and the tension [5 marks]",
-    "Given X ~ B(20, 0.3), find P(X ≤ 4) and explain the method",
-    "Teach me how to carry out a binomial hypothesis test with an example",
-    "Heights are modelled by N(170, 8²) in cm. Find P(X > 182) and explain how to standardise",
-    "Give me a 5 mark integration by parts question",
-    "Use the substitution u = 1 + x² to find ∫ x√(1 + x²) dx",
-    "Write (5x + 1) / ((x − 1)(x + 2)) in partial fractions and integrate it",
-    "Solve dy/dx = xy given that y = 2 when x = 0 [5 marks]",
-    "A curve has parametric equations x = t², y = 2t. Find the equation of the normal at t = 2",
-    "Find dy/dx for x² + xy + y² = 7 at the point (1, 2)",
-    "Explain the Newton-Raphson method and when it can fail",
-    "Write 3 sin θ + 4 cos θ in the form R sin(θ + α) and state its maximum value [4 marks]",
-    "A geometric series has first term 12 and common ratio 2/3. Find the sum to infinity and explain why it converges",
-    "Use the first three terms of the expansion of √(1 + 4x) to estimate √1.04",
-    "P(A) = 0.4, P(B) = 0.5 and P(A ∪ B) = 0.7. Find P(A | B) and test whether A and B are independent",
-  ],
-};
 const PROMPTS_SHOWN = 4;
 /** Random sample (Fisher-Yates), avoiding the prompts currently on screen. Client-side only. */
 const samplePrompts = (bank: string[], avoid: string[]): string[] => {
@@ -208,23 +112,37 @@ const IMAGE_ONLY_PROMPT = "Here is my image. Answer the question in it, or mark 
 const CHATS_KEY = "mobic.chats.v1";
 const SETTINGS_KEY = "mobic.settings.v1";
 const PAPERS_KEY = "mobic_paper_history_v1";
+
+/**
+ * Server errors in words a student can act on. `retry` is false where pressing "Try again" cannot help
+ * (the tutor is not set up on this server, or the request itself was refused).
+ */
+function friendlyChatError(code: string | undefined, message: string | undefined): { text: string; retry: boolean } {
+  const m = message ?? "";
+  if (code === "RATE_LIMITED") return { text: m || "Lots of questions at once. Take a short break, then try again.", retry: true };
+  if (code === "BAD_RESPONSE") return { text: "The tutor's reply came back garbled. Try again.", retry: true };
+  if (code === "SERVER_ERROR" && /api[_ ]?key|missing/i.test(m))
+    return { text: "The tutor isn't available right now. Your question is saved in Recent chats, so you can ask again later.", retry: false };
+  if (code === "SERVER_ERROR") return { text: "The tutor couldn't answer just now. Try again in a moment.", retry: true };
+  if (/too long/i.test(m)) return { text: "That question is too long. Keep it under 2,500 characters.", retry: false };
+  if (code === "BAD_REQUEST") return { text: "That message couldn't be sent. Start a new chat and try again.", retry: false };
+  return { text: "The tutor couldn't answer just now. Try again in a moment.", retry: true };
+}
 const MAX_CHATS = 50;
 const MAX_PAPERS = 500;
+/** Everything per-subject comes from content/subjects.json via lib/subjects.ts. */
+const SUBJECTS: { id: Subject; label: string }[] = SUBJECT_LIST.map((s) => ({ id: s.id, label: s.name }));
+/** The names Flashcards uses for each course. */
+const FLASHCARD_SUBJECT: Record<Subject, "Biology" | "Chemistry" | "Mathematics" | "Physics" | "Further Maths" | "Computer Science" | "Economics"> = {
+  "aqa-biology": "Biology", "aqa-chemistry": "Chemistry", "edexcel-maths": "Mathematics", "aqa-physics": "Physics", "edexcel-further-maths": "Further Maths", "ocr-computer-science": "Computer Science", "edexcel-economics": "Economics",
+};
+const SUBJECT_CARDS: { id: Subject; name: string; code: string }[] = SUBJECT_LIST.map((s) => ({ id: s.id, name: s.name, code: s.code }));
+const SUBJECT_THEME = Object.fromEntries(SUBJECT_LIST.map((s) => [s.id, { ring: s.colour }])) as Record<Subject, { ring: string }>;
+
 const MAX_IMAGES = 4;
 const MAX_IMAGE_SIDE = 1280;
 const JPEG_QUALITY = 0.8;
 
-const SUBJECT_EMOJI: Record<Subject, string> = { "aqa-biology": "B", "aqa-chemistry": "Ch", "edexcel-maths": "∑" };
-const SUBJECT_TINT: Record<Subject, string> = {
-  "aqa-biology": "bg-emerald-500/15 text-emerald-500",
-  "aqa-chemistry": "bg-amber-500/15 text-amber-500",
-  "edexcel-maths": "bg-sky-500/15 font-bold text-sky-500",
-};
-const SUBJECT_CARDS: { id: Subject; name: string; code: string }[] = [
-  { id: "aqa-biology", name: "Biology", code: "AQA 7402" },
-  { id: "aqa-chemistry", name: "Chemistry", code: "AQA 7405" },
-  { id: "edexcel-maths", name: "Maths", code: "Edexcel 9MA0" },
-];
 
 type Contact = { label: string; value: string; href: string; external?: boolean };
 
@@ -233,58 +151,6 @@ const CONTACTS: Contact[] = [
   { label: "Email", value: "omarhawamda009@gmail.com", href: "mailto:omarhawamda009@gmail.com" },
   { label: "LinkedIn", value: "linkedin.com/in/omarhawamda", href: "https://www.linkedin.com/in/omarhawamda/", external: true },
 ];
-
-/** Every neutral colour in the app comes from these variables. */
-const THEMES: Record<Theme, Record<string, string>> = {
-  dark: {
-    colorScheme: "dark",
-    "--m-primary-rgb": "69 96 216",
-    "--m-primary-light-rgb": "122 146 240",
-    "--m-canvas": "#0B1226",
-    "--m-sidebar": "#0E1630",
-    "--m-surface": "#141E3D",
-    "--m-text": "#ECECEF",
-    "--m-heading": "#FFFFFF",
-    "--m-muted": "#A1A1AA",
-    "--m-faint": "#8B8B94",
-    "--m-border": "rgba(157,180,255,0.16)",
-    "--m-border-strong": "rgba(255,255,255,0.22)",
-    "--m-divider": "rgba(255,255,255,0.08)",
-    "--m-box": "rgba(255,255,255,0.03)",
-    "--m-track": "rgba(255,255,255,0.10)",
-    "--m-code-bg": "#0B1226",
-    "--m-btn": "#ECECEF",
-    "--m-btn-text": "#09090B",
-    "--m-accent-text": "#9DB4FF",
-    "--m-error-bg": "#2A1414",
-    "--m-error-border": "#5B2626",
-    "--m-error-text": "#FCA5A5",
-  },
-  light: {
-    colorScheme: "light",
-    "--m-primary-rgb": "59 91 219",
-    "--m-primary-light-rgb": "76 110 245",
-    "--m-canvas": "#F4F6FB",
-    "--m-sidebar": "#FFFFFF",
-    "--m-surface": "#FFFFFF",
-    "--m-text": "#111827",
-    "--m-heading": "#111827",
-    "--m-muted": "#374151",
-    "--m-faint": "#5F6673",
-    "--m-border": "rgba(17,24,39,0.14)",
-    "--m-border-strong": "rgba(17,24,39,0.35)",
-    "--m-divider": "rgba(17,24,39,0.10)",
-    "--m-box": "#E9EEF8",
-    "--m-track": "rgba(17,24,39,0.10)",
-    "--m-code-bg": "#F3F4F6",
-    "--m-btn": "#111827",
-    "--m-btn-text": "#FFFFFF",
-    "--m-accent-text": "#2F4AB8",
-    "--m-error-bg": "#FEF2F2",
-    "--m-error-border": "#FECACA",
-    "--m-error-text": "#991B1B",
-  },
-};
 
 /** Keeps Markdown, code and KaTeX readable in both themes, keeps the exam sheet dark-on-white, and sets up printing. */
 const THEME_CSS = `
@@ -387,130 +253,7 @@ const persistChats = (list: SavedChat[]) => {
   }
 };
 
-/** LaTeX commands starting with "n" that must keep their backslash (not turned into a newline). */
-const TEX_N =
-  "eq|u|abla|e|ot|otin|i|eg|earrow|warrow|leq|geq|less|gtr|mid|parallel|subseteq|supseteq|subset|supset|sim|cong|vdash|Vdash|atural|ewline|ormalsize|o|exists|prec|succ|leftarrow|rightarrow|Leftarrow|Rightarrow|leftrightarrow|Leftrightarrow|plus";
-const LITERAL_NL = new RegExp(`\\\\n(?!(?:${TEX_N})(?![a-zA-Z]))`, "g");
 
-/**
- * Bare LaTeX command names that are repaired inside $...$ and $$...$$.
- * A command is recognised when it is not glued to a preceding letter and not followed by a letter,
- * so "lim_{...}", "sin3x", "3theta" and "frac{...}" are all repaired.
- */
-const TEX_WORDS =
-  "frac|sqrt|pi|theta|alpha|beta|gamma|delta|Delta|sigma|mu|lambda|omega|phi|rho|tau|epsilon|sin|cos|tan|sec|csc|cot|arcsin|arccos|arctan|ln|log|int|sum|prod|lim|infty|times|div|pm|mp|leq|geq|le|ge|neq|approx|equiv|propto|cdot|ldots|cdots|mathrm|text|mathbf|overrightarrow|bar|hat|vec|left|right";
-const BARE_CMD = new RegExp(`(?<![a-zA-Z\\\\])(${TEX_WORDS})(?![a-zA-Z])(\\d?)`, "g");
-/** "\\mathbf{i}" (two backslashes = a KaTeX line break) -> "\mathbf{i}". */
-const DOUBLE_BS = new RegExp(`(?<!\\\\)\\\\\\\\(?=(?:${TEX_WORDS}|to|ce)(?![a-zA-Z]))`, "g");
-/** "$...$" (not currency such as "$5") and "$$...$$". */
-const MATH_SPAN = /\$\$[\s\S]*?\$\$|\$(?=\S)[^$\n]*?(?<=\S)\$(?!\d)/g;
-/** Text inside these commands is prose or chemistry, so bare words there are left alone (a lost backslash is put back). */
-const TEX_PROSE = /(?:\\|(?<![a-zA-Z]))(?:textbf|textit|text|mathrm|ce)\{[^{}]*\}/g;
-/** "fracmathrmdymathrmdx" -> dy/dx, "fracmathrmd^2ymathrmdx^2" -> d²y/dx² (only when no braces were left). */
-const DERIV =
-  /(?:\\|(?<![a-zA-Z]))frac\s*(?:\\?mathrm\{?d\}?|d)(\^\{?2\}?)?\s*([a-zA-Z])\s*(?:\\?mathrm\{?d\}?|d)\s*([a-zA-Z])(\^\{?2\}?)?/g;
-/** "fracsin3xx(1+2x)" -> numerator "sin 3x", denominator "x(1+2x)". */
-const TRIG_FRAC =
-  /(?:\\|(?<![a-zA-Z]))frac(sin|cos|tan|ln|log)(\d*[a-zA-Z])(\d*[a-zA-Z](?:\^\{?\d+\}?)?(?:\([^()]*\))*)/g;
-/** "frac2pi3" -> numerator "2pi", denominator "3"; "fracpi4" -> pi over 4; "frac12" -> 1 over 2. */
-const COLLAPSED_FRAC =
-  /(?:\\|(?<![a-zA-Z]))frac(\d+pi|\d+|pi|[a-zA-Z])(\d+pi|\d+|pi|[a-zA-Z])(?![a-zA-Z0-9{])/g;
-const fracPart = (t: string): string => t.replace(/pi$/, "\\pi");
-/** "overrightarrowOA" -> \overrightarrow{OA}. */
-const ARROW = /(?:\\|(?<![a-zA-Z]))overrightarrow\s*([A-Z]{1,2})(?![a-zA-Z])/g;
-/** "mathbfi" -> \mathbf{i}; "mathrmd" -> \mathrm{d}. Forms that already have braces are not touched. */
-const BOLD = /(?:\\|(?<![a-zA-Z]))mathbf([a-zA-Z0-9])/g;
-const ROMAN = /(?:\\|(?<![a-zA-Z]))mathrm([a-zA-Z])/g;
-/** "xto0", "xtoinfty", "x to -2" -> "x \to ...". */
-const ARROW_TO = /(?<![a-zA-Z\\])([a-zA-Z])\s*to(?=\s*(?:[-+]?\s*\d|\\?infty))/g;
-/** "sinx", "cosx", "lnx" (function glued to one variable). "tanh"/"sinh" are left alone. */
-const TRIG_ONE = /(?<![a-zA-Z\\])(sin|cos|tan|sec|csc|cot|ln|log)(?=[a-gi-z](?![a-zA-Z]))/g;
-/** The subscript of a limit: \lim_{...}. */
-const LIM_SUB = /(\\lim_\{)([^{}]*(?:\{[^{}]*\}[^{}]*)*)(\})/g;
-
-/** Repairs one math span: control characters, lost backslashes, collapsed fractions and lost braces. */
-const fixMath = (span: string): string => {
-  const kept: string[] = [];
-  let s = span
-    // inside maths a control character can only be a mangled "\f", "\b", "\a", "\t" or "\r"
-    .replace(/\x0c/g, "\\f")
-    .replace(/\x08/g, "\\b")
-    .replace(/\x07/g, "\\a")
-    .replace(/\t(?=[a-zA-Z])/g, "\\t")
-    .replace(/\r(?=[a-zA-Z])/g, "\\r");
-  // "\\mathbf" / "\\mathrm" (a line break glued to a command name) -> single backslash
-  s = s.replace(DOUBLE_BS, "\\");
-  // derivatives first: they contain "mathrm", which the prose guard below would otherwise freeze
-  s = s.replace(
-    DERIV,
-    (_m, e1: string | undefined, y: string, x: string, e2: string | undefined) =>
-      `\\frac{\\mathrm{d}${e1 ? "^2" : ""}${y}}{\\mathrm{d}${x}${e2 ? "^2" : ""}}`,
-  );
-  s = s.replace(TEX_PROSE, (x) => `\u0000${kept.push(x.startsWith("\\") ? x : `\\${x}`) - 1}\u0000`);
-  s = s.replace(TRIG_FRAC, (_m, f: string, num: string, den: string) => `\\frac{\\${f} ${num}}{${den}}`);
-  s = s.replace(COLLAPSED_FRAC, (_m, a: string, b: string) => `\\frac{${fracPart(a)}}{${fracPart(b)}}`);
-  s = s.replace(/(\d)pi(?![a-zA-Z])/g, "$1\\pi");
-  s = s.replace(ARROW, "\\overrightarrow{$1}");
-  s = s.replace(BOLD, "\\mathbf{$1}");
-  s = s.replace(ROMAN, "\\mathrm{$1}");
-  s = s.replace(ARROW_TO, "$1 \\to ");
-  s = s.replace(TRIG_ONE, "\\$1 ");
-  s = s.replace(BARE_CMD, (_m, w: string, d: string) => `\\${w}${d ? ` ${d}` : ""}`);
-  // inside \lim_{...}: "x to a" -> "x \to a"
-  s = s.replace(
-    LIM_SUB,
-    (_m, a: string, b: string, c: string) => a + b.replace(/(?<![a-zA-Z\\])([a-zA-Z])\s*to\s*/g, "$1 \\to ") + c,
-  );
-  return s.replace(/\u0000(\d+)\u0000/g, (_m, i: string) => kept[Number(i)]);
-};
-
-/**
- * Display maths ($$...$$) only: over-escaped line breaks go down to "\\", and stray "$" signs
- * inside \text{...} are removed so KaTeX does not give up and print red raw LaTeX.
- */
-const fixDisplay = (span: string): string =>
-  span
-    // 3+ backslashes -> "\\" (a line break); an odd run before a letter keeps one backslash for the command
-    .replace(/\\{3,}/g, (run: string, off: number, all: string) =>
-      run.length % 2 === 1 && /[a-zA-Z]/.test(all[off + run.length] ?? "") ? "\\\\\\" : "\\\\",
-    )
-    .replace(/\\text\{([^{}]*)\}/g, (_m, inner: string) => `\\text{${inner.replace(/(?<!\\)\$/g, "")}}`);
-
-/** Restores LaTeX commands eaten by JSON escapes and turns literal "\n" text into real line breaks. */
-const fixTex = (s: string): string =>
-  s
-    // control characters left behind by JSON escapes: put back the backslash AND the swallowed letter
-    .replace(/\t(?=ext\{|imes|heta|ilde|riangle|au(?![a-z])|an(?![a-z])|o(?![a-z]))/g, "\\t")
-    .replace(/\f(?=rac|orall|lat)/g, "\\f")
-    .replace(/\x08(?=eta|ar\b|ar\{|inom|egin|ullet|oldsymbol|ig(?![a-z])|ot(?![a-z]))/g, "\\b")
-    .replace(/\r(?=ightarrow|ightleftharpoons|ho(?![a-z])|ight|ceil|m\{)/g, "\\r")
-    .replace(/\x07(?=lpha|pprox|ngle|rrow)/g, "\\a")
-    .replace(/\n(?=eq(?![a-z])|abla)/g, "\\n")
-    // "$$ ... $" (display opened with two dollars, closed with one): close it properly
-    .replace(
-      /(^|\n)([ \t]*)\$\$(?!\$)([^$]+?)\$(?!\$)[ \t]*\|?(?=[ \t]*(?:\n|$))/g,
-      (_m, nl: string, ws: string, body: string) => nl + ws + "$$" + body.trim() + "$$",
-    )
-    // inside $...$ and $$...$$: control characters, lost backslashes and braces, collapsed fractions
-    .replace(MATH_SPAN, (m) => (m.startsWith("$$") ? fixDisplay(fixMath(m)) : fixMath(m)))
-    // broken commands, with or without a stray backslash: ext{ \ext{ rac{ \rac{ ce{
-    .replace(/(^|[^a-zA-Z\\])\\*ext\{/g, "$1\\text{")
-    .replace(/(^|[^a-zA-Z\\])\\*rac\{/g, "$1\\frac{")
-    .replace(/(^|[^a-zA-Z\\])ce\{/g, "$1\\ce{")
-    // double carets
-    .replace(/\^\^/g, "^")
-    // literal backslash-n text -> real newline (keeps \neq, \nu, \nabla, ...)
-    .replace(LITERAL_NL, "\n")
-    // headings jammed mid-paragraph: start them on a new paragraph (##-####, or a single # after punctuation)
-    .replace(/([^\n#\\])[ \t]*\n?[ \t]*(?=#{2,4}[ \t])/g, "$1\n\n")
-    .replace(/([.!?:])[ \t]*(?=#[ \t])/g, "$1\n\n")
-    // blank line after every heading line
-    .replace(/^(#{1,4}[ \t]+[^\n]+)\n(?!\n)/gm, "$1\n\n")
-    // tutor section labels always start a fresh paragraph and are followed by a blank line
-    .replace(/([^\n])[ \t]*\n?[ \t]*(?=\*\*(?:Examiner traps|Step-by-step working)\*\*)/g, "$1\n\n")
-    .replace(/(\*\*(?:Examiner traps|Step-by-step working)\*\*)[ \t]*\n?(?!\n)/g, "$1\n\n");
-
-const katexOpts = { strict: false, throwOnError: false };
 
 /* ---------- Exam papers: data helpers ---------- */
 
@@ -834,25 +577,6 @@ const tutorText = (d: ReplyData): string => {
 
 /* ---------- Home dashboard ---------- */
 
-const SUBJECT_THEME: Record<Subject, { ring: string; soft: string; text: string; btn: string; glyph: string }> = {
-  "aqa-biology": { ring: "#10B981", soft: "bg-emerald-500/15", text: "text-emerald-500", btn: "bg-emerald-700 shadow-[0_4px_0_0_#064E3B] hover:bg-emerald-600", glyph: "B" },
-  "aqa-chemistry": { ring: "#F59E0B", soft: "bg-amber-500/15", text: "text-amber-500", btn: "bg-amber-700 shadow-[0_4px_0_0_#78350F] hover:bg-amber-600", glyph: "Ch" },
-  "edexcel-maths": { ring: "#0EA5E9", soft: "bg-sky-500/15", text: "text-sky-500", btn: "bg-sky-700 shadow-[0_4px_0_0_#0C4A6E] hover:bg-sky-600", glyph: "∑" },
-};
-
-const Ring = ({ pct, color, size = 76, children }: { pct: number; color: string; size?: number; children?: ReactNode }) => {
-  const r = (size - 10) / 2;
-  const c = 2 * Math.PI * r;
-  return (
-    <div className="relative shrink-0" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--m-track)" strokeWidth="8" />
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - Math.max(0, Math.min(100, pct)) / 100)} style={{ transition: "stroke-dashoffset .8s ease-out" }} />
-      </svg>
-      <div className="absolute inset-0 flex items-center justify-center">{children}</div>
-    </div>
-  );
-};
 
 const FlameIcon = ({ size = 20 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -860,143 +584,70 @@ const FlameIcon = ({ size = 20 }: { size?: number }) => (
   </svg>
 );
 
-const TILE_STYLE = {
-  paper: "bg-violet-600 shadow-[0_5px_0_0_#4C1D95] hover:bg-violet-500",
-  blitz: "bg-rose-600 shadow-[0_5px_0_0_#881337] hover:bg-rose-500",
-  cards: "bg-teal-700 shadow-[0_5px_0_0_#134E4A] hover:bg-teal-600",
-  chess: "bg-slate-600 shadow-[0_5px_0_0_#1E293B] hover:bg-slate-500",
-  lab: "bg-fuchsia-700 shadow-[0_5px_0_0_#701A75] hover:bg-fuchsia-600",
-} as const;
-
 function Dashboard({
-  name, greeting, subject, year, stats, streak, papersDone, lastChat, onSubject, onPractise, onOpenChat, onGo,
+  name, greeting, stats, courses, streak, papersDone, lastChat, onAsk, onPractise, onOpenChat, onGo, onManageCourses, focus, onOpenTopic, askSlot,
 }: {
+  focus: { id: string; name: string; why: string } | null;
+  onOpenTopic: (id: string) => void;
+  askSlot?: ReactNode;
   name: string;
   greeting: string;
-  subject: Subject;
-  year: Year;
   stats: { id: Subject; label: string; n: number; avg: number; grade: string }[];
+  courses: Course[];
+  onManageCourses: () => void;
   streak: number;
   papersDone: number;
   lastChat: SavedChat | null;
-  onSubject: (s: Subject) => void;
+  onAsk: () => void;
   onPractise: (s: Subject) => void;
   onOpenChat: (c: SavedChat) => void;
   onGo: (v: View) => void;
 }) {
-  const withData = stats.filter((s) => s.n > 0);
-  const overall = withData.length ? withData.reduce((a, b) => a + b.avg, 0) / withData.length : null;
-  const best = withData.length ? withData.reduce((a, b) => (b.avg > a.avg ? b : a)) : null;
-  const tiles: { v: View; label: string; hint: string; style: string; icon: ReactNode }[] = [
-    { v: "exam", label: "Practice papers", hint: "Mark-scheme marked", style: TILE_STYLE.paper, icon: <PaperIcon size={26} /> },
-    { v: "blitz", label: "Speed Blitz", hint: "60 second recall", style: TILE_STYLE.blitz, icon: <span className="text-2xl leading-none">⚡</span> },
-    { v: "flashcards", label: "Flashcards", hint: "Build your decks", style: TILE_STYLE.cards, icon: <CardsIcon size={26} /> },
-    { v: "chess", label: "Revision Chess", hint: "Win moves with recall", style: TILE_STYLE.chess, icon: <ChessIcon size={26} /> },
-    { v: "practicals", label: "Required practicals", hint: "Methods and marks", style: TILE_STYLE.lab, icon: <FlaskIcon size={26} /> },
-  ];
+  const { summaries, week } = useSummaries(courses, stats);
   return (
-    <div className="space-y-8">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-[color:var(--m-muted)]">{year === 12 ? "Year 12 · AS" : "Year 13 · A-Level"}</p>
-          <h1 className="mt-1 text-4xl font-bold leading-tight text-[color:var(--m-heading)]">
-            {greeting}{name ? `, ${name}` : ""}
-          </h1>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <div className={`flex items-center gap-2 rounded-2xl border px-3.5 py-2 ${streak > 0 ? "border-orange-400/40 bg-orange-500/10 text-orange-500" : "border-[color:var(--m-border)] bg-[color:var(--m-surface)] text-[color:var(--m-faint)]"}`}>
-            <FlameIcon size={22} />
-            <div className="leading-none">
-              <div className="font-display text-xl font-bold tabular-nums">{streak}</div>
-              <div className="mt-0.5 text-[11px] font-medium">day streak</div>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 rounded-2xl border border-[color:var(--m-border)] bg-[color:var(--m-surface)] px-3.5 py-2 text-[color:var(--m-accent-text)]">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M8 12.5l3 3 5-6" /></svg>
-            <div className="leading-none">
-              <div className="font-display text-xl font-bold tabular-nums">{papersDone}</div>
-              <div className="mt-0.5 text-[11px] font-medium">papers done</div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Continue card: either pick up the last chat or start something new */}
-      <section className="relative overflow-hidden rounded-3xl border border-[color:var(--m-border)] bg-[color:var(--m-surface)] p-6 shadow-[0_6px_0_0_var(--m-border)] sm:p-7">
-        <div aria-hidden className="graph-paper pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_left,black,transparent_70%)]" />
-        <div className="relative flex flex-wrap items-center justify-between gap-5">
-          <div className="min-w-0 max-w-md">
-            <p className="text-sm font-semibold text-[color:var(--m-accent-text)]">{lastChat ? "Pick up where you left off" : "Start your first session"}</p>
-            <h2 className="mt-1 line-clamp-2 text-2xl font-bold leading-snug text-[color:var(--m-heading)]">{lastChat ? lastChat.title : "Ask anything, get it marked"}</h2>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-[color:var(--m-muted)]">
-              {lastChat ? `${SUBJECTS.find((x) => x.id === lastChat.subject)?.label} · ${new Date(lastChat.updatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "Type a question, paste an exam question, or send a photo of your working. You get the mark scheme, not just an answer."}
-            </p>
-          </div>
-          {lastChat ? (
-            <button onClick={() => onOpenChat(lastChat)} className="btn-chunk">Continue</button>
-          ) : (
-            <button onClick={() => document.querySelector<HTMLTextAreaElement>("textarea")?.focus()} className="btn-chunk">Ask a question</button>
-          )}
-        </div>
-      </section>
-
-      <section aria-labelledby="subj-h">
-        <div className="mb-3 flex items-baseline justify-between">
-          <h2 id="subj-h" className="text-xl font-bold text-[color:var(--m-heading)]">Your subjects</h2>
-          {overall !== null && best && <p className="text-sm text-[color:var(--m-muted)]">Best so far: <span className="font-semibold text-[color:var(--m-text)]">{best.label} {best.grade}</span></p>}
-        </div>
-        <div className="grid gap-3 min-[560px]:grid-cols-3">
-          {stats.map((st) => {
-            const th = SUBJECT_THEME[st.id];
-            const card = SUBJECT_CARDS.find((c) => c.id === st.id)!;
-            const on = subject === st.id;
-            return (
-              <div key={st.id} className={`flex flex-col rounded-2xl border-2 bg-[color:var(--m-surface)] p-4 transition ${on ? "shadow-[0_5px_0_0_var(--m-border)]" : "border-[color:var(--m-border)]"}`} style={on ? { borderColor: th.ring } : undefined}>
-                <button onClick={() => onSubject(st.id)} aria-pressed={on} className="flex items-center gap-4 text-left">
-                  <Ring pct={st.n ? st.avg : 0} color={th.ring}>
-                    {st.n ? <span className="font-display text-base font-bold tabular-nums text-[color:var(--m-heading)]">{Math.round(st.avg)}%</span> : <span className={`font-display text-xl font-bold ${th.text}`}>{th.glyph}</span>}
-                  </Ring>
-                  <div className="min-w-0">
-                    <div className="font-display text-lg font-bold leading-tight text-[color:var(--m-heading)]">{card.name}</div>
-                    <div className="text-xs text-[color:var(--m-muted)]">{card.code}</div>
-                    <div className="mt-1.5 text-xs font-medium text-[color:var(--m-muted)]">{st.n ? `${st.n} paper${st.n === 1 ? "" : "s"} · predicted ${st.grade}` : "No papers yet"}</div>
-                  </div>
-                </button>
-                <button onClick={() => onPractise(st.id)} className={`mt-4 w-full rounded-xl px-3 py-2.5 text-sm font-bold text-white transition active:translate-y-[3px] active:shadow-none ${th.btn}`}>
-                  {st.n ? "Practise again" : "Start a paper"}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section aria-labelledby="prac-h">
-        <h2 id="prac-h" className="mb-3 text-xl font-bold text-[color:var(--m-heading)]">Practise</h2>
-        <div className="grid grid-cols-2 gap-3 min-[560px]:grid-cols-3 lg:grid-cols-5">
-          {tiles.map((t) => (
-            <button key={t.v} onClick={() => onGo(t.v)} className={`group flex flex-col items-start gap-3 rounded-2xl p-4 text-left text-white transition active:translate-y-[4px] active:shadow-none ${t.style}`}>
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/20">{t.icon}</span>
-              <span>
-                <span className="block font-display text-[15px] font-bold leading-tight">{t.label}</span>
-                <span className="mt-0.5 block text-xs text-white">{t.hint}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-      </section>
-    </div>
-  );
+      <StyledHome
+        name={name}
+        greeting={greeting}
+        courses={courses.map((c) => {
+          const card = SUBJECT_CARDS.find((x) => x.id === c.subject)!;
+          const st = stats.find((x) => x.id === c.subject);
+          return { id: c.subject, name: card.name, code: card.code, colour: SUBJECT_THEME[c.subject].ring, yearLabel: `Year ${c.year}`, papers: { n: st?.n ?? 0, avg: st?.avg ?? 0, grade: st?.grade ?? "" } };
+        })}
+        summaries={summaries}
+        week={week}
+        streak={streak}
+        papersDone={papersDone}
+        focus={focus}
+        lastChat={lastChat}
+        onAsk={onAsk}
+        onOpenChat={() => lastChat && onOpenChat(lastChat)}
+        onOpenTopic={onOpenTopic}
+        onPractise={onPractise}
+        onManageCourses={onManageCourses}
+        onGo={onGo}
+        askSlot={askSlot}
+      />
+    );
 }
 
 /* ---------- Shared UI ---------- */
 
+/** "Thinking..." that says more if the wait is long, so a slow reply doesn't look like a frozen one. */
+function Waiting() {
+  const [s, setS] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setS((n) => n + 1), 1000);
+    return () => clearInterval(t);
+  }, []);
+  return <span>{s < 8 ? "Thinking..." : s < 25 ? "Still working. Marking a full answer can take a little while." : "This is taking longer than usual. You can keep waiting, or reload and try again."}</span>;
+}
+
 /** Top-left brand: logo image, hairline divider, two-tone "Mobic AI". Lives inside a `group` button. */
-const Brand = ({ theme }: { theme: Theme }) => (
+const Brand = ({ theme }: { theme: ResolvedTheme }) => (
   <>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src="/logo.png" alt="" className="h-7 w-auto border-0 bg-transparent object-contain" />
-    <span aria-hidden className={`h-5 w-px shrink-0 ${theme === "dark" ? "bg-white/15" : "bg-gray-300"}`} />
+    <span aria-hidden className={`h-5 w-px shrink-0 ${theme === "dark" || theme === "contrast" ? "bg-white/15" : "bg-gray-300"}`} />
     <span className="font-display text-[19px] font-semibold tracking-tight underline-offset-4 group-hover:underline">
       Mobic <span className="text-[color:var(--m-accent-text)]">AI</span>
     </span>
@@ -1011,6 +662,7 @@ const Bar = ({ pct }: { pct: number }) => (
 
 const GradePill = ({ grade, className = "" }: { grade: string; className?: string }) => (
   <span
+    data-grade={grade}
     className={`m-grade inline-flex shrink-0 items-center justify-center rounded-full border px-2 py-0.5 text-[11px] font-semibold leading-none ${
       GRADE_STYLE[grade] ?? GRADE_STYLE.U
     } ${className}`}
@@ -1136,8 +788,24 @@ function Reply({ m, busy, onStep }: { m: UIMsg; busy: boolean; onStep: (s: strin
 
   const explanation = d.explanation && <Md>{d.explanation}</Md>;
 
+  /** Everything in this reply, in reading order, for the Listen button. */
+  const spokenText = () =>
+    [
+      pct !== null ? `You scored ${d.score} out of ${d.maxMarks} marks, ${pct} percent.` : "",
+      pct !== null && d.summary ? d.summary : "",
+      markScheme.length ? `Mark scheme. ${markScheme.map((p, i) => `Point ${i + 1}. ${p}`).join(" ")}` : "",
+      d.working ? `${exFirst && !off ? "Worked example" : "Working"}. ${d.working}` : "",
+      traps.length ? `Examiner traps. ${traps.join(" ")}` : "",
+      d.explanation ?? "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+
   return (
     <div className="w-full max-w-3xl space-y-6">
+      <div className="print:hidden">
+        <ListenButton getText={spokenText} subject="this reply" />
+      </div>
       {showTag && (
         <span className="inline-block max-w-full truncate rounded-full border border-[color:var(--m-border)] px-3 py-1 text-xs text-[color:var(--m-muted)]">
           {d.specTag}
@@ -1213,8 +881,8 @@ const Pill = ({ on, onClick, children, className = "" }: { on: boolean; onClick:
   <button
     onClick={onClick}
     aria-pressed={on}
-    className={`rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition ${
-      on ? "border-primary-light/60 bg-primary/20 text-[color:var(--m-heading)]" : "border-[color:var(--m-border)] text-[color:var(--m-muted)] hover:border-[color:var(--m-border-strong)] hover:text-[color:var(--m-text)]"
+    className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition ${
+      on ? "bg-primary text-white" : "bg-[color:var(--m-track)] text-[color:var(--m-heading)] hover:brightness-95"
     } ${className}`}
   >
     {children}
@@ -1225,12 +893,17 @@ const TopicCard = ({ on, onClick, num, name, wide = false }: { on: boolean; onCl
   <button
     onClick={onClick}
     aria-pressed={on}
-    className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition ${wide ? "sm:col-span-2" : ""} ${
-      on ? "border-primary-light bg-primary/15 ring-1 ring-primary-light" : "border-[color:var(--m-border)] bg-[color:var(--m-surface)] hover:border-primary-light/60"
+    className={`flex min-h-12 items-center gap-3 border-b border-l-4 border-b-[color:var(--m-border)] py-2 pl-3 pr-2 text-left transition ${wide ? "sm:col-span-2" : ""} ${
+      on ? "border-l-primary bg-primary/10" : "border-l-transparent hover:bg-[color:var(--m-box)]"
     }`}
   >
-    <span className={`flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-1.5 font-display text-[13px] font-bold tabular-nums ${on ? "bg-primary text-white" : "bg-[color:var(--m-box)] text-[color:var(--m-accent-text)]"}`}>{num}</span>
-    <span className={`text-[14px] leading-snug ${on ? "font-semibold text-[color:var(--m-heading)]" : "text-[color:var(--m-text)]"}`}>{name}</span>
+    <span className="w-8 shrink-0 text-[13px] font-bold tabular-nums text-[color:var(--m-accent-text)]">{num}</span>
+    <span className={`min-w-0 flex-1 text-[14px] leading-snug ${on ? "font-semibold text-[color:var(--m-heading)]" : "text-[color:var(--m-text)]"}`}>{name}</span>
+    {on && (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0 text-[color:var(--m-accent-text)]">
+        <path d="M4 13l5 5L20 6" />
+      </svg>
+    )}
   </button>
 );
 
@@ -1249,6 +922,13 @@ const PaperIcon = ({ size = 14 }: { size?: number }) => (
   </svg>
 );
 
+const HomeIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
+    <path d="M3 10.5 12 3l9 7.5" />
+    <path d="M5 9v11h14V9" />
+  </svg>
+);
+
 const ChatIcon = ({ size = 14 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
     <path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
@@ -1256,6 +936,28 @@ const ChatIcon = ({ size = 14 }: { size?: number }) => (
 );
 
 /** A chess pawn: round head, collar, tapered body and base. */
+const PracticeIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
+    <rect x="4" y="3" width="16" height="18" rx="2" />
+    <path d="M9.2 8.5a2.8 2.8 0 1 1 4 2.5c-.8.5-1.2 1-1.2 1.8M12 16.5h.01" />
+  </svg>
+);
+const ProgressIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
+    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+  </svg>
+);
+const NotesIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
+    <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6M9 12h6" />
+  </svg>
+);
+const GamesIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
+    <rect x="3" y="7" width="18" height="11" rx="4" />
+    <path d="M8 10v5M5.5 12.5h5M15.5 11.5h.01M18 13.5h.01" />
+  </svg>
+);
 const ChessIcon = ({ size = 14 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0">
     <circle cx="12" cy="6.5" r="3" />
@@ -1347,7 +1049,194 @@ function ContactRow({ label, value, href, external }: Contact) {
   );
 }
 
-function SettingsModal({ theme, onTheme, onClose }: { theme: Theme; onTheme: (t: Theme) => void; onClose: () => void }) {
+/**
+ * The one place to switch course, in the top bar of every page. With a single course there is nothing to
+ * switch, so it is plain text (courses are added from Home or Settings).
+ */
+function CourseSwitcher({
+  courses,
+  subject,
+  year,
+  onPick,
+  onManage,
+}: {
+  courses: Course[];
+  subject: Subject;
+  year: Year;
+  onPick: (s: Subject) => void;
+  onManage: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        btnRef.current?.focus();
+      }
+    };
+    document.addEventListener("mousedown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  const card = SUBJECT_CARDS.find((c) => c.id === subject);
+  if (!card) return null;
+  const label = (
+    <>
+      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: SUBJECT_THEME[subject].ring }} />
+      <span className="truncate font-semibold text-[color:var(--m-heading)]">{card.name}</span>
+      <span className="hidden truncate text-xs text-[color:var(--m-muted)] sm:inline">
+        {card.code} · {yearLabel(year)}
+      </span>
+    </>
+  );
+  if (courses.length <= 1) return <div className="flex min-w-0 items-center gap-2 text-sm">{label}</div>;
+  return (
+    <div ref={ref} className="relative min-w-0">
+      <button
+        ref={btnRef}
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls="course-menu"
+        className="flex min-h-10 min-w-0 items-center gap-2 rounded-lg px-2 text-sm transition hover:bg-[color:var(--m-surface)] -ml-2"
+      >
+        {label}
+        <span className="sr-only">, change course</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={`shrink-0 text-[color:var(--m-muted)] transition ${open ? "rotate-180" : ""}`}>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      {open && (
+        <div id="course-menu" className="absolute left-0 top-full z-30 mt-1 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-[color:var(--m-border)] bg-[color:var(--m-canvas)] p-1 shadow-xl">
+          <ul>
+            {courses.map((c) => {
+              const k = SUBJECT_CARDS.find((x) => x.id === c.subject);
+              const on = c.subject === subject;
+              return (
+                <li key={c.subject}>
+                  <button
+                    onClick={() => {
+                      setOpen(false);
+                      onPick(c.subject);
+                    }}
+                    aria-current={on ? "true" : undefined}
+                    className={`flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-sm transition hover:bg-[color:var(--m-surface)] ${on ? "bg-primary/10" : ""}`}
+                  >
+                    <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: SUBJECT_THEME[c.subject].ring }} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold text-[color:var(--m-heading)]">{k?.name}</span>
+                      <span className="block text-xs text-[color:var(--m-muted)]">
+                        {k?.code} · {yearLabel(c.year)}
+                      </span>
+                    </span>
+                    {on && (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0 text-[color:var(--m-accent-text)]">
+                        <path d="m5 12 5 5L20 7" />
+                      </svg>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-1 border-t border-[color:var(--m-divider)] pt-1">
+            <button
+              onClick={() => {
+                setOpen(false);
+                onManage();
+              }}
+              className="flex min-h-11 w-full items-center rounded-lg px-3 text-left text-sm font-semibold text-[color:var(--m-accent-text)] transition hover:bg-[color:var(--m-surface)]"
+            >
+              Add or change courses
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Change the name the app greets the student with. */
+function NameSetting({ name, onName }: { name: string; onName: (name: string) => void }) {
+  const [value, setValue] = useState(name);
+  const [saved, setSaved] = useState(false);
+  const cleaned = value.trim().replace(/\s+/g, " ");
+  const changed = cleaned !== name;
+  return (
+    <section aria-labelledby="set-name">
+      <h3 id="set-name" className="mb-2 text-[13px] font-semibold text-[color:var(--m-muted)]">
+        Your name
+      </h3>
+      <form
+        className="flex flex-wrap items-center gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          onName(cleaned);
+          setValue(cleaned);
+          setSaved(true);
+        }}
+      >
+        <label htmlFor="set-name-input" className="sr-only">
+          Your first name
+        </label>
+        <input
+          id="set-name-input"
+          type="text"
+          value={value}
+          maxLength={MAX_NAME_LENGTH}
+          autoComplete="given-name"
+          spellCheck={false}
+          placeholder="Your first name"
+          onChange={(e) => {
+            setValue(e.target.value);
+            setSaved(false);
+          }}
+          className="min-h-11 min-w-0 flex-1 rounded-xl border-2 border-[color:var(--m-field)] bg-[color:var(--m-surface)] px-3 text-[color:var(--m-heading)] outline-none placeholder:text-[color:var(--m-faint)] focus:border-primary"
+        />
+        <button
+          type="submit"
+          disabled={!changed}
+          className="min-h-11 cursor-pointer rounded-full bg-[color:var(--m-track)] px-5 text-sm font-semibold text-[color:var(--m-heading)] transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Save name
+        </button>
+      </form>
+      <p role="status" className={saved ? "mt-1.5 text-sm text-[color:var(--m-text)]" : "sr-only"}>
+        {saved ? (cleaned ? `Saved. We'll call you ${cleaned}.` : "Saved. We won't use a name.") : ""}
+      </p>
+    </section>
+  );
+}
+
+function SettingsModal({
+  appearance,
+  resolved,
+  onChange,
+  courses,
+  onManageCourses,
+  onTour,
+  onClose,
+  name,
+  onName,
+}: {
+  name: string;
+  onName: (name: string) => void;
+  courses: Course[];
+  onManageCourses: () => void;
+  onTour: () => void;
+  appearance: Appearance;
+  resolved: ResolvedTheme;
+  onChange: (patch: Partial<Appearance>) => void;
+  onClose: () => void;
+}) {
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -1393,43 +1282,65 @@ function SettingsModal({ theme, onTheme, onClose }: { theme: Theme; onTheme: (t:
         </div>
 
         <div className="space-y-6 overflow-y-auto px-5 py-5">
-          <section>
-            <Label>Appearance</Label>
-            <div role="group" aria-label="Colour theme" className="grid grid-cols-2 gap-1 rounded-xl bg-[color:var(--m-surface)] p-1">
-              {(["dark", "light"] as Theme[]).map((t) => (
-                <button
-                  key={t}
-                  aria-pressed={theme === t}
-                  onClick={() => onTheme(t)}
-                  className={`cursor-pointer rounded-lg border px-3 py-2 text-sm transition ${
-                    theme === t
-                      ? "border-[color:var(--m-border)] bg-[color:var(--m-canvas)] font-medium text-[color:var(--m-text)] shadow-sm"
-                      : "border-transparent text-[color:var(--m-muted)] hover:text-[color:var(--m-text)]"
-                  }`}
-                >
-                  {t === "dark" ? "Dark mode" : "Light mode"}
-                </button>
+          <NameSetting name={name} onName={onName} />
+
+          <section aria-labelledby="set-courses">
+            <h3 id="set-courses" className="mb-2 text-[13px] font-semibold text-[color:var(--m-muted)]">
+              Your courses
+            </h3>
+            <ul className="mb-3 divide-y divide-[color:var(--m-border)] border-y border-[color:var(--m-border)] text-sm">
+              {courses.map((c) => (
+                <li key={c.subject} className="flex items-center justify-between gap-3 py-2">
+                  <span className="font-medium text-[color:var(--m-text)]">{SUBJECTS.find((x) => x.id === c.subject)?.label}</span>
+                  <span className="text-[color:var(--m-muted)]">{yearLabel(c.year)}</span>
+                </li>
               ))}
-            </div>
+            </ul>
+            <button
+              type="button"
+              onClick={onManageCourses}
+              className="cursor-pointer rounded-xl border-2 border-[color:var(--m-field)] px-4 py-2 text-sm font-semibold text-[color:var(--m-text)] transition hover:border-primary-light"
+            >
+              Add or change courses
+            </button>
+          </section>
+
+          <AppearanceSettings appearance={appearance} resolved={resolved} onChange={onChange} />
+
+          <section aria-labelledby="set-tour">
+            <h3 id="set-tour" className="mb-2 text-[13px] font-semibold text-[color:var(--m-muted)]">
+              New to Mobic?
+            </h3>
+            <button
+              type="button"
+              onClick={onTour}
+              className="cursor-pointer rounded-xl border-2 border-[color:var(--m-field)] px-4 py-2 text-sm font-semibold text-[color:var(--m-text)] transition hover:border-primary-light"
+            >
+              Take the tour
+            </button>
           </section>
 
           <section>
             <Label>About Mobic AI</Label>
             <p className="text-sm leading-relaxed text-[color:var(--m-muted)]">
               Mobic AI is an AI-powered UK A-Level revision assistant built specifically for{" "}
-              <strong className="font-semibold text-[color:var(--m-text)]">AQA Biology (7402)</strong>,{" "}
-              <strong className="font-semibold text-[color:var(--m-text)]">AQA Chemistry (7405)</strong> and{" "}
-              <strong className="font-semibold text-[color:var(--m-text)]">Edexcel Mathematics (9MA0)</strong>. It offers step-by-step concept
+              <strong className="font-semibold text-[color:var(--m-text)]">Biology, Chemistry, Maths, Physics, Further Maths, Computer Science and Economics</strong>
+              {" "}across AQA, Edexcel and OCR. It offers step-by-step concept
               breakdowns, specification-aligned mark schemes, worked examples and photo marking of handwritten work.
             </p>
           </section>
 
           <section>
-            <Label>Built by &amp; contact</Label>
+            <Label>Credits &amp; contact</Label>
             <p className="mb-3 text-sm leading-relaxed text-[color:var(--m-muted)]">
-              Built by <strong className="font-semibold text-[color:var(--m-text)]">Omar Hawamda</strong>, a 17-year-old UK sixth-form student
+              Built and managed by <strong className="font-semibold text-[color:var(--m-text)]">Omar Hawamda</strong>, a 17-year-old UK sixth-form student
               studying A-Level Biology, Chemistry, and Mathematics.
             </p>
+            <p className="mb-1 text-sm leading-relaxed text-[color:var(--m-muted)]">
+              Also developed by <strong className="font-semibold text-[color:var(--m-text)]">Samuel Martin</strong>, a UK sixth-form student
+              studying Computer Science, Economics and Electronics.
+            </p>
+            <p className="mb-3 text-xs leading-relaxed text-[color:var(--m-muted)]">GitHub profile linked in the README.</p>
             <div className="space-y-2">
               {CONTACTS.map((c) => (
                 <ContactRow key={c.label} {...c} />
@@ -1744,7 +1655,7 @@ function TutorDrawer({
         <button
           onClick={onAsk}
           disabled={t.loading || !t.draft.trim()}
-          className="rounded border border-primary bg-primary px-3 py-1.5 font-sans text-[13px] font-medium text-white transition hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded border border-primary bg-primary px-3 py-1.5 font-sans text-[13px] font-medium text-white transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Ask
         </button>
@@ -1758,13 +1669,30 @@ function ExamView({
   year,
   onSwitchToBiology,
   onSavePaper,
+  onRevise,
+  start,
+  onStarted,
+  onOpenTopic,
 }: {
   subject: Subject;
   year: Year;
+  start: string | null;
+  onStarted: () => void;
+  onOpenTopic: (topicName: string) => void;
+  onRevise: (topic: string) => void;
   onSwitchToBiology: () => void;
   onSavePaper: (r: PaperRecord) => void;
 }) {
-  const bank = BANKS[subject];
+  const settings = useAppearance();
+  const [bank, setBank] = useState<PaperQuestion[] | null>(null); // loaded on demand, one file per subject
+  const [bankFailed, setBankFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    loadQuestions(subject).then((b) => live && setBank(b)).catch(() => live && setBankFailed(true));
+    return () => {
+      live = false;
+    };
+  }, [subject]);
   const subjectName = SUBJECTS.find((s) => s.id === subject)?.label ?? "";
   const [allTopics, setAllTopics] = useState(true);
   const [sel, setSel] = useState<string[]>([]);
@@ -1776,12 +1704,13 @@ function ExamView({
   const [showMS, setShowMS] = useState<Record<string, boolean>>({});
   const [scores, setScores] = useState<Record<string, string>>({}); // per-question self-marks, by q.key
   const [saved, setSaved] = useState(false);
+  const paperUid = useRef(uid());
   const [tutor, setTutor] = useState<Record<string, Tutor>>({}); // cached by bank question id
 
   const isChem = subject === "aqa-chemistry";
   const activePaper: ChemPaper | null = isChem ? chemPaper : null;
 
-  const pool = useMemo(() => bank.map(toNQ).filter((q) => inYear(subject, year, q)), [bank, subject, year]);
+  const pool = useMemo(() => (bank ?? []).map(toNQ).filter((q) => inYear(subject, year, q)), [bank, subject, year]);
   const topics = useMemo(
     () =>
       Array.from(new Set(pool.map((q) => q.topic).filter(Boolean))).sort((a, b) =>
@@ -1795,6 +1724,42 @@ function ExamView({
     : allTopics
       ? pool
       : pool.filter((q) => sel.includes(q.topic));
+
+  /** Topics where the student has marked questions, weakest first. Only topics under 70% are suggested. */
+  const weak = useMemo(() => {
+    if (!paper) return [];
+    const by = new Map<string, { got: number; of: number }>();
+    for (const q of paper) {
+      const v = scores[q.key];
+      if (v === undefined || v === "" || !q.topic) continue;
+      const t = by.get(q.topic) ?? { got: 0, of: 0 };
+      t.got += Number(v) || 0;
+      t.of += q.marks;
+      by.set(q.topic, t);
+    }
+    return Array.from(by, ([topic, t]) => ({ topic, ...t, pct: t.of ? (t.got / t.of) * 100 : 0 }))
+      .filter((t) => t.pct < 70)
+      .sort((a, b) => a.pct - b.pct)
+      .slice(0, 3);
+  }, [paper, scores]);
+
+  // a topic page asked for practice on this topic: build the paper as soon as the questions are loaded
+  useEffect(() => {
+    if (!start || !bank) return;
+    const t = start;
+    onStarted();
+    // use the topic's own questions; if there are only a few, use the rest of its unit
+    let names = [t];
+    if (pool.filter((q) => q.topic === t).length < 3) {
+      const tp = allTopicsOf(subject).find((x) => x.name === t);
+      if (tp) names = allTopicsOf(subject).filter((x) => x.unit === tp.unit).map((x) => x.name);
+    }
+    setSel(names);
+    setAllTopics(false);
+    setChemPaper(null);
+    generate(names, 6);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [start, bank]);
 
   const patchTutor = (id: string, fn: (t: Tutor) => Tutor) =>
     setTutor((s) => ({ ...s, [id]: fn(s[id] ?? EMPTY_TUTOR) }));
@@ -1852,19 +1817,35 @@ function ExamView({
     patchTutor(q.id, (x) => ({ ...x, draft: "" }));
   };
 
+  if (!bank) {
+    return (
+      <div className="mx-auto max-w-3xl">
+        <h1 className="text-xl font-semibold tracking-tight text-[color:var(--m-heading)]">Papers</h1>
+        {bankFailed ? (
+          <p role="alert" className="mt-3 text-[15px] text-[color:var(--m-error-text)]">
+            Couldn&apos;t load the {subjectName} questions. Check your connection and reload the page.
+          </p>
+        ) : (
+          <p role="status" className="mt-3 text-[15px] text-[color:var(--m-muted)]">
+            Loading {subjectName} questions...
+          </p>
+        )}
+      </div>
+    );
+  }
   if (bank.length === 0) {
     return (
       <div className="mx-auto flex min-h-full max-w-md flex-col justify-center">
         <div className="rounded-2xl border border-[color:var(--m-border)] bg-[color:var(--m-surface)] px-6 py-8 text-center">
-          <h2 className="text-lg font-semibold text-[color:var(--m-heading)]">Exam Papers</h2>
+          <h2 className="text-lg font-semibold text-[color:var(--m-heading)]">Papers</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-[color:var(--m-muted)]">
             The {subjectName} question bank is being populated soon. Check back shortly.
           </p>
           <button
             onClick={onSwitchToBiology}
-            className="mt-5 cursor-pointer rounded-lg border border-primary bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-light"
+            className="mt-5 cursor-pointer rounded-lg border border-primary bg-primary px-4 py-2 text-sm font-medium text-white transition hover:brightness-90"
           >
-            Switch to Biology ({BIOLOGY_BANK.length} questions ready)
+            Switch to Biology
           </button>
         </div>
       </div>
@@ -1897,13 +1878,14 @@ function ExamView({
     setAllTopics(false);
   };
 
-  const generate = () => {
-    const p = buildPaper(filtered, count);
+  const generate = (only?: string | string[], n?: number) => {
+    const onlyList = typeof only === "string" ? [only] : only;
+    const p = buildPaper(onlyList ? pool.filter((q) => onlyList.includes(q.topic)) : filtered, n ?? count);
     setPaper(p);
     setMeta({
       subject,
       year,
-      topics: activePaper || allTopics ? [] : sel,
+      topics: onlyList ?? (activePaper || allTopics ? [] : sel),
       paper: activePaper,
       total: p.reduce((s, q) => s + q.marks, 0),
     });
@@ -1911,6 +1893,7 @@ function ExamView({
     setShowMS({});
     setScores({});
     setSaved(false);
+    paperUid.current = uid();
   };
 
   const setMark = (key: string, v: string) => {
@@ -1923,6 +1906,14 @@ function ExamView({
   const earned = paper ? paper.reduce((n, q) => n + (Number(scores[q.key]) || 0), 0) : 0;
   const pct = total > 0 ? (earned / total) * 100 : 0;
   const grade = meta ? gradeFor(meta.subject, pct) : "U";
+
+  const practiseTopic = (t: string) => {
+    setSel([t]);
+    setAllTopics(false);
+    setChemPaper(null);
+    generate(t);
+    document.querySelector(".m-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const savePaper = () => {
     if (!meta || markedCount === 0) return;
@@ -1937,22 +1928,28 @@ function ExamView({
       grade,
       dateISO: new Date().toISOString(),
     });
+    // each marked question is evidence for its topic; saving again replaces rather than double-counts
+    recordEvidence(
+      paper
+        .filter((q) => scores[q.key] !== undefined && scores[q.key] !== "")
+        .map((q) => ({ subject: meta.subject, topic: q.topic, src: "paper" as const, got: Number(scores[q.key]) || 0, max: q.marks, ref: `paper:${paperUid.current}:${q.key}` })),
+    );
     setSaved(true);
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
+    <div className="m-page space-y-8">
       <div className="space-y-5 print:hidden">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[color:var(--m-heading)]">Exam Papers</h1>
-          <p className="mt-1 text-sm text-[color:var(--m-muted)]">
-            {SUBJECT_LABEL[subject]} · {year === 12 ? "Year 12 (AS)" : "Year 13 (Full A-Level)"}
+          <h1 className="text-3xl font-bold leading-tight text-[color:var(--m-heading)]">Papers</h1>
+          <p className="mt-1 text-[15px] text-[color:var(--m-muted)]">
+            {SUBJECT_LABEL[subject]} · {yearLabel(year)}
           </p>
         </div>
 
         <div>
           <Label>Topics</Label>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-x-6 sm:grid-cols-2 min-[1700px]:grid-cols-3">
             <TopicCard on={allTopics && !activePaper} onClick={selectAllTopics} num="★" name="All topics" wide />
             {topics.map((t) => {
               const m = /^([\d.]+)\s+(.*)$/.exec(t);
@@ -2012,29 +2009,44 @@ function ExamView({
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        {/* On a phone the topic list pushes this below the fold, so until a paper exists it sticks above the tab bar. */}
+        <div
+          className={`flex flex-wrap items-center gap-2 ${
+            paper ? "" : "max-md:sticky max-md:-bottom-10 max-md:z-10 max-md:-mx-4 max-md:border-t max-md:border-[color:var(--m-divider)] max-md:bg-[color:var(--m-canvas)] max-md:px-4 max-md:py-3"
+          }`}
+        >
+          {!paper && (
+            <span className="mr-auto text-sm text-[color:var(--m-muted)] md:hidden">
+              {count} {count === 1 ? "question" : "questions"} · {activePaper ?? (allTopics ? "All topics" : `${sel.length} ${sel.length === 1 ? "topic" : "topics"}`)}
+            </span>
+          )}
           <button
-            onClick={generate}
+            onClick={() => generate()}
             disabled={filtered.length === 0}
-            className="cursor-pointer rounded-lg border border-primary bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition hover:border-primary-light hover:bg-primary-light disabled:cursor-not-allowed disabled:border-[color:var(--m-border)] disabled:bg-[color:var(--m-track)] disabled:text-[color:var(--m-faint)]"
+            className="cursor-pointer rounded-lg border border-primary bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-90 disabled:cursor-not-allowed disabled:border-[color:var(--m-border)] disabled:bg-[color:var(--m-track)] disabled:text-[color:var(--m-faint)]"
           >
             {paper ? "New paper" : "Generate paper"}
           </button>
-          <button
-            onClick={() => window.print()}
-            disabled={!paper}
-            className="cursor-pointer rounded-lg border border-[color:var(--m-border)] px-4 py-2 text-sm text-[color:var(--m-text)] transition hover:border-[color:var(--m-border-strong)] disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Print / Save PDF
-          </button>
+          {paper && (
+            <button
+              onClick={() => window.print()}
+              className="cursor-pointer rounded-lg border border-[color:var(--m-border)] px-4 py-2 text-sm text-[color:var(--m-text)] transition hover:border-[color:var(--m-border-strong)]"
+            >
+              Print / Save PDF
+            </button>
+          )}
         </div>
       </div>
+
+      {paper && meta && (
+        <PaperTimer baseMinutes={Math.round(meta.total * 1.2)} extraPercent={settings.extraTime} resetKey={paper.map((q) => q.key).join("|")} />
+      )}
 
       {paper && meta && (
         <article className="paper m-paper mx-auto max-w-3xl rounded-sm border border-neutral-300 bg-white p-6 font-sans text-neutral-950 shadow-sm [color-scheme:light] sm:p-10">
           <header className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b-2 border-black pb-3 font-sans">
             <div className="min-w-0">
-              <h2 className="text-[17px] font-bold uppercase leading-snug text-neutral-950">{EXAM_TITLE[meta.subject][meta.year]}</h2>
+              <h2 className="text-[17px] font-bold uppercase leading-snug text-neutral-950">{examTitle(meta.subject, meta.year)}</h2>
               <p className="mt-0.5 text-[13px] text-neutral-700">
                 Custom Practice Paper ·{" "}
                 {meta.paper
@@ -2048,7 +2060,7 @@ function ExamView({
             </div>
             <div className="shrink-0 border border-black px-3 py-1.5 font-sans text-xs leading-relaxed text-neutral-950">
               <div>Total marks: {meta.total}</div>
-              <div>Time allowed: {Math.round(meta.total * 1.2)} minutes</div>
+              <div>Time allowed: {Math.round(Math.round(meta.total * 1.2) * (1 + settings.extraTime / 100))} minutes{settings.extraTime ? ` (incl. ${settings.extraTime}% extra)` : ""}</div>
             </div>
           </header>
 
@@ -2138,6 +2150,20 @@ function ExamView({
                       <button className={explainBtn} aria-expanded={!!t?.open} onClick={() => toggleTutor(q, i + 1)}>
                         Explain with AI
                       </button>
+                      <ListenButton
+                        className={sheetBtn + " inline-flex items-center gap-1.5"}
+                        subject={`question ${i + 1}`}
+                        getText={() =>
+                          [
+                            `Question ${i + 1}. ${q.stem}`,
+                            ...q.parts.map((p) => `${p.label ? `Part ${p.label}. ` : ""}${p.text}`),
+                            showModel[q.key] ? `Model answer. ${q.model}` : "",
+                            showMS[q.key] ? `Mark scheme. ${q.ms.join(" ")}` : "",
+                          ]
+                            .filter(Boolean)
+                            .join("\n\n")
+                        }
+                      />
                       {q.marks > 0 && (
                         <label className="ml-auto flex items-center gap-1.5 font-sans text-[13px] text-neutral-700 print:hidden">
                           Mark:
@@ -2208,7 +2234,7 @@ function ExamView({
                   className={`ml-auto cursor-pointer rounded-lg border px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed ${
                     saved
                       ? "border-emerald-400/70 bg-emerald-500/25 text-emerald-300"
-                      : "border-primary bg-primary text-white hover:border-primary-light hover:bg-primary-light disabled:border-white/10 disabled:bg-white/10 disabled:text-neutral-500"
+                      : "border-primary bg-primary text-white hover:brightness-90 disabled:border-white/10 disabled:bg-white/10 disabled:text-neutral-500"
                   }`}
                 >
                   {saved ? "Saved!" : "Save Score to Tracker"}
@@ -2220,6 +2246,44 @@ function ExamView({
                 only, because a practice paper is not a real exam.
               </p>
             </div>
+
+            {markedCount > 0 && (
+              <div className="mt-6" aria-live="polite">
+                <h2 className="text-lg font-semibold text-neutral-950">What to revise next</h2>
+                {weak.length === 0 ? (
+                  <p className="mt-1 text-[15px] leading-relaxed text-neutral-700">
+                    {markedCount < paper.length
+                      ? `Mark the other ${paper.length - markedCount} question${paper.length - markedCount === 1 ? "" : "s"} to see which topics need work.`
+                      : "Every topic is at 70% or better. Try a new paper to keep it fresh, or pick a harder mix of topics."}
+                  </p>
+                ) : (
+                  <>
+                    <p className="mt-1 text-[15px] leading-relaxed text-neutral-700">These topics lost you the most marks. Start at the top.</p>
+                    <ul className="mt-2 divide-y divide-neutral-300 border-y border-neutral-300">
+                      {weak.map((w) => (
+                        <li key={w.topic} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
+                          <div className="min-w-0 flex-1">
+                            <div className="text-[15px] font-semibold leading-snug text-neutral-950">{w.topic}</div>
+                            <div className="text-[13px] tabular-nums text-neutral-700">
+                              {w.got} of {w.of} marks · {Math.round(w.pct)}%
+                            </div>
+                          </div>
+                          <button onClick={() => onOpenTopic(w.topic)} className={sheetBtn}>
+                            Notes and steps
+                          </button>
+                          <button onClick={() => onRevise(w.topic)} className={sheetBtn}>
+                            Ask the tutor
+                          </button>
+                          <button onClick={() => practiseTopic(w.topic)} className={sheetBtn}>
+                            Practise this topic
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            )}
           </section>
         </article>
       )}
@@ -2229,15 +2293,40 @@ function ExamView({
 
 export default function Page() {
   const [subject, setSubject] = useState<Subject>("aqa-biology");
-  const [year, setYear] = useState<Year>(13);
-  const [view, setView] = useState<View>("chat");
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [coursesOpen, setCoursesOpen] = useState(false);
+  const [topicId, setTopicId] = useState<string | null>(null);
+  const [topicFrom, setTopicFrom] = useState<"progress" | "notes">("progress");
+  const [gameTopic, setGameTopic] = useState<string | null>(null); // set when a game was started from a topic page
+  const [practiceLaunch, setPracticeLaunch] = useState<PracticeLaunch | null>(null); // a topic page asked for a practice test
+  const [examStart, setExamStart] = useState<string | null>(null); // topic name to practise when the paper builder opens
+  const [focus, setFocus] = useState<{ id: string; name: string; why: string } | null>(null);
+  const year: Year = courses.find((c) => c.subject === subject)?.year ?? 13;
+  const [view, setView] = useState<View>("home");
   const [marks, setMarks] = useState(0);
   const [starters, setStarters] = useState<string[]>([]);
   const [shuffle, setShuffle] = useState(0);
-  const [theme, setTheme] = useState<Theme>("light");
+  const [appearance, setAppearance] = useState<Appearance>(DEFAULT_APPEARANCE);
+  const [sys, setSys] = useState({ dark: false, moreContrast: false, reduceMotion: false });
+  const resolved: ResolvedTheme = resolveTheme(appearance.theme, sys.dark, sys.moreContrast);
+  const reduceMotion = appearance.motion === "reduce" || (appearance.motion === "system" && sys.reduceMotion);
+  const changeAppearance = (patch: Partial<Appearance>) => setAppearance((a) => ({ ...a, ...patch }));
+  // Text zoom shrinks the layout's usable width, so on small screens it is capped: the page is built to work down to 320px wide.
+  const [viewW, setViewW] = useState(1440);
+  useEffect(() => {
+    const on = () => setViewW(window.innerWidth);
+    on();
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  // Never let the effective width drop below the narrowest width of the layout tier the device is in.
+  const minEffective = viewW >= 768 ? 768 : viewW >= 640 ? 640 : 320;
+  const zoom = Math.max(1, Math.min(TEXT_ZOOM[appearance.textSize], viewW / minEffective));
+  const narrow = viewW / zoom < 380;
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState<HistoryFilter | null>(null);
   const [showWelcome, setShowWelcome] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
   const [pending, setPending] = useState(0); // photos still being compressed
   const [msgs, setMsgs] = useState<UIMsg[]>([]);
   const [input, setInput] = useState("");
@@ -2245,6 +2334,14 @@ export default function Page() {
   const [loading, setLoading] = useState(false);
   const [loadingId, setLoadingId] = useState<string | null>(null); // which chat the pending request belongs to
   const [error, setError] = useState<string | null>(null);
+  const [retryable, setRetryable] = useState(true); // false for errors a retry can't fix (e.g. the tutor isn't set up)
+  /** Show a failed send in plain language; `retry` says whether "Try again" can help. */
+  const failSend = (text: string, retry: boolean) => {
+    setError(text);
+    setRetryable(retry);
+  };
+  const [deleted, setDeleted] = useState<{ chat: SavedChat; index: number; wasActive: boolean } | null>(null);
+  const undoTimer = useRef<number | null>(null);
   const [papers, setPapers] = useState<PaperRecord[]>([]);
   const [chats, setChats] = useState<SavedChat[]>([]);
   const [activeId, setActiveIdState] = useState<string | null>(null);
@@ -2313,15 +2410,44 @@ export default function Page() {
             .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0)),
         );
     } catch {}
+    let legacyTheme: unknown;
+    let savedSubject: unknown;
+    let savedYear: unknown;
     try {
       const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "null");
       if (s) {
-        if (SUBJECTS.some((x) => x.id === s.subject)) setSubject(s.subject);
-        if (s.year === 12 || s.year === 13) setYear(s.year);
-        if (s.theme === "dark" || s.theme === "light") setTheme(s.theme);
+        savedSubject = s.subject;
+        savedYear = s.year;
+        legacyTheme = s.theme;
         if (typeof s.marks === "number" && s.marks >= 0 && s.marks <= 20) setMarks(s.marks);
       }
     } catch {}
+    // Courses: the subjects this student studies and their year in each. Students who used the app before this existed
+    // are given a starting list from their saved subject, papers and chats; brand-new students are asked.
+    try {
+      const valid = SUBJECTS.map((x) => x.id);
+      const query = new URLSearchParams(window.location.search);
+      const friendLink = query.get("mode") === "friend" || query.has("host");
+      let list = readCourses(valid);
+      if (list === null) {
+        const read = (key: string) => {
+          try {
+            const v = JSON.parse(localStorage.getItem(key) ?? "[]");
+            return Array.isArray(v) ? v : [];
+          } catch {
+            return [];
+          }
+        };
+        list = seedFromHistory({ savedSubject, savedYear, papers: read(PAPERS_KEY), chats: read(CHATS_KEY), valid });
+      }
+      // friend-challenge links go straight to the chessboard, so they are never held up by a menu
+      if (list.length === 0 && friendLink) list = [{ subject: "aqa-biology", year: 13 }];
+      setCourses(list);
+      const wanted = valid.includes(savedSubject as Subject) ? (savedSubject as Subject) : undefined;
+      if (list.length) setSubject(wanted && list.some((c) => c.subject === wanted) ? wanted : list[0].subject);
+    } catch {}
+    setAppearance(loadAppearance(legacyTheme));
+    setSys(systemPrefs());
     // first visit only: no name key saved yet (never for friend-challenge links, which go straight to the chessboard)
     try {
       const query = new URLSearchParams(window.location.search);
@@ -2342,17 +2468,33 @@ export default function Page() {
   useEffect(() => {
     if (!ready) return;
     try {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ subject, year, marks, theme }));
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ subject, marks }));
     } catch {}
-  }, [subject, year, marks, theme, ready]);
-  // Match the page behind the app (visible on mobile overscroll) to the theme.
+  }, [subject, marks, ready]);
   useEffect(() => {
-    document.body.style.backgroundColor = THEMES[theme]["--m-canvas"];
-    document.documentElement.style.colorScheme = theme;
-  }, [theme]);
+    if (ready && courses.length) writeCourses(courses);
+  }, [courses, ready]);
+  // A new student chooses their courses straight after the welcome screen.
+  useEffect(() => {
+    if (ready && !showWelcome && courses.length === 0) setCoursesOpen(true);
+  }, [ready, showWelcome, courses.length]);
+  // Looks and accessibility settings: remembered on this device, mirrored onto <html> for plain CSS and the games.
+  useEffect(() => {
+    if (ready) saveAppearance(appearance);
+  }, [appearance, ready]);
+  useEffect(() => {
+    applyToDocument(appearance, resolved, reduceMotion);
+  }, [appearance, resolved, reduceMotion]);
+  // "Auto" follows the device, live.
+  useEffect(() => {
+    const queries = ["(prefers-color-scheme: dark)", "(prefers-contrast: more)", "(prefers-reduced-motion: reduce)"].map((q) => window.matchMedia(q));
+    const update = () => setSys(systemPrefs());
+    queries.forEach((q) => q.addEventListener("change", update));
+    return () => queries.forEach((q) => q.removeEventListener("change", update));
+  }, []);
   // Sampled after mount only, so server and client render the same HTML (no hydration mismatch).
   useEffect(() => {
-    if (ready) setStarters((prev) => samplePrompts(PROMPT_BANK[subject], prev));
+    if (ready) setStarters((prev) => samplePrompts(starterPrompts(subject), prev));
   }, [subject, shuffle, ready]);
   // Escape closes the mobile menu.
   useEffect(() => {
@@ -2389,6 +2531,9 @@ export default function Page() {
       }),
     [papers],
   );
+
+  /** Paper averages for the courses the student has added (history for removed courses is kept, just not shown here). */
+  const courseStats = useMemo(() => courses.map((c) => paperStats.find((s) => s.id === c.subject)!).filter(Boolean), [courses, paperStats]);
 
   const saveChat = (id: string, messages: UIMsg[], subj: Subject) =>
     setChats((prev) => {
@@ -2453,31 +2598,77 @@ export default function Page() {
     setShuffle((n) => n + 1);
   };
 
-  /** Switch between Chat, Exam Papers, Speed Blitz, Revision Chess, Flashcards and Required Practicals. Keeps the current chat. */
+  /** Switch between Home, Chat, Papers, Speed Blitz, Revision Chess, Flashcards and Required Practicals. Keeps the current chat. */
   const goView = (v: View) => {
     setView(v);
     setNav(false);
     setSettingsOpen(false);
-    if (v === "exam" || v === "blitz" || v === "chess" || v === "flashcards" || v === "practicals")
+    if (v === "home" || v === "exam" || v === "practice" || v === "progress" || v === "notes" || v === "topic" || v === "games" || isContentGame(v) || v === "blitz" || v === "chess" || v === "flashcards" || v === "practicals")
       scrollRef.current?.scrollTo({ top: 0 });
   };
 
-  /** Back to the Chat welcome screen. Subject, year and theme are kept. */
+  /** Open a topic's page (results, next steps, notes, key terms). */
+  const openTopic = (id: string, from: "progress" | "notes") => {
+    setTopicId(id);
+    setTopicFrom(from);
+    goView("topic");
+  };
+  /** Do one of the suggested steps for a topic. */
+  const runStep = (kind: string, id: string) => {
+    const t = getTopic(subject, id);
+    if (!t) return;
+    if (kind === "practise") {
+      setPracticeLaunch({ topicIds: [id] });
+      goView("practice");
+    } else if (kind === "tutor") {
+      goView("chat");
+      send(`I want to revise "${t.name}". Teach me the key ideas I need, then ask me one exam-style question on it.`);
+    } else if (kind !== "notes") {
+      setTopicId(id);
+      setGameTopic(id);
+      goView(kind as View);
+    }
+  };
+  const progressActions = {
+    onOpenTopic: (id: string) => openTopic(id, "progress"),
+    onStep: runStep,
+    onGo: (v: "exam" | "games" | "chat" | "practice") => goView(v),
+    onAsk: (prompt: string) => {
+      goView("chat");
+      send(prompt);
+    },
+    onHistory: () => openHistory(subject),
+  };
+
+  /** An empty chat. Subject, year and theme are kept. */
   const newChat = () => {
     reset();
     goView("chat");
   };
-
-  /** Subject cards on the welcome screen: keeps anything already typed or attached. */
-  const chooseSubject = (s: Subject) => {
-    setSubject(s);
-    setError(null);
+  /** Focus the composer once the chat view has rendered. */
+  const focusComposer = () => window.setTimeout(() => document.querySelector<HTMLTextAreaElement>("#composer")?.focus(), 60);
+  /** "Ask a question" on Home: a fresh chat with the cursor in the box. */
+  const askNew = () => {
+    newChat();
+    focusComposer();
+  };
+  /** A suggested question from Home or the empty chat: always starts a new conversation. */
+  const startWith = (q: string) => {
+    reset();
+    goView("chat");
+    send(q, []);
   };
 
   const pick = (s: Subject) => {
     if (s === subject) return;
     setSubject(s);
     reset();
+  };
+
+  /** Called by the courses menu. If the active course was removed (or this is the first one added), switch to a course that exists. */
+  const changeCourses = (next: Course[]) => {
+    setCourses(next);
+    if (next.length && !next.some((c) => c.subject === subject)) pick(next[0].subject);
   };
 
   const openChat = (c: SavedChat) => {
@@ -2492,9 +2683,24 @@ export default function Page() {
     setNav(false);
   };
 
+  /** Deleting is one click and can be undone for a few seconds (no confirm dialog). */
   const deleteChat = (id: string) => {
+    const index = chats.findIndex((c) => c.id === id);
+    if (index < 0) return;
+    const wasActive = activeRef.current === id;
+    setDeleted({ chat: chats[index], index, wasActive });
     setChats((p) => p.filter((c) => c.id !== id));
-    if (activeRef.current === id) reset();
+    if (wasActive) reset();
+    if (undoTimer.current !== null) window.clearTimeout(undoTimer.current);
+    undoTimer.current = window.setTimeout(() => setDeleted(null), 6000);
+  };
+  const undoDelete = () => {
+    if (!deleted) return;
+    const { chat, index, wasActive } = deleted;
+    setChats((p) => (p.some((c) => c.id === chat.id) ? p : [...p.slice(0, index), chat, ...p.slice(index)]));
+    if (wasActive) openChat(chat);
+    setDeleted(null);
+    if (undoTimer.current !== null) window.clearTimeout(undoTimer.current);
   };
 
   const openHistory = (f: HistoryFilter) => {
@@ -2502,14 +2708,14 @@ export default function Page() {
     setHistoryOpen(f);
   };
 
-  const send = async (override?: string) => {
+  const send = async (override?: string, base?: UIMsg[]) => {
     const chip = override !== undefined;
     const im = chip ? [] : imgs;
     const q = (override ?? input).trim();
     if (loading || (!chip && pending > 0) || (!q && !im.length)) return;
     const text = q || IMAGE_ONLY_PROMPT;
     const user: UIMsg = { id: uid(), role: "user", content: text, images: im, createdAt: Date.now() };
-    const next = [...msgs, user];
+    const next = [...(base ?? msgs), user];
     const chatId = activeRef.current ?? uid();
     const subj = subject;
     setActive(chatId);
@@ -2541,16 +2747,18 @@ export default function Page() {
       // Platform errors (for example Vercel's 413 for an oversized request) are not JSON: show the real status.
       if (!(res.headers.get("content-type") ?? "").includes("application/json")) {
         if (activeRef.current === chatId)
-          setError(
-            res.status === 413
-              ? "Your photos are too large to send (HTTP 413). Remove one and try again."
-              : `The server returned HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ""}. Please try again.`,
+          failSend(
+            res.status === 413 ? "Your photos are too large to send. Remove one and try again." : "The tutor couldn't answer just now. Try again in a moment.",
+            res.status === 413 || res.status === 429 || res.status >= 500,
           );
         return;
       }
       const r = await res.json();
       if (!r.ok || !r.data) {
-        if (activeRef.current === chatId) setError(r.error?.message ?? `Server error (HTTP ${res.status}). Please try again.`);
+        if (activeRef.current === chatId) {
+          const f = friendlyChatError(r.error?.code, r.error?.message);
+          failSend(f.text, f.retry);
+        }
         return;
       }
       const d = r.data;
@@ -2567,16 +2775,14 @@ export default function Page() {
         model: r.model,
         createdAt: Date.now(),
       };
+      if (typeof d.score === "number" && typeof d.maxMarks === "number" && d.maxMarks > 0)
+        recordEvidence({ subject: subj, topic: d.specTag, text: `${text} ${d.explanation ?? ""}`, src: "tutor", got: d.score, max: d.maxMarks, ref: `tutor:${reply.id}` });
       const final = [...next, reply];
       saveChat(chatId, final, subj);
       if (activeRef.current === chatId) setMsgs(final);
     } catch (e) {
       if (activeRef.current === chatId)
-        setError(
-          e instanceof TypeError
-            ? "Network problem. Check your connection and try again."
-            : `Something went wrong (${e instanceof Error ? e.message : "unknown error"}). Please try again.`,
-        );
+        failSend(e instanceof TypeError ? "You seem to be offline. Check your connection and try again." : "Something went wrong. Try again in a moment.", true);
     } finally {
       setLoading(false);
       setLoadingId(null);
@@ -2584,9 +2790,28 @@ export default function Page() {
   };
 
   const showLoading = loading && loadingId === activeId;
+
+  /** After a failed reply: resend the last question. Photos can't be re-sent from here, so they go back in the box instead. */
+  const retry = () => {
+    const last = msgs[msgs.length - 1];
+    if (!last || last.role !== "user") return;
+    const base = msgs.slice(0, -1);
+    if (last.images?.length) {
+      setMsgs(base);
+      saveChat(activeRef.current ?? uid(), base, subject);
+      setImgs(last.images);
+      setInput(last.content === IMAGE_ONLY_PROMPT ? "" : last.content);
+      setError(null);
+      return;
+    }
+    send(last.content, base);
+  };
+  /** The last question got no reply: its error is shown under that question, not by the composer. */
+  const sendFailed = !!error && !loading && msgs.length > 0 && msgs[msgs.length - 1].role === "user";
+  const canRetry = sendFailed && retryable;
   /** Something modal is on top: everything behind it must leave the tab order and the accessibility tree. */
-  const gameOpen = view === "blitz" || view === "chess" || view === "flashcards" || view === "practicals";
-  const covered = gameOpen || settingsOpen || !!historyOpen || showWelcome;
+  const gameOpen = view === "blitz" || view === "chess" || isContentGame(view);
+  const covered = gameOpen || settingsOpen || coursesOpen || !!historyOpen || showWelcome || tourOpen;
 
   /** Remember what had focus before a modal opened, and give it back when the modal closes (WCAG 2.4.3). */
   const lastFocus = useRef<HTMLElement | null>(null);
@@ -2607,10 +2832,17 @@ export default function Page() {
     wasCovered.current = covered;
   }, [covered]);
 
-  /** Consecutive days (ending today or yesterday) with a saved paper or chat. */
+  /** Consecutive days (ending today or yesterday) with a saved paper, chat, or any marked practice or game result. */
+  const [evDays, setEvDays] = useState<string[]>([]);
+  useEffect(() => {
+    if (!ready) return;
+    const out = new Set<string>();
+    for (const c of courses) for (const e of readEvidence(c.subject)) out.add(new Date(e.t).toDateString());
+    setEvDays([...out]);
+  }, [ready, courses, view, papers, chats]);
   const streak = useMemo(() => {
     const day = (t: number) => new Date(t).toDateString();
-    const days = new Set<string>([...papers.map((r) => day(new Date(r.dateISO).getTime())), ...chats.map((c) => day(c.updatedAt))]);
+    const days = new Set<string>([...evDays, ...papers.map((r) => day(new Date(r.dateISO).getTime())), ...chats.map((c) => day(c.updatedAt))]);
     const d = new Date();
     if (!days.has(d.toDateString())) d.setDate(d.getDate() - 1);
     let n = 0;
@@ -2619,7 +2851,37 @@ export default function Page() {
       d.setDate(d.getDate() - 1);
     }
     return n;
-  }, [papers, chats]);
+  }, [papers, chats, evDays]);
+
+  // the one topic worth the student's time today, for the dashboard (read from this device after load)
+  useEffect(() => {
+    if (!ready) return;
+    const ev = readEvidence(subject);
+    if (!ev.length) return setFocus(null);
+    const top = rank(computeStrengths(subject, year, ev, readRatings())).find((x) => x.state !== "strong" || x.due);
+    setFocus(top ? { id: top.topic.id, name: top.topic.name, why: whyTopic(top) } : null);
+  }, [ready, subject, year, view, papers, chats]);
+
+
+  const askSection = (
+    <section aria-labelledby="ask-h">
+      <div className="mb-1 flex items-center justify-between">
+        <h2 id="ask-h" className="text-base font-bold text-[color:var(--m-heading)]">Try asking</h2>
+        <button onClick={() => setShuffle((n) => n + 1)} className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-[color:var(--m-accent-text)] transition hover:bg-primary/10">
+          Shuffle
+        </button>
+      </div>
+      <ul className="divide-y divide-[color:var(--m-border)] border-y border-[color:var(--m-border)]">
+        {starters.slice(0, 3).map((q) => (
+          <li key={q}>
+            <button disabled={loading} onClick={() => startWith(q)} className="w-full py-2.5 text-left text-sm leading-relaxed text-[color:var(--m-text)] transition hover:text-[color:var(--m-accent-text)] disabled:opacity-40">
+              {q}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 
   const sidebar = (
     <aside
@@ -2629,84 +2891,60 @@ export default function Page() {
       }`}
     >
       <div className="px-5 py-4">
-        <button onClick={newChat} className="group flex cursor-pointer items-center gap-3 text-left" aria-label="Mobic AI home, start a new chat">
-          <Brand theme={theme} />
+        <button onClick={() => goView("home")} className="group flex cursor-pointer items-center gap-3 text-left" aria-label="Mobic AI home">
+          <Brand theme={resolved} />
         </button>
       </div>
 
       <nav aria-label="Main" className="space-y-0.5 px-4 pb-4">
-        <div className="px-3 pb-1 pt-1 text-xs font-semibold text-[color:var(--m-faint)]">Learn</div>
+        <NavItem active={view === "home"} onClick={() => goView("home")} icon={<HomeIcon size={16} />}>
+          Home
+        </NavItem>
         <NavItem active={view === "chat"} onClick={() => goView("chat")} icon={<ChatIcon size={16} />}>
           Chat
         </NavItem>
-        <NavItem active={view === "exam"} onClick={() => goView("exam")} icon={<PaperIcon size={16} />} accent>
-          Exam Papers
-        </NavItem>
-        <div className="px-3 pb-1 pt-4 text-xs font-semibold text-[color:var(--m-faint)]">Practise</div>
-        <NavItem active={view === "blitz"} onClick={() => goView("blitz")} icon={<span className="text-xs font-bold">⚡</span>} accent>
-          Speed Blitz
-        </NavItem>
-        <NavItem active={view === "chess"} onClick={() => goView("chess")} icon={<ChessIcon size={16} />} accent>
-          Revision Chess
+        <div className="px-3 pb-1 pt-4 text-xs font-semibold text-[color:var(--m-faint)]">Revise</div>
+        <NavItem active={view === "notes" || (view === "topic" && topicFrom === "notes")} onClick={() => goView("notes")} icon={<NotesIcon size={16} />} accent>
+          Notes
         </NavItem>
         <NavItem active={view === "flashcards"} onClick={() => goView("flashcards")} icon={<CardsIcon size={16} />} accent>
           Flashcards
         </NavItem>
+        <div className="px-3 pb-1 pt-4 text-xs font-semibold text-[color:var(--m-faint)]">Practise</div>
+        <NavItem active={view === "practice"} onClick={() => goView("practice")} icon={<PracticeIcon size={16} />} accent>
+          Practice
+        </NavItem>
+        <NavItem active={view === "exam"} onClick={() => goView("exam")} icon={<PaperIcon size={16} />} accent>
+          Papers
+        </NavItem>
+        <NavItem active={view === "games" || view === "blitz" || view === "chess" || isContentGame(view)} onClick={() => goView("games")} icon={<GamesIcon size={16} />} accent>
+          Games
+        </NavItem>
         <NavItem active={view === "practicals"} onClick={() => goView("practicals")} icon={<FlaskIcon size={16} />} accent>
-          Required Practicals
+          Required practicals
+        </NavItem>
+        <div className="px-3 pb-1 pt-4 text-xs font-semibold text-[color:var(--m-faint)]">Diagnose</div>
+        <NavItem active={view === "progress" || (view === "topic" && topicFrom === "progress")} onClick={() => goView("progress")} icon={<ProgressIcon size={16} />} accent>
+          Progress
         </NavItem>
       </nav>
 
-      <div className="flex-1 space-y-6 overflow-y-auto border-t border-[color:var(--m-divider)] px-5 py-5">
-        <div>
-          <Label>Subject</Label>
-          <div className="flex flex-wrap gap-2">
-            {SUBJECTS.map((s) => (
-              <Pill key={s.id} on={subject === s.id} onClick={() => pick(s.id)}>
-                {s.label}
-              </Pill>
-            ))}
-          </div>
-          <div className="mt-2.5 flex items-center gap-1.5 text-xs text-[color:var(--m-muted)]">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <rect x="4" y="11" width="16" height="10" rx="2" />
-              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-            </svg>
-            {SPEC[subject]}
-          </div>
-        </div>
-
-        <div>
-          <Label>Year</Label>
-          <div className="grid grid-cols-2 gap-2">
-            {([12, 13] as Year[]).map((y) => (
-              <Pill key={y} on={year === y} onClick={() => setYear(y)} className="px-2 text-center text-xs leading-tight">
-                {y === 12 ? "Year 12 (AS)" : "Year 13 (Full A-Level)"}
-              </Pill>
-            ))}
-          </div>
-        </div>
-
+      <div tabIndex={0} role="region" aria-label="Recent chats" className="flex-1 space-y-6 overflow-y-auto border-t border-[color:var(--m-divider)] px-5 py-5">
         <div>
           <div className="mb-2 flex items-center justify-between">
             <div className="text-[13px] font-semibold text-[color:var(--m-muted)]">Recent chats</div>
-            <button
-              onClick={newChat}
-              className="min-h-6 px-1 text-xs text-[color:var(--m-muted)] hover:text-[color:var(--m-text)]"
-            >
-              New chat
-            </button>
           </div>
           {chats.length === 0 ? (
             <div className="text-xs text-[color:var(--m-faint)]">Your conversations will appear here.</div>
           ) : (
-            <ul className="max-h-64 space-y-1.5 overflow-y-auto">
+            <ul>
               {chats.map((c) => (
                 <li key={c.id} className="group relative">
                   <button
                     onClick={() => openChat(c)}
-                    className={`w-full rounded-lg border px-3 py-2 pr-8 text-left transition ${
-                      c.id === activeId ? "border-primary-light/50 bg-primary/15" : "border-[color:var(--m-border)] hover:border-[color:var(--m-border-strong)]"
+                    aria-current={c.id === activeId ? "true" : undefined}
+                    className={`w-full border-l-[3px] py-2 pl-3 pr-8 text-left transition ${
+                      c.id === activeId ? "border-primary bg-primary/10" : "border-transparent hover:bg-[color:var(--m-surface)]"
                     }`}
                   >
                     <div className="truncate text-[13px] text-[color:var(--m-text)]">{c.title}</div>
@@ -2717,7 +2955,7 @@ export default function Page() {
                   </button>
                   <button
                     onClick={() => deleteChat(c.id)}
-                    aria-label="Delete chat"
+                    aria-label={`Delete chat: ${c.title}`}
                     className="absolute right-1 top-1 rounded p-1.5 text-[color:var(--m-faint)] transition hover:text-[color:var(--m-text)] focus:opacity-100 md:opacity-0 md:group-hover:opacity-100"
                   >
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
@@ -2730,47 +2968,27 @@ export default function Page() {
           )}
         </div>
 
-        <div>
-          <div className="mb-2 flex items-center justify-between">
-            <div className="text-[13px] font-semibold text-[color:var(--m-muted)]">Paper averages</div>
-            <button
-              onClick={() => openHistory("all")}
-              className="min-h-6 px-1 text-xs text-[color:var(--m-muted)] hover:text-[color:var(--m-text)]"
-            >
-              View History
-            </button>
-          </div>
-          <div className="space-y-1 rounded-xl border border-[color:var(--m-divider)] bg-[color:var(--m-canvas)] p-1.5">
-            {paperStats.map((s) => (
-              <button
-                key={s.id}
-                onClick={() => openHistory(s.id)}
-                className="w-full cursor-pointer space-y-1.5 rounded-lg px-2 py-2 text-left transition hover:bg-[color:var(--m-surface)]"
-              >
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="text-[color:var(--m-text)]">{s.label}</span>
-                  {s.n ? (
-                    <span className="flex items-center gap-2 text-[color:var(--m-muted)]">
-                      {Math.round(s.avg)}%
-                      <GradePill grade={s.grade} className="w-8" />
-                    </span>
-                  ) : (
-                    <span className="text-[color:var(--m-faint)]">No papers saved</span>
-                  )}
-                </div>
-                <Bar pct={s.n ? s.avg : 0} />
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
 
-      <div className="border-t border-[color:var(--m-divider)] px-5 py-3 text-[11px] text-[color:var(--m-faint)]">Built by Omar Hawamda</div>
+      <div className="border-t border-[color:var(--m-divider)] px-3 py-2">
+        <NavItem active={false} onClick={() => { setSettingsOpen(true); setNav(false); }} icon={<SettingsIcon />}>
+          Settings
+        </NavItem>
+        <p className="px-2 pb-1 pt-1 text-[11px] text-[color:var(--m-faint)]">Built and managed by Omar Hawamda</p>
+      </div>
     </aside>
   );
 
   return (
-    <div data-mobic data-theme={theme} style={THEMES[theme] as CSSProperties} className="flex h-dvh bg-[color:var(--m-canvas)] text-[color:var(--m-text)]">
+    <AppearanceContext.Provider value={appearance}>
+    <div
+      data-mobic
+      data-theme={resolved}
+      data-cb={appearance.colourSafe ? "on" : "off"}
+      data-narrow={narrow ? "true" : "false"}
+      style={{ ...(buildVars(appearance, resolved) as CSSProperties), zoom, height: `calc(100dvh / ${zoom})` }}
+      className="flex bg-[color:var(--m-canvas)] text-[color:var(--m-text)]"
+    >
       <style dangerouslySetInnerHTML={{ __html: THEME_CSS }} />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[200] focus:rounded-lg focus:bg-[#1E40AF] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
         Skip to main content
@@ -2779,78 +2997,124 @@ export default function Page() {
       {nav && <div className="fixed inset-0 z-30 bg-black/60 md:hidden print:hidden" onClick={() => setNav(false)} />}
 
       <main id="main" tabIndex={-1} inert={covered} className="flex min-w-0 flex-1 flex-col outline-none" onPaste={onPaste} onDragOver={onDragOver} onDrop={onDrop}>
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-[color:var(--m-divider)] px-3 print:hidden sm:gap-3 sm:px-4">
-          <button onClick={() => setNav(true)} className="text-[color:var(--m-muted)] md:hidden" aria-label="Open menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-          <div role="group" aria-label="View" className="flex shrink-0 items-center gap-1 rounded-xl bg-[color:var(--m-box)] p-1">
-            {(["chat", "exam"] as View[]).map((v) => (
-              <button
-                key={v}
-                aria-current={view === v ? "page" : undefined}
-                onClick={() => goView(v)}
-                className={`flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border px-3.5 py-1.5 text-[13px] transition ${
-                  view === v
-                    ? "border-transparent bg-primary font-semibold text-white shadow-sm"
-                    : "border-transparent font-medium text-[color:var(--m-muted)] hover:text-[color:var(--m-text)]"
-                }`}
-              >
-                {v === "exam" && <PaperIcon />}
-                {v === "chat" ? "Chat" : "Exam Papers"}
-              </button>
-            ))}
-          </div>
-          <div className="hidden min-w-0 truncate text-sm lg:block">{SUBJECT_LABEL[subject]}</div>
-          <span className="hidden text-xs text-[color:var(--m-faint)] xl:inline">
-            {year === 12 ? "Year 12 (AS)" : "Year 13 (Full A-Level)"}
-          </span>
-          <div className="ml-auto flex shrink-0 items-center gap-2">
-            <button onClick={newChat} className="whitespace-nowrap rounded-lg border border-[color:var(--m-border)] px-2 py-1 text-xs max-[379px]:hidden text-[color:var(--m-muted)] transition hover:text-[color:var(--m-text)] sm:px-3">
-              New chat
-            </button>
-            <button
-              onClick={() => setSettingsOpen(true)}
-              aria-label="Settings"
-              title="Settings"
-              className="cursor-pointer rounded-lg border border-[color:var(--m-border)] p-1.5 text-[color:var(--m-muted)] transition hover:text-[color:var(--m-text)]"
-            >
-              <SettingsIcon />
-            </button>
+        <header className="shrink-0 border-b border-[color:var(--m-divider)] px-4 md:px-8 xl:px-10 print:hidden">
+          <div className="m-page flex h-14 items-center gap-2 sm:gap-3">
+            <CourseSwitcher courses={courses} subject={subject} year={year} onPick={pick} onManage={() => setCoursesOpen(true)} />
+            <div className="ml-auto flex shrink-0 items-center gap-2">
+              {view === "chat" && msgs.length > 0 && (
+                <button onClick={newChat} className="min-h-8 whitespace-nowrap rounded-lg border border-[color:var(--m-border)] px-3 py-1 text-xs text-[color:var(--m-muted)] transition hover:text-[color:var(--m-text)]">
+                  New chat
+                </button>
+              )}
+              <span className="sm:hidden">
+                <Streak n={streak} size={22} />
+              </span>
+            </div>
           </div>
         </header>
 
-        <div ref={scrollRef} className="m-scroll flex-1 overflow-y-auto px-4 py-8 max-md:pb-24 [background:radial-gradient(60%_40%_at_50%_0%,rgb(var(--m-primary-rgb)/0.10),transparent)]">
-          <div className={view === "exam" ? "" : "hidden"}>
+        <div ref={scrollRef} className="m-scroll flex-1 overflow-y-auto px-4 py-8 max-md:pb-24 md:px-8 xl:px-10">
+          <div className={view === "exam" ? "m-fade" : "hidden"}>
             <ExamView
               key={`${subject}-${year}`}
               subject={subject}
               year={year}
               onSwitchToBiology={() => pick("aqa-biology")}
               onSavePaper={(r) => setPapers((p) => [r, ...p])}
+              start={examStart}
+              onStarted={() => setExamStart(null)}
+              onOpenTopic={(name) => {
+                const t = allTopicsOf(subject).find((x) => x.name === name);
+                if (t) openTopic(t.id, "progress");
+              }}
+              onRevise={(t) => {
+                goView("chat");
+                send(`I lost marks on "${t}" in a practice paper. Teach me the key ideas I need, then ask me one exam-style question on it.`);
+              }}
             />
           </div>
-          <div className={`mx-auto flex-col gap-7 ${msgs.length === 0 ? "max-w-4xl" : "max-w-3xl"} ${view === "chat" ? "flex" : "hidden"}`}>
-            {msgs.length === 0 && (
+          {(view === "flashcards" || view === "practicals") && (
+            <div className="m-fade m-page space-y-5">
+              <header>
+                <h1 className="text-3xl font-bold leading-tight text-[color:var(--m-heading)]">{view === "flashcards" ? "Flashcards" : "Required practicals"}</h1>
+                <p className="mt-1 text-[15px] text-[color:var(--m-muted)]">
+                  {view === "flashcards" ? "Revise with decks of cards, and make your own." : "Every required practical: method, results, maths and exam questions."}
+                </p>
+              </header>
+              {view === "flashcards" ? <FlashcardsGame embedded course={FLASHCARD_SUBJECT[subject]} onClose={() => goView("home")} /> : <RequiredPracticals embedded course={FLASHCARD_SUBJECT[subject]} onClose={() => goView("home")} />}
+            </div>
+          )}
+          {view === "games" && (
+            <div className="m-fade">
+              <GamesHub subject={subject} onPlay={(id) => { setGameTopic(null); goView(id as View); }} />
+            </div>
+          )}
+          {view === "practice" && (
+            <div className="m-fade">
+              <PracticeView
+                subject={subject}
+                year={year}
+                launch={practiceLaunch}
+                onLaunched={() => setPracticeLaunch(null)}
+                onAsk={(p) => {
+                  goView("chat");
+                  send(p);
+                }}
+                onOpenTopic={(id) => openTopic(id, "progress")}
+              />
+            </div>
+          )}
+          {view === "progress" && (
+            <div className="m-fade">
+              <ProgressView subject={subject} year={year} actions={progressActions} />
+            </div>
+          )}
+          {view === "notes" && (
+            <div className="m-fade">
+              <NotesView subject={subject} year={year} onOpenTopic={(id) => openTopic(id, "notes")} actions={progressActions} />
+            </div>
+          )}
+          {view === "topic" && topicId && (
+            <div className="m-fade">
+              <TopicPage key={`${subject}-${topicId}`} subject={subject} year={year} topicId={topicId} from={topicFrom} onBack={() => goView(topicFrom)} actions={progressActions} />
+            </div>
+          )}
+          {view === "home" && (
+            <div className="m-fade m-page">
               <div className="space-y-8">
                 <Dashboard
                   name={studentName}
                   greeting={greeting}
-                  subject={subject}
-                  year={year}
-                  stats={paperStats}
+                  stats={courseStats}
+                  courses={courses}
+                  onManageCourses={() => setCoursesOpen(true)}
                   streak={streak}
                   papersDone={papers.length}
                   lastChat={chats[0] ?? null}
-                  onSubject={chooseSubject}
+                  onAsk={askNew}
                   onPractise={(sj) => { if (sj !== subject) pick(sj); goView("exam"); }}
                   onOpenChat={openChat}
                   onGo={goView}
+                  focus={focus}
+                  onOpenTopic={(id) => openTopic(id, "progress")}
+                  askSlot={askSection}
                 />
-                <section aria-labelledby="ask-h">
+              </div>
+            </div>
+          )}
+
+          <div className={`m-page ${view === "chat" ? "" : "hidden"}`}><div className={`max-w-3xl flex-col gap-7 ${view === "chat" ? "m-fade flex" : "hidden"}`}>
+            {msgs.length === 0 && (
+              <div className="space-y-8">
+                <header>
+                  <h1 className="text-3xl font-bold leading-tight text-[color:var(--m-heading)]">Chat</h1>
+                  <p className="mt-1 text-[15px] text-[color:var(--m-muted)]">
+                    Ask a question, paste an exam question, or type your answer to get it marked. You can also attach a photo of your working.
+                  </p>
+                </header>
+                <section aria-labelledby="ask-h-chat">
                   <div className="mb-3 flex items-center justify-between">
-                    <h2 id="ask-h" className="text-xl font-bold text-[color:var(--m-heading)]">Try asking</h2>
+                    <h2 id="ask-h-chat" className="text-xl font-bold text-[color:var(--m-heading)]">Try asking</h2>
                     <button onClick={() => setShuffle((n) => n + 1)} className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold text-[color:var(--m-accent-text)] transition hover:bg-primary/10">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                         <path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6" />
@@ -2858,13 +3122,15 @@ export default function Page() {
                       Shuffle
                     </button>
                   </div>
-                  <div className="grid gap-2.5 sm:grid-cols-2">
+                  <ul className="divide-y divide-[color:var(--m-border)] border-y border-[color:var(--m-border)]">
                     {starters.map((q) => (
-                      <button key={q} disabled={loading} onClick={() => send(q)} className="rounded-xl border border-[color:var(--m-border)] bg-[color:var(--m-surface)] px-4 py-3.5 text-left text-[14px] leading-relaxed text-[color:var(--m-muted)] transition hover:border-primary-light/60 hover:text-[color:var(--m-text)] disabled:opacity-40">
-                        {q}
-                      </button>
+                      <li key={q}>
+                        <button disabled={loading} onClick={() => startWith(q)} className="w-full py-3 text-left text-[15px] leading-relaxed text-[color:var(--m-text)] transition hover:text-[color:var(--m-accent-text)] disabled:opacity-40">
+                          {q}
+                        </button>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </section>
               </div>
             )}
@@ -2875,7 +3141,7 @@ export default function Page() {
               <div key={m.id} id={`msg-${m.id}`} className="scroll-mt-4">
                 {m.role === "user" ? (
                   <div className="flex justify-end">
-                    <div className="max-w-[85%] space-y-2 rounded-xl rounded-br-sm bg-primary px-4 py-3 text-white shadow-md shadow-primary/20">
+                    <div className="max-w-[85%] space-y-2 rounded-xl rounded-br-sm bg-primary px-4 py-3 text-white">
                       {!!m.images?.length && (
                         <div className="flex flex-wrap gap-2">
                           {m.images.map((u, i) => (
@@ -2900,30 +3166,45 @@ export default function Page() {
                   <span className="h-2 w-2 animate-bounce rounded-full bg-[color:var(--m-muted)] [animation-delay:-0.15s]" />
                   <span className="h-2 w-2 animate-bounce rounded-full bg-[color:var(--m-muted)] [animation-delay:0s]" />
                 </span>
-                Thinking...
+                <Waiting />
+              </div>
+            )}
+            {sendFailed && (
+              <div role="alert" className="ml-auto flex max-w-[85%] flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-[color:var(--m-error-border)] bg-[color:var(--m-error-bg)] px-3 py-2 text-sm text-[color:var(--m-error-text)]">
+                <span className="min-w-0 flex-1">{error}</span>
+                {canRetry && (
+                  <button onClick={retry} className="min-h-9 shrink-0 font-semibold underline underline-offset-4 hover:no-underline">
+                    {msgs[msgs.length - 1].images?.length ? "Re-attach image and try again" : "Try again"}
+                  </button>
+                )}
               </div>
             )}
             <div ref={endRef} />
-          </div>
+          </div></div>
         </div>
 
         {view === "chat" && (
-          <div className="shrink-0 px-4 pb-20 pt-2 md:pb-4 print:hidden">
-            <div className="mx-auto max-w-3xl space-y-2.5">
-              {error && <div role="alert" className="rounded-lg border border-[color:var(--m-error-border)] bg-[color:var(--m-error-bg)] px-3 py-2 text-sm text-[color:var(--m-error-text)]">{error}</div>}
+          <div className="shrink-0 px-4 pb-20 pt-2 md:px-8 md:pb-4 xl:px-10 print:hidden">
+            <div className="m-page"><div className="max-w-3xl space-y-2.5">
+              {/* Problems with the draft (an unreadable photo) stay by the composer; a failed reply shows under its question. */}
+              {error && !sendFailed && (
+                <div role="alert" className="rounded-lg border border-[color:var(--m-error-border)] bg-[color:var(--m-error-bg)] px-3 py-2 text-sm text-[color:var(--m-error-text)]">
+                  {error}
+                </div>
+              )}
 
-              <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none]">
-                <span className="mr-1 shrink-0 text-[13px] font-semibold text-[color:var(--m-muted)]">Marks</span>
+              <div role="group" aria-labelledby="marks-l" className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] max-md:[mask-image:linear-gradient(to_right,#000_88%,transparent)]">
+                <span id="marks-l" className="mr-1 shrink-0 text-[13px] font-semibold text-[color:var(--m-muted)]">Marks</span>
                 {[0, 1, 2, 3, 4, 5, 6].map((n) => (
                   <button
                     key={n}
                     onClick={() => setMarks(n)}
                     aria-pressed={marks === n}
-                    className={`shrink-0 rounded-full border px-2.5 py-1 text-xs transition ${
-                      marks === n ? "border-primary-light/50 bg-primary/15 text-[color:var(--m-text)]" : "border-[color:var(--m-border)] text-[color:var(--m-muted)] hover:text-[color:var(--m-text)]"
+                    className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                      marks === n ? "bg-primary text-white" : "bg-[color:var(--m-track)] text-[color:var(--m-heading)] hover:brightness-95"
                     }`}
                   >
-                    {n === 0 ? "Auto" : `${n}m`}
+                    {n === 0 ? "Auto" : `${n} ${n === 1 ? "mark" : "marks"}`}
                   </button>
                 ))}
               </div>
@@ -2970,9 +3251,10 @@ export default function Page() {
                       send();
                     }
                   }}
+                  id="composer"
                   rows={1}
                   aria-label="Your question or answer"
-                  placeholder="Ask a question, paste an exam question, or add your answer to get it marked..."
+                  placeholder={viewW < 640 ? "Ask or paste a question…" : "Ask a question, paste an exam question, or add your answer to get it marked…"}
                   className="max-h-40 min-h-[44px] flex-1 resize-none bg-transparent px-1 py-2 text-[15px] leading-relaxed text-[color:var(--m-text)] outline-none placeholder:text-[color:var(--m-faint)]"
                 />
                 <button
@@ -2980,30 +3262,33 @@ export default function Page() {
                   disabled={loading || pending > 0 || !hasContent}
                   className={`rounded-xl border px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:border-[color:var(--m-border)] disabled:bg-[color:var(--m-track)] disabled:text-[color:var(--m-faint)] ${
                     hasContent
-                      ? "border-primary bg-primary text-white hover:border-primary-light hover:bg-primary-light"
+                      ? "border-primary bg-primary text-white hover:brightness-90"
                       : "border-[color:var(--m-border)] bg-[color:var(--m-btn)] text-[color:var(--m-btn-text)]"
                   }`}
                 >
                   Send
                 </button>
               </div>
-            </div>
+            </div></div>
           </div>
         )}
       </main>
-      <nav aria-label="Quick navigation" inert={covered} className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-[color:var(--m-divider)] bg-[color:var(--m-sidebar)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden print:hidden">
+      <nav aria-label="Quick navigation" inert={covered} className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-[color:var(--m-divider)] bg-[color:var(--m-sidebar)] pb-[env(safe-area-inset-bottom)] md:hidden print:hidden">
         {([
-          ["chat", "Home", <ChatIcon key="c" size={20} />],
-          ["exam", "Papers", <PaperIcon key="p" size={20} />],
-          ["blitz", "Blitz", <span key="b" className="text-[17px] leading-5">⚡</span>],
-          ["flashcards", "Cards", <CardsIcon key="f" size={20} />],
-        ] as [View, string, ReactNode][]).map(([v, label, icon]) => (
-          <button key={v} onClick={() => (v === "chat" ? newChat() : goView(v))} aria-current={view === v ? "page" : undefined} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold transition ${view === v ? "text-[color:var(--m-accent-text)]" : "text-[color:var(--m-faint)]"}`}>
-            {icon}
-            {label}
-          </button>
-        ))}
-        <button onClick={() => setNav(true)} className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold text-[color:var(--m-faint)]">
+          ["home", "Home", <HomeIcon key="h" size={20} />],
+          ["chat", "Chat", <ChatIcon key="c" size={20} />],
+          ["practice", "Practice", <PracticeIcon key="p" size={20} />],
+          ["progress", "Progress", <ProgressIcon key="pr" size={20} />],
+        ] as [View, string, ReactNode][]).map(([v, label, icon]) => {
+          const on = view === v || (v === "progress" && view === "topic" && topicFrom === "progress");
+          return (
+            <button key={v} onClick={() => goView(v)} aria-current={on ? "page" : undefined} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold transition ${on ? "text-[color:var(--m-accent-text)]" : "text-[color:var(--m-faint)]"}`}>
+              {icon}
+              {label}
+            </button>
+          );
+        })}
+        <button onClick={() => setNav(true)} aria-expanded={nav} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${["notes", "games", "flashcards", "practicals"].includes(view) || (view === "topic" && topicFrom === "notes") ? "text-[color:var(--m-accent-text)]" : "text-[color:var(--m-faint)]"}`}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M4 6h16M4 12h16M4 18h16" /></svg>
           More
         </button>
@@ -3011,30 +3296,71 @@ export default function Page() {
       {view === "blitz" && (
         <div data-focus="dark" className="fixed inset-0 z-50 overflow-y-auto bg-[#0B1226] text-slate-100">
           <BlitzGame
+            initialSubject={subject}
             onAskAI={(p) => { goView("chat"); send(p); }}
-            onClose={() => goView("chat")}
+            onClose={() => goView("games")}
           />
         </div>
       )}
       {view === "chess" && (
-        <div data-focus="dark" className="fixed inset-0 z-50 overflow-y-auto bg-[#0B1226] text-slate-100">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-[color:var(--m-canvas)] text-[color:var(--m-text)]">
           <ChessRevisionGame
+            initialSubject={subject}
             onAskAI={(p) => { goView("chat"); send(p); }}
-            onClose={() => goView("chat")}
+            onClose={() => goView("games")}
           />
         </div>
       )}
-      {view === "flashcards" && (
-        <div data-focus="dark" role="region" aria-label="Flashcards" className="fixed inset-0 z-50 overflow-y-auto bg-[#0B1226] text-slate-100">
-          <FlashcardsGame onClose={() => goView("chat")} />
-        </div>
+      {isContentGame(view) && (
+        <GameHost
+          id={view}
+          subject={subject}
+          year={year}
+          topicId={gameTopic ?? undefined}
+          onClose={() => {
+            const back = gameTopic ? "topic" : "games";
+            setGameTopic(null);
+            goView(back);
+          }}
+          onAskAI={(p) => {
+            goView("chat");
+            send(p);
+          }}
+        />
       )}
-      {view === "practicals" && (
-        <div data-focus="dark" className="fixed inset-0 z-50 overflow-y-auto bg-[#0B1226] text-slate-100">
-          <RequiredPracticals onClose={() => goView("chat")} />
-        </div>
+      {settingsOpen && (
+        <SettingsModal
+          name={studentName}
+          onName={(n) => {
+            setStudentName(n);
+            try {
+              localStorage.setItem(NAME_KEY, n);
+            } catch {}
+          }}
+          appearance={appearance}
+          resolved={resolved}
+          onChange={changeAppearance}
+          courses={courses}
+          onManageCourses={() => {
+            setSettingsOpen(false);
+            setCoursesOpen(true);
+          }}
+          onTour={() => {
+            setSettingsOpen(false);
+            setTourOpen(true);
+          }}
+          onClose={() => setSettingsOpen(false)}
+        />
       )}
-      {settingsOpen && <SettingsModal theme={theme} onTheme={setTheme} onClose={() => setSettingsOpen(false)} />}
+      {coursesOpen && (
+        <CoursesModal
+          options={SUBJECT_CARDS.map((c) => ({ id: c.id, name: c.name, code: c.code, colour: SUBJECT_THEME[c.id].ring }) as CourseOption)}
+          courses={courses}
+          required={courses.length === 0}
+          onChange={changeCourses}
+          onClose={() => setCoursesOpen(false)}
+        />
+      )}
       {historyOpen && (
         <HistoryModal
           key={historyOpen}
@@ -3044,7 +3370,32 @@ export default function Page() {
           onClose={() => setHistoryOpen(null)}
         />
       )}
-      {showWelcome && <NameWelcomeModal onSave={() => setShowWelcome(false)} />}
+      {showWelcome && (
+        <Onboarding
+          options={SUBJECT_CARDS.map((c) => ({ id: c.id, name: c.name, code: c.code, colour: SUBJECT_THEME[c.id].ring }) as OnboardingOption)}
+          onDone={({ name, courses: chosen }) => {
+            try {
+              localStorage.setItem(NAME_KEY, name);
+            } catch {}
+            setStudentName(name);
+            writeCourses(chosen);
+            changeCourses(chosen);
+            setShowWelcome(false);
+          }}
+        />
+      )}
+      {tourOpen && <NameWelcomeModal mode="tour" onSave={() => setTourOpen(false)} />}
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-16 z-[60] flex justify-center px-4 print:hidden">
+        {deleted && (
+          <div className="pointer-events-auto flex items-center gap-4 rounded-xl bg-neutral-900 px-4 py-2.5 text-sm text-white shadow-xl">
+            <span>Chat deleted</span>
+            <button onClick={undoDelete} className="min-h-9 font-semibold text-sky-300 underline underline-offset-4 hover:no-underline">
+              Undo
+            </button>
+          </div>
+        )}
+      </div>
     </div>
+    </AppearanceContext.Provider>
   );
 }

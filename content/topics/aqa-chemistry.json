@@ -1,0 +1,745 @@
+[
+ {
+  "id": "3-1-1-atomic-structure",
+  "code": "3.1.1",
+  "name": "3.1.1 Atomic structure",
+  "unit": "3.1 Physical chemistry",
+  "year": 12,
+  "keywords": [
+   "atomic structure",
+   "isotope",
+   "relative atomic mass",
+   "mass spectromet",
+   "electron configuration",
+   "ionisation energy",
+   "sub-shell",
+   "orbital",
+   "proton",
+   "neutron",
+   "periodic trend"
+  ],
+  "aliases": [
+   "Foundations in Chemistry",
+   "Physical Chemistry & Transition Elements"
+  ]
+ },
+ {
+  "id": "3-1-2-amount-of-substance",
+  "code": "3.1.2",
+  "name": "3.1.2 Amount of substance",
+  "unit": "3.1 Physical chemistry",
+  "year": 12,
+  "keywords": [
+   "mole",
+   "concentration",
+   "avogadro",
+   "empirical formula",
+   "molecular formula",
+   "percentage yield",
+   "atom economy",
+   "titration",
+   "ideal gas",
+   "dm3",
+   "mol dm",
+   "limiting reagent",
+   "volume of gas",
+   "moles"
+  ],
+  "aliases": [
+   "Foundations in Chemistry",
+   "Physical Chemistry & Transition Elements"
+  ]
+ },
+ {
+  "id": "3-1-3-bonding",
+  "code": "3.1.3",
+  "name": "3.1.3 Bonding",
+  "unit": "3.1 Physical chemistry",
+  "year": 12,
+  "keywords": [
+   "ionic bond",
+   "covalent bond",
+   "metallic bond",
+   "electronegativity",
+   "intermolecular",
+   "hydrogen bond",
+   "van der waals",
+   "shape of",
+   "vsepr",
+   "electron pair repulsion",
+   "dipole",
+   "lone pair",
+   "polar",
+   "bond angle",
+   "lattice",
+   "giant"
+  ],
+  "aliases": [
+   "Foundations in Chemistry",
+   "Physical Chemistry & Transition Elements"
+  ]
+ },
+ {
+  "id": "3-1-4-energetics",
+  "code": "3.1.4",
+  "name": "3.1.4 Energetics",
+  "unit": "3.1 Physical chemistry",
+  "year": 12,
+  "keywords": [
+   "enthalpy",
+   "hess",
+   "calorimet",
+   "bond enthalpy",
+   "exothermic",
+   "endothermic",
+   "enthalpy of combustion",
+   "enthalpy of formation",
+   "specific heat"
+  ],
+  "aliases": [
+   "Foundations in Chemistry",
+   "Physical Chemistry & Transition Elements"
+  ]
+ },
+ {
+  "id": "3-1-5-kinetics",
+  "code": "3.1.5",
+  "name": "3.1.5 Kinetics",
+  "unit": "3.1 Physical chemistry",
+  "year": 12,
+  "keywords": [
+   "rate of reaction",
+   "activation energy",
+   "maxwell-boltzmann",
+   "collision theory",
+   "catalyst",
+   "catalyst",
+   "boltzmann",
+   "reaction rate",
+   "effect of temperature on rate"
+  ],
+  "aliases": [
+   "Foundations in Chemistry",
+   "Physical Chemistry & Transition Elements"
+  ]
+ },
+ {
+  "id": "3-1-6-chemical-equilibria-le-chatelier-s-principle-and-kc",
+  "code": "3.1.6",
+  "name": "3.1.6 Chemical equilibria, Le Chatelier’s principle and Kc",
+  "unit": "3.1 Physical chemistry",
+  "year": 12,
+  "keywords": [
+   "equilibri",
+   "le chatelier",
+   "kc",
+   "dynamic equilibrium",
+   "position of equilibrium",
+   "equilibrium constant"
+  ],
+  "aliases": [
+   "Foundations in Chemistry",
+   "Physical Chemistry & Transition Elements"
+  ]
+ },
+ {
+  "id": "3-1-7-oxidation-reduction-and-redox-equations",
+  "code": "3.1.7",
+  "name": "3.1.7 Oxidation, reduction and redox equations",
+  "unit": "3.1 Physical chemistry",
+  "year": 12,
+  "keywords": [
+   "oxidation state",
+   "oxidation number",
+   "redox",
+   "oxidising agent",
+   "reducing agent",
+   "half-equation",
+   "disproportionation"
+  ],
+  "aliases": [
+   "Foundations in Chemistry",
+   "Physical Chemistry & Transition Elements"
+  ]
+ },
+ {
+  "id": "3-1-8-thermodynamics",
+  "code": "3.1.8",
+  "name": "3.1.8 Thermodynamics",
+  "unit": "3.1 Physical chemistry",
+  "year": 13,
+  "keywords": [
+   "entropy",
+   "gibbs",
+   "free energy",
+   "born-haber",
+   "born haber",
+   "lattice enthalpy",
+   "enthalpy of solution",
+   "hydration",
+   "feasib"
+  ],
+  "aliases": [
+   "Foundations in Chemistry",
+   "Physical Chemistry & Transition Elements"
+  ]
+ },
+ {
+  "id": "3-1-9-rate-equations",
+  "code": "3.1.9",
+  "name": "3.1.9 Rate equations",
+  "unit": "3.1 Physical chemistry",
+  "year": 13,
+  "keywords": [
+   "rate equation",
+   "order of reaction",
+   "rate constant",
+   "rate-determining",
+   "rate determining",
+   "initial rate",
+   "arrhenius",
+   "half-life",
+   "mechanism"
+  ],
+  "aliases": [
+   "Foundations in Chemistry",
+   "Physical Chemistry & Transition Elements"
+  ]
+ },
+ {
+  "id": "3-1-10-equilibrium-constant-kp-for-homogeneous-systems",
+  "code": "3.1.10",
+  "name": "3.1.10 Equilibrium constant Kp for homogeneous systems",
+  "unit": "3.1 Physical chemistry",
+  "year": 13,
+  "keywords": [
+   "kp",
+   "partial pressure",
+   "mole fraction"
+  ],
+  "aliases": [
+   "Foundations in Chemistry",
+   "Physical Chemistry & Transition Elements"
+  ]
+ },
+ {
+  "id": "3-1-11-electrode-potentials-and-electrochemical-cells",
+  "code": "3.1.11",
+  "name": "3.1.11 Electrode potentials and electrochemical cells",
+  "unit": "3.1 Physical chemistry",
+  "year": 13,
+  "keywords": [
+   "electrode potential",
+   "electrochemical cell",
+   "standard hydrogen electrode",
+   "emf",
+   "fuel cell",
+   "cell potential",
+   "salt bridge",
+   "e cell",
+   "e°"
+  ],
+  "aliases": [
+   "Foundations in Chemistry",
+   "Physical Chemistry & Transition Elements"
+  ]
+ },
+ {
+  "id": "3-1-12-acids-and-bases",
+  "code": "3.1.12",
+  "name": "3.1.12 Acids and bases",
+  "unit": "3.1 Physical chemistry",
+  "year": 13,
+  "keywords": [
+   "ph",
+   "acid",
+   "base",
+   "buffer",
+   "ka",
+   "kw",
+   "dissociation",
+   "strong acid",
+   "weak acid",
+   "indicator",
+   "neutralisation",
+   "alkali"
+  ],
+  "aliases": [
+   "Foundations in Chemistry",
+   "Physical Chemistry & Transition Elements"
+  ]
+ },
+ {
+  "id": "3-2-1-periodicity",
+  "code": "3.2.1",
+  "name": "3.2.1 Periodicity",
+  "unit": "3.2 Inorganic chemistry",
+  "year": 12,
+  "keywords": [
+   "periodicity",
+   "period 3",
+   "trend across",
+   "first ionisation",
+   "melting point trend",
+   "atomic radius"
+  ],
+  "aliases": [
+   "Periodic Table & Energy"
+  ]
+ },
+ {
+  "id": "3-2-2-group-2-the-alkaline-earth-metals",
+  "code": "3.2.2",
+  "name": "3.2.2 Group 2, the alkaline earth metals",
+  "unit": "3.2 Inorganic chemistry",
+  "year": 12,
+  "keywords": [
+   "group 2",
+   "magnesium",
+   "calcium",
+   "barium",
+   "alkaline earth",
+   "solubility of hydroxide",
+   "sulfate"
+  ],
+  "aliases": [
+   "Periodic Table & Energy"
+  ]
+ },
+ {
+  "id": "3-2-3-group-7-17-the-halogens",
+  "code": "3.2.3",
+  "name": "3.2.3 Group 7(17), the halogens",
+  "unit": "3.2 Inorganic chemistry",
+  "year": 12,
+  "keywords": [
+   "halogen",
+   "chlorine",
+   "bromine",
+   "iodine",
+   "halide",
+   "silver nitrate",
+   "bleach",
+   "displacement",
+   "group 7",
+   "chlorate"
+  ],
+  "aliases": [
+   "Periodic Table & Energy"
+  ]
+ },
+ {
+  "id": "3-2-4-properties-of-period-3-elements-and-their-oxides",
+  "code": "3.2.4",
+  "name": "3.2.4 Properties of Period 3 elements and their oxides",
+  "unit": "3.2 Inorganic chemistry",
+  "year": 13,
+  "keywords": [
+   "period 3 oxide",
+   "sodium oxide",
+   "sulfur dioxide",
+   "phosphorus",
+   "oxides of period 3",
+   "aluminium oxide",
+   "amphoteric"
+  ],
+  "aliases": [
+   "Periodic Table & Energy"
+  ]
+ },
+ {
+  "id": "3-2-5-transition-metals",
+  "code": "3.2.5",
+  "name": "3.2.5 Transition metals",
+  "unit": "3.2 Inorganic chemistry",
+  "year": 13,
+  "keywords": [
+   "transition metal",
+   "complex ion",
+   "ligand",
+   "coordination",
+   "colour of complex",
+   "catalytic",
+   "variable oxidation",
+   "ligand substitution",
+   "haem",
+   "cisplatin",
+   "d-block",
+   "stereoisomer"
+  ],
+  "aliases": [
+   "Periodic Table & Energy"
+  ]
+ },
+ {
+  "id": "3-2-6-reactions-of-ions-in-aqueous-solution",
+  "code": "3.2.6",
+  "name": "3.2.6 Reactions of ions in aqueous solution",
+  "unit": "3.2 Inorganic chemistry",
+  "year": 13,
+  "keywords": [
+   "aqueous ions",
+   "hexaaqua",
+   "precipitate",
+   "hydroxide ion",
+   "metal-aqua",
+   "amphoteric hydroxide",
+   "acidity of metal",
+   "test for"
+  ],
+  "aliases": [
+   "Periodic Table & Energy"
+  ]
+ },
+ {
+  "id": "3-3-1-introduction-to-organic-chemistry",
+  "code": "3.3.1",
+  "name": "3.3.1 Introduction to organic chemistry",
+  "unit": "3.3 Organic chemistry",
+  "year": 12,
+  "keywords": [
+   "nomenclature",
+   "homologous series",
+   "functional group",
+   "structural isomer",
+   "e/z",
+   "stereoisomer",
+   "skeletal",
+   "general formula",
+   "iupac",
+   "isomer",
+   "cis",
+   "trans"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-2-alkanes",
+  "code": "3.3.2",
+  "name": "3.3.2 Alkanes",
+  "unit": "3.3 Organic chemistry",
+  "year": 12,
+  "keywords": [
+   "alkane",
+   "fractional distillation",
+   "cracking",
+   "combustion of alkane",
+   "free-radical",
+   "free radical",
+   "chlorination",
+   "crude oil",
+   "petroleum"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-3-halogenoalkanes",
+  "code": "3.3.3",
+  "name": "3.3.3 Halogenoalkanes",
+  "unit": "3.3 Organic chemistry",
+  "year": 12,
+  "keywords": [
+   "halogenoalkane",
+   "nucleophilic substitution",
+   "elimination",
+   "hydrolysis of halogenoalkane",
+   "sn1",
+   "sn2",
+   "cfc",
+   "ozone",
+   "haloalkane"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-4-alkenes",
+  "code": "3.3.4",
+  "name": "3.3.4 Alkenes",
+  "unit": "3.3 Organic chemistry",
+  "year": 12,
+  "keywords": [
+   "alkene",
+   "electrophilic addition",
+   "carbocation",
+   "addition polymer",
+   "bromine water",
+   "markovnikov",
+   "hydration of alkene",
+   "double bond"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-5-alcohols",
+  "code": "3.3.5",
+  "name": "3.3.5 Alcohols",
+  "unit": "3.3 Organic chemistry",
+  "year": 12,
+  "keywords": [
+   "alcohol",
+   "ethanol",
+   "oxidation of alcohol",
+   "dehydration",
+   "primary alcohol",
+   "secondary alcohol",
+   "tertiary alcohol",
+   "fermentation",
+   "esterification",
+   "distillation",
+   "reflux"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-6-organic-analysis",
+  "code": "3.3.6",
+  "name": "3.3.6 Organic analysis",
+  "unit": "3.3 Organic chemistry",
+  "year": 12,
+  "keywords": [
+   "infrared",
+   "ir spectrum",
+   "mass spectrum",
+   "test for functional",
+   "tollens",
+   "fehling",
+   "2,4-dnph",
+   "analysis",
+   "wavenumber",
+   "fragment",
+   "molecular ion"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-7-optical-isomerism",
+  "code": "3.3.7",
+  "name": "3.3.7 Optical isomerism",
+  "unit": "3.3 Organic chemistry",
+  "year": 13,
+  "keywords": [
+   "optical isomer",
+   "chiral",
+   "enantiomer",
+   "racemic",
+   "plane-polarised",
+   "stereocent"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-8-aldehydes-and-ketones",
+  "code": "3.3.8",
+  "name": "3.3.8 Aldehydes and ketones",
+  "unit": "3.3 Organic chemistry",
+  "year": 13,
+  "keywords": [
+   "aldehyde",
+   "ketone",
+   "carbonyl",
+   "nucleophilic addition",
+   "hydroxynitrile",
+   "cyanide",
+   "nabh4",
+   "tollens",
+   "reduction of carbonyl"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-9-carboxylic-acids-and-derivatives",
+  "code": "3.3.9",
+  "name": "3.3.9 Carboxylic acids and derivatives",
+  "unit": "3.3 Organic chemistry",
+  "year": 13,
+  "keywords": [
+   "carboxylic acid",
+   "ester",
+   "acyl chloride",
+   "acid anhydride",
+   "amide",
+   "esterification",
+   "hydrolysis of ester",
+   "fats",
+   "biodiesel",
+   "soap"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-10-aromatic-chemistry",
+  "code": "3.3.10",
+  "name": "3.3.10 Aromatic chemistry",
+  "unit": "3.3 Organic chemistry",
+  "year": 13,
+  "keywords": [
+   "benzene",
+   "aromatic",
+   "arene",
+   "delocalis",
+   "electrophilic substitution",
+   "nitration",
+   "friedel",
+   "phenol"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-11-amines",
+  "code": "3.3.11",
+  "name": "3.3.11 Amines",
+  "unit": "3.3 Organic chemistry",
+  "year": 13,
+  "keywords": [
+   "amine",
+   "nitrile",
+   "diazonium",
+   "azo",
+   "dye",
+   "primary amine",
+   "quaternary"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-12-polymers",
+  "code": "3.3.12",
+  "name": "3.3.12 Polymers",
+  "unit": "3.3 Organic chemistry",
+  "year": 13,
+  "keywords": [
+   "polymer",
+   "polyester",
+   "polyamide",
+   "condensation polymer",
+   "addition polymer",
+   "monomer",
+   "biodegrad",
+   "nylon",
+   "poly("
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-13-amino-acids-proteins-and-dna",
+  "code": "3.3.13",
+  "name": "3.3.13 Amino acids, proteins and DNA",
+  "unit": "3.3 Organic chemistry",
+  "year": 13,
+  "keywords": [
+   "amino acid",
+   "zwitterion",
+   "protein",
+   "peptide",
+   "dna",
+   "enzyme",
+   "cisplatin",
+   "enzyme inhibitor",
+   "hydrolysis of protein",
+   "base pair"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-14-organic-synthesis",
+  "code": "3.3.14",
+  "name": "3.3.14 Organic synthesis",
+  "unit": "3.3 Organic chemistry",
+  "year": 13,
+  "keywords": [
+   "synthesis",
+   "synthetic route",
+   "multi-step",
+   "reaction pathway",
+   "retrosynthesis",
+   "route from"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-15-nuclear-magnetic-resonance-spectroscopy",
+  "code": "3.3.15",
+  "name": "3.3.15 Nuclear magnetic resonance spectroscopy",
+  "unit": "3.3 Organic chemistry",
+  "year": 13,
+  "keywords": [
+   "nmr",
+   "chemical shift",
+   "tms",
+   "splitting",
+   "proton nmr",
+   "carbon-13",
+   "13c",
+   "spin-spin",
+   "integration trace",
+   "h nmr"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ },
+ {
+  "id": "3-3-16-chromatography",
+  "code": "3.3.16",
+  "name": "3.3.16 Chromatography",
+  "unit": "3.3 Organic chemistry",
+  "year": 13,
+  "keywords": [
+   "chromatograph",
+   "rf value",
+   "tlc",
+   "gc",
+   "hplc",
+   "retention time",
+   "mobile phase",
+   "stationary phase"
+  ],
+  "aliases": [
+   "Core Organic Chemistry",
+   "Organic Chemistry & Analysis"
+  ]
+ }
+]

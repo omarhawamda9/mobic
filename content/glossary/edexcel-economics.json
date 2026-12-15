@@ -1,0 +1,252 @@
+[
+ {
+  "term": "Opportunity cost",
+  "definition": "The value of the next best alternative given up when a choice is made.",
+  "topic": "1-1-3-the-economic-problem"
+ },
+ {
+  "term": "Scarcity",
+  "definition": "The basic economic problem of limited resources set against unlimited wants.",
+  "topic": "1-1-3-the-economic-problem"
+ },
+ {
+  "term": "Price elasticity of demand",
+  "definition": "The responsiveness of quantity demanded to a change in price.",
+  "topic": "1-2-3-price-income-and-cross-elasticities-of-demand"
+ },
+ {
+  "term": "Income elasticity of demand",
+  "definition": "The responsiveness of demand to a change in consumers' incomes.",
+  "topic": "1-2-3-price-income-and-cross-elasticities-of-demand"
+ },
+ {
+  "term": "Cross elasticity of demand",
+  "definition": "The responsiveness of demand for one good to a change in the price of another good.",
+  "topic": "1-2-3-price-income-and-cross-elasticities-of-demand"
+ },
+ {
+  "term": "Consumer surplus",
+  "definition": "The difference between what consumers are willing to pay and what they actually pay.",
+  "topic": "1-2-8-consumer-and-producer-surplus"
+ },
+ {
+  "term": "Producer surplus",
+  "definition": "The difference between the price producers receive and the minimum price they would accept.",
+  "topic": "1-2-8-consumer-and-producer-surplus"
+ },
+ {
+  "term": "Externality",
+  "definition": "A cost or benefit to a third party that is not reflected in the market price.",
+  "topic": "1-3-2-externalities"
+ },
+ {
+  "term": "Market failure",
+  "definition": "When a free market fails to allocate resources efficiently, so welfare is not maximised.",
+  "topic": "1-3-1-types-of-market-failure"
+ },
+ {
+  "term": "Public good",
+  "definition": "A good that is non-excludable and non-rival.",
+  "topic": "1-3-3-public-goods"
+ },
+ {
+  "term": "Merit good",
+  "definition": "A good that is under-consumed in a free market because people undervalue its benefits.",
+  "topic": "1-3-3-public-goods"
+ },
+ {
+  "term": "Subsidy",
+  "definition": "A payment from the government to producers to lower costs and raise output.",
+  "topic": "1-2-9-indirect-taxes-and-subsidies"
+ },
+ {
+  "term": "Indirect tax",
+  "definition": "A tax on spending, such as VAT, which raises producers' costs.",
+  "topic": "1-2-9-indirect-taxes-and-subsidies"
+ },
+ {
+  "term": "Monopoly",
+  "definition": "A market dominated by one firm, protected by significant barriers to entry.",
+  "topic": "3-4-5-monopoly"
+ },
+ {
+  "term": "Oligopoly",
+  "definition": "A market dominated by a few large firms whose decisions are interdependent.",
+  "topic": "3-4-4-oligopoly"
+ },
+ {
+  "term": "Contestable market",
+  "definition": "A market with low barriers to entry and exit, where the threat of new entrants affects firms' behaviour.",
+  "topic": "3-4-7-contestability"
+ },
+ {
+  "term": "Economies of scale",
+  "definition": "Falling long-run average costs as output increases.",
+  "topic": "3-3-3-economies-and-diseconomies-of-scale"
+ },
+ {
+  "term": "Inflation",
+  "definition": "A sustained rise in the general price level.",
+  "topic": "2-1-2-inflation"
+ },
+ {
+  "term": "Deflation",
+  "definition": "A sustained fall in the general price level.",
+  "topic": "2-1-2-inflation"
+ },
+ {
+  "term": "Gross domestic product",
+  "definition": "The total value of goods and services produced in an economy in a period of time.",
+  "topic": "2-1-1-economic-growth"
+ },
+ {
+  "term": "Unemployment",
+  "definition": "People of working age who are without work, available for work and actively seeking it.",
+  "topic": "2-1-3-employment-and-unemployment"
+ },
+ {
+  "term": "Fiscal policy",
+  "definition": "The government's use of taxation and public spending to influence the economy.",
+  "topic": "2-6-2-demand-side-policies"
+ },
+ {
+  "term": "Monetary policy",
+  "definition": "The use of interest rates and the money supply by the central bank to influence the economy.",
+  "topic": "2-6-2-demand-side-policies"
+ },
+ {
+  "term": "Supply-side policy",
+  "definition": "Government measures designed to increase the productive capacity of the economy.",
+  "topic": "2-6-3-supply-side-policies"
+ },
+ {
+  "term": "Multiplier",
+  "definition": "The effect by which an initial change in spending leads to a larger final change in national income.",
+  "topic": "2-4-4-the-multiplier"
+ },
+ {
+  "term": "Balance of payments",
+  "definition": "A record of all financial transactions between a country and the rest of the world.",
+  "topic": "4-1-7-balance-of-payments"
+ },
+ {
+  "term": "Exchange rate",
+  "definition": "The price of one currency in terms of another.",
+  "topic": "4-1-8-exchange-rates"
+ },
+ {
+  "term": "Comparative advantage",
+  "definition": "The ability to produce a good at a lower opportunity cost than another producer.",
+  "topic": "4-1-2-specialisation-and-trade"
+ },
+ {
+  "term": "Gini coefficient",
+  "definition": "A measure of income inequality from 0, perfect equality, to 1, perfect inequality.",
+  "topic": "4-2-2-inequality"
+ },
+ {
+  "term": "Marginal cost",
+  "definition": "The cost of producing one additional unit of output.",
+  "topic": "3-3-2-costs"
+ },
+ {
+  "term": "Demand",
+  "definition": "The quantity of a good that consumers are willing and able to buy at each price.",
+  "topic": "1-2-2-demand"
+ },
+ {
+  "term": "Supply",
+  "definition": "The quantity of a good that producers are willing and able to sell at each price.",
+  "topic": "1-2-4-supply"
+ },
+ {
+  "term": "Equilibrium price",
+  "definition": "The price at which quantity demanded equals quantity supplied.",
+  "topic": "1-2-6-price-determination"
+ },
+ {
+  "term": "Price mechanism",
+  "definition": "The way changes in prices signal to buyers and sellers and so allocate resources.",
+  "topic": "1-2-7-price-mechanism"
+ },
+ {
+  "term": "Normal good",
+  "definition": "A good for which demand rises as income rises.",
+  "topic": "1-2-2-demand"
+ },
+ {
+  "term": "Inferior good",
+  "definition": "A good for which demand falls as income rises.",
+  "topic": "1-2-2-demand"
+ },
+ {
+  "term": "Maximum price",
+  "definition": "A legal limit on how high a price can be charged.",
+  "topic": "1-4-1-government-intervention-in-markets"
+ },
+ {
+  "term": "Minimum price",
+  "definition": "A legal limit below which a price cannot fall.",
+  "topic": "1-4-1-government-intervention-in-markets"
+ },
+ {
+  "term": "Asymmetric information",
+  "definition": "When one party in a transaction has more information than the other.",
+  "topic": "1-3-4-information-gaps"
+ },
+ {
+  "term": "Moral hazard",
+  "definition": "Taking more risks because someone else bears the cost.",
+  "topic": "1-3-4-information-gaps"
+ },
+ {
+  "term": "Government failure",
+  "definition": "When government intervention makes the allocation of resources less efficient.",
+  "topic": "1-4-2-government-failure"
+ },
+ {
+  "term": "Productive efficiency",
+  "definition": "Producing at the lowest possible average cost.",
+  "topic": "3-4-1-efficiency"
+ },
+ {
+  "term": "Dynamic efficiency",
+  "definition": "Efficiency over time through innovation and investment.",
+  "topic": "3-4-1-efficiency"
+ },
+ {
+  "term": "Price discrimination",
+  "definition": "Charging different prices to different consumers for the same good, for reasons not related to cost.",
+  "topic": "3-4-5-monopoly"
+ },
+ {
+  "term": "Supernormal profit",
+  "definition": "Profit above the level needed to keep a firm in the market.",
+  "topic": "3-3-4-normal-profits-supernormal-profits-and-losses"
+ },
+ {
+  "term": "Aggregate demand",
+  "definition": "The total planned spending on an economy's goods and services at a given price level.",
+  "topic": "2-2-1-the-characteristics-of-ad"
+ },
+ {
+  "term": "Cost-push inflation",
+  "definition": "Inflation caused by rising costs of production.",
+  "topic": "2-1-2-inflation"
+ },
+ {
+  "term": "Demand-pull inflation",
+  "definition": "Inflation caused by total spending growing faster than the economy's capacity to supply.",
+  "topic": "2-1-2-inflation"
+ },
+ {
+  "term": "Quantitative easing",
+  "definition": "When a central bank creates money to buy assets, in order to increase the money supply.",
+  "topic": "2-6-2-demand-side-policies"
+ },
+ {
+  "term": "Protectionism",
+  "definition": "Government policies that restrict imports to protect domestic industries.",
+  "topic": "4-1-6-restrictions-on-free-trade"
+ }
+]

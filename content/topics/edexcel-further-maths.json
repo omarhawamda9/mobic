@@ -1,0 +1,1593 @@
+[
+ {
+  "id": "core-1-1-proof-by-induction",
+  "code": "Core 1.1",
+  "name": "Core 1.1 Proof by induction",
+  "unit": "Core 1 Proof",
+  "year": 12,
+  "keywords": [
+   "induction",
+   "prove by induction",
+   "divisible by"
+  ],
+  "aliases": [
+   "Series"
+  ]
+ },
+ {
+  "id": "core-2-1-quadratics-with-complex-roots",
+  "code": "Core 2.1",
+  "name": "Core 2.1 Quadratics with complex roots",
+  "unit": "Core 2 Complex numbers",
+  "year": 12,
+  "keywords": [
+   "complex root",
+   "quadratic with complex"
+  ],
+  "aliases": [
+   "Complex numbers"
+  ]
+ },
+ {
+  "id": "core-2-2-arithmetic-with-complex-numbers",
+  "code": "Core 2.2",
+  "name": "Core 2.2 Arithmetic with complex numbers",
+  "unit": "Core 2 Complex numbers",
+  "year": 12,
+  "keywords": [
+   "complex number",
+   "real part",
+   "imaginary",
+   "z_1",
+   "divide complex",
+   "i^2"
+  ],
+  "aliases": [
+   "Complex numbers"
+  ]
+ },
+ {
+  "id": "core-2-3-the-complex-conjugate",
+  "code": "Core 2.3",
+  "name": "Core 2.3 The complex conjugate",
+  "unit": "Core 2 Complex numbers",
+  "year": 12,
+  "keywords": [
+   "conjugate",
+   "z^*"
+  ],
+  "aliases": [
+   "Complex numbers"
+  ]
+ },
+ {
+  "id": "core-2-4-argand-diagrams",
+  "code": "Core 2.4",
+  "name": "Core 2.4 Argand diagrams",
+  "unit": "Core 2 Complex numbers",
+  "year": 12,
+  "keywords": [
+   "argand",
+   "represent complex"
+  ],
+  "aliases": [
+   "Complex numbers"
+  ]
+ },
+ {
+  "id": "core-2-5-modulus-argument-form",
+  "code": "Core 2.5",
+  "name": "Core 2.5 Modulus-argument form",
+  "unit": "Core 2 Complex numbers",
+  "year": 12,
+  "keywords": [
+   "modulus",
+   "argument",
+   "arg",
+   "polar form",
+   "r(\\cos"
+  ],
+  "aliases": [
+   "Complex numbers"
+  ]
+ },
+ {
+  "id": "core-2-6-multiplying-and-dividing-in-modulus-argument-form",
+  "code": "Core 2.6",
+  "name": "Core 2.6 Multiplying and dividing in modulus-argument form",
+  "unit": "Core 2 Complex numbers",
+  "year": 12,
+  "keywords": [
+   "multiply complex",
+   "modulus-argument form",
+   "rotation"
+  ],
+  "aliases": [
+   "Complex numbers"
+  ]
+ },
+ {
+  "id": "core-2-7-loci-in-the-argand-diagram",
+  "code": "Core 2.7",
+  "name": "Core 2.7 Loci in the Argand diagram",
+  "unit": "Core 2 Complex numbers",
+  "year": 12,
+  "keywords": [
+   "locus",
+   "loci",
+   "|z-",
+   "|z -",
+   "region in the argand"
+  ],
+  "aliases": [
+   "Complex numbers"
+  ]
+ },
+ {
+  "id": "core-2-8-de-moivre-s-theorem",
+  "code": "Core 2.8",
+  "name": "Core 2.8 De Moivre's theorem",
+  "unit": "Core 2 Complex numbers",
+  "year": 12,
+  "keywords": [
+   "de moivre",
+   "(\\cos\\theta+i",
+   "multiple angle",
+   "cos 3",
+   "sin 3",
+   "cos n"
+  ],
+  "aliases": [
+   "Complex numbers"
+  ]
+ },
+ {
+  "id": "core-2-9-euler-s-form-of-a-complex-number",
+  "code": "Core 2.9",
+  "name": "Core 2.9 Euler's form of a complex number",
+  "unit": "Core 2 Complex numbers",
+  "year": 13,
+  "keywords": [
+   "e^{i",
+   "euler",
+   "exponential form"
+  ],
+  "aliases": [
+   "Complex numbers"
+  ]
+ },
+ {
+  "id": "core-2-10-the-nth-roots-of-a-complex-number",
+  "code": "Core 2.10",
+  "name": "Core 2.10 The nth roots of a complex number",
+  "unit": "Core 2 Complex numbers",
+  "year": 13,
+  "keywords": [
+   "nth root",
+   "cube root",
+   "z^3",
+   "z^4",
+   "z^5",
+   "roots of z"
+  ],
+  "aliases": [
+   "Complex numbers"
+  ]
+ },
+ {
+  "id": "core-2-11-roots-of-unity-and-geometry",
+  "code": "Core 2.11",
+  "name": "Core 2.11 Roots of unity and geometry",
+  "unit": "Core 2 Complex numbers",
+  "year": 13,
+  "keywords": [
+   "roots of unity",
+   "regular polygon",
+   "vertices of"
+  ],
+  "aliases": [
+   "Complex numbers"
+  ]
+ },
+ {
+  "id": "core-3-1-matrix-arithmetic",
+  "code": "Core 3.1",
+  "name": "Core 3.1 Matrix arithmetic",
+  "unit": "Core 3 Matrices",
+  "year": 12,
+  "keywords": [
+   "matrix multiplication",
+   "conformable",
+   "add matrices",
+   "matrix product",
+   "order of matrix"
+  ],
+  "aliases": [
+   "Matrices"
+  ]
+ },
+ {
+  "id": "core-3-2-zero-and-identity-matrices",
+  "code": "Core 3.2",
+  "name": "Core 3.2 Zero and identity matrices",
+  "unit": "Core 3 Matrices",
+  "year": 12,
+  "keywords": [
+   "identity matrix",
+   "zero matrix"
+  ],
+  "aliases": [
+   "Matrices"
+  ]
+ },
+ {
+  "id": "core-3-3-matrices-as-linear-transformations",
+  "code": "Core 3.3",
+  "name": "Core 3.3 Matrices as linear transformations",
+  "unit": "Core 3 Matrices",
+  "year": 12,
+  "keywords": [
+   "transformation",
+   "reflection",
+   "rotation",
+   "enlargement",
+   "shear",
+   "stretch",
+   "linear transformation"
+  ],
+  "aliases": [
+   "Matrices"
+  ]
+ },
+ {
+  "id": "core-3-4-invariant-points-and-lines",
+  "code": "Core 3.4",
+  "name": "Core 3.4 Invariant points and lines",
+  "unit": "Core 3 Matrices",
+  "year": 12,
+  "keywords": [
+   "invariant"
+  ],
+  "aliases": [
+   "Matrices"
+  ]
+ },
+ {
+  "id": "core-3-5-determinants",
+  "code": "Core 3.5",
+  "name": "Core 3.5 Determinants",
+  "unit": "Core 3 Matrices",
+  "year": 12,
+  "keywords": [
+   "determinant",
+   "area scale factor",
+   "volume scale factor"
+  ],
+  "aliases": [
+   "Matrices"
+  ]
+ },
+ {
+  "id": "core-3-6-singular-and-non-singular-matrices-and-inverses",
+  "code": "Core 3.6",
+  "name": "Core 3.6 Singular and non-singular matrices and inverses",
+  "unit": "Core 3 Matrices",
+  "year": 12,
+  "keywords": [
+   "inverse of",
+   "singular",
+   "non-singular",
+   "a^{-1}",
+   "a^-1",
+   "inverse matrix"
+  ],
+  "aliases": [
+   "Matrices"
+  ]
+ },
+ {
+  "id": "core-3-7-solving-simultaneous-equations-with-matrices",
+  "code": "Core 3.7",
+  "name": "Core 3.7 Solving simultaneous equations with matrices",
+  "unit": "Core 3 Matrices",
+  "year": 12,
+  "keywords": [
+   "simultaneous equations",
+   "three linear",
+   "solve the system",
+   "matrix equation"
+  ],
+  "aliases": [
+   "Matrices"
+  ]
+ },
+ {
+  "id": "core-3-8-geometric-interpretation-of-linear-systems",
+  "code": "Core 3.8",
+  "name": "Core 3.8 Geometric interpretation of linear systems",
+  "unit": "Core 3 Matrices",
+  "year": 12,
+  "keywords": [
+   "planes",
+   "consistent",
+   "unique solution",
+   "intersect in a line",
+   "geometric interpretation"
+  ],
+  "aliases": [
+   "Matrices"
+  ]
+ },
+ {
+  "id": "core-4-1-roots-of-polynomial-equations",
+  "code": "Core 4.1",
+  "name": "Core 4.1 Roots of polynomial equations",
+  "unit": "Core 4 Further algebra and functions",
+  "year": 12,
+  "keywords": [
+   "roots of the equation",
+   "alpha",
+   "beta",
+   "gamma",
+   "sum of roots",
+   "product of roots"
+  ],
+  "aliases": [
+   "Series",
+   "Algebra & Functions",
+   "Sequences & Series",
+   "Binomial Expansion"
+  ]
+ },
+ {
+  "id": "core-4-2-forming-equations-with-related-roots",
+  "code": "Core 4.2",
+  "name": "Core 4.2 Forming equations with related roots",
+  "unit": "Core 4 Further algebra and functions",
+  "year": 12,
+  "keywords": [
+   "equation whose roots",
+   "form an equation",
+   "transformed roots",
+   "roots 2\\alpha",
+   "with roots"
+  ],
+  "aliases": [
+   "Series",
+   "Algebra & Functions",
+   "Sequences & Series",
+   "Binomial Expansion"
+  ]
+ },
+ {
+  "id": "core-4-3-standard-summation-formulae",
+  "code": "Core 4.3",
+  "name": "Core 4.3 Standard summation formulae",
+  "unit": "Core 4 Further algebra and functions",
+  "year": 12,
+  "keywords": [
+   "summation",
+   "sum of r",
+   "\\sum_{r=1}^{n}",
+   "standard results",
+   "sum of squares",
+   "sum of cubes"
+  ],
+  "aliases": [
+   "Series",
+   "Algebra & Functions",
+   "Sequences & Series",
+   "Binomial Expansion"
+  ]
+ },
+ {
+  "id": "core-4-4-the-method-of-differences",
+  "code": "Core 4.4",
+  "name": "Core 4.4 The method of differences",
+  "unit": "Core 4 Further algebra and functions",
+  "year": 12,
+  "keywords": [
+   "method of differences",
+   "partial fraction series",
+   "telescop"
+  ],
+  "aliases": [
+   "Series",
+   "Algebra & Functions",
+   "Sequences & Series",
+   "Binomial Expansion"
+  ]
+ },
+ {
+  "id": "core-4-5-maclaurin-series",
+  "code": "Core 4.5",
+  "name": "Core 4.5 Maclaurin series",
+  "unit": "Core 4 Further algebra and functions",
+  "year": 12,
+  "keywords": [
+   "maclaurin",
+   "series expansion",
+   "expand in ascending",
+   "up to and including x"
+  ],
+  "aliases": [
+   "Series",
+   "Algebra & Functions",
+   "Sequences & Series",
+   "Binomial Expansion"
+  ]
+ },
+ {
+  "id": "core-4-6-standard-maclaurin-series",
+  "code": "Core 4.6",
+  "name": "Core 4.6 Standard Maclaurin series",
+  "unit": "Core 4 Further algebra and functions",
+  "year": 12,
+  "keywords": [
+   "e^x series",
+   "sin x series",
+   "ln(1+x)",
+   "standard series"
+  ],
+  "aliases": [
+   "Series",
+   "Algebra & Functions",
+   "Sequences & Series",
+   "Binomial Expansion"
+  ]
+ },
+ {
+  "id": "core-5-1-volumes-of-revolution",
+  "code": "Core 5.1",
+  "name": "Core 5.1 Volumes of revolution",
+  "unit": "Core 5 Further calculus",
+  "year": 13,
+  "keywords": [
+   "volume of revolution",
+   "rotated through",
+   "region bounded",
+   "revolution about"
+  ],
+  "aliases": [
+   "Calculus",
+   "Numerical Methods"
+  ]
+ },
+ {
+  "id": "core-5-2-improper-integrals",
+  "code": "Core 5.2",
+  "name": "Core 5.2 Improper integrals",
+  "unit": "Core 5 Further calculus",
+  "year": 13,
+  "keywords": [
+   "improper",
+   "infinity",
+   "\\infty",
+   "limit as"
+  ],
+  "aliases": [
+   "Calculus",
+   "Numerical Methods"
+  ]
+ },
+ {
+  "id": "core-5-3-mean-value-of-a-function",
+  "code": "Core 5.3",
+  "name": "Core 5.3 Mean value of a function",
+  "unit": "Core 5 Further calculus",
+  "year": 13,
+  "keywords": [
+   "mean value"
+  ],
+  "aliases": [
+   "Calculus",
+   "Numerical Methods"
+  ]
+ },
+ {
+  "id": "core-5-4-integrating-using-partial-fractions",
+  "code": "Core 5.4",
+  "name": "Core 5.4 Integrating using partial fractions",
+  "unit": "Core 5 Further calculus",
+  "year": 13,
+  "keywords": [
+   "partial fraction"
+  ],
+  "aliases": [
+   "Calculus",
+   "Numerical Methods"
+  ]
+ },
+ {
+  "id": "core-5-5-differentiating-inverse-trigonometric-functions",
+  "code": "Core 5.5",
+  "name": "Core 5.5 Differentiating inverse trigonometric functions",
+  "unit": "Core 5 Further calculus",
+  "year": 13,
+  "keywords": [
+   "arcsin",
+   "arctan",
+   "arccos",
+   "inverse trig",
+   "sin^{-1}",
+   "tan^{-1}"
+  ],
+  "aliases": [
+   "Calculus",
+   "Numerical Methods"
+  ]
+ },
+ {
+  "id": "core-5-6-integrating-to-inverse-trigonometric-functions",
+  "code": "Core 5.6",
+  "name": "Core 5.6 Integrating to inverse trigonometric functions",
+  "unit": "Core 5 Further calculus",
+  "year": 13,
+  "keywords": [
+   "\\frac{1}{\\sqrt{a^2",
+   "\\frac{1}{a^2+x^2}",
+   "inverse trigonometric integral"
+  ],
+  "aliases": [
+   "Calculus",
+   "Numerical Methods"
+  ]
+ },
+ {
+  "id": "core-6-1-vector-and-cartesian-equations-of-a-line",
+  "code": "Core 6.1",
+  "name": "Core 6.1 Vector and Cartesian equations of a line",
+  "unit": "Core 6 Further vectors",
+  "year": 13,
+  "keywords": [
+   "equation of line",
+   "vector equation of a line",
+   "cartesian equation of the line",
+   "r = a +",
+   "a line l"
+  ],
+  "aliases": [
+   "Vectors"
+  ]
+ },
+ {
+  "id": "core-6-2-vector-and-cartesian-equations-of-a-plane",
+  "code": "Core 6.2",
+  "name": "Core 6.2 Vector and Cartesian equations of a plane",
+  "unit": "Core 6 Further vectors",
+  "year": 13,
+  "keywords": [
+   "equation of plane",
+   "plane",
+   "normal to the plane",
+   "vector equation of a plane"
+  ],
+  "aliases": [
+   "Vectors"
+  ]
+ },
+ {
+  "id": "core-6-3-the-scalar-product-and-angles",
+  "code": "Core 6.3",
+  "name": "Core 6.3 The scalar product and angles",
+  "unit": "Core 6 Further vectors",
+  "year": 13,
+  "keywords": [
+   "scalar product",
+   "angle between",
+   "dot product",
+   "perpendicular vectors"
+  ],
+  "aliases": [
+   "Vectors"
+  ]
+ },
+ {
+  "id": "core-6-4-perpendicular-distances",
+  "code": "Core 6.4",
+  "name": "Core 6.4 Perpendicular distances",
+  "unit": "Core 6 Further vectors",
+  "year": 13,
+  "keywords": [
+   "perpendicular distance",
+   "distance from a point to a line",
+   "distance from a point to a plane",
+   "foot of the perpendicular"
+  ],
+  "aliases": [
+   "Vectors"
+  ]
+ },
+ {
+  "id": "core-6-5-intersections-of-lines-and-planes",
+  "code": "Core 6.5",
+  "name": "Core 6.5 Intersections of lines and planes",
+  "unit": "Core 6 Further vectors",
+  "year": 13,
+  "keywords": [
+   "intersection of",
+   "line and plane",
+   "skew",
+   "two planes",
+   "two lines meet"
+  ],
+  "aliases": [
+   "Vectors"
+  ]
+ },
+ {
+  "id": "core-7-1-polar-coordinates",
+  "code": "Core 7.1",
+  "name": "Core 7.1 Polar coordinates",
+  "unit": "Core 7 Polar coordinates",
+  "year": 13,
+  "keywords": [
+   "polar coordinates",
+   "(r,\\theta)",
+   "initial line"
+  ],
+  "aliases": [
+   "Calculus"
+  ]
+ },
+ {
+  "id": "core-7-2-sketching-polar-curves",
+  "code": "Core 7.2",
+  "name": "Core 7.2 Sketching polar curves",
+  "unit": "Core 7 Polar coordinates",
+  "year": 13,
+  "keywords": [
+   "sketch the curve r",
+   "r = a",
+   "cardioid",
+   "limaçon",
+   "rose"
+  ],
+  "aliases": [
+   "Calculus"
+  ]
+ },
+ {
+  "id": "core-7-3-area-enclosed-by-a-polar-curve",
+  "code": "Core 7.3",
+  "name": "Core 7.3 Area enclosed by a polar curve",
+  "unit": "Core 7 Polar coordinates",
+  "year": 13,
+  "keywords": [
+   "area enclosed",
+   "\\frac{1}{2}\\int r^2",
+   "polar equation"
+  ],
+  "aliases": [
+   "Calculus"
+  ]
+ },
+ {
+  "id": "core-8-1-hyperbolic-functions-and-their-graphs",
+  "code": "Core 8.1",
+  "name": "Core 8.1 Hyperbolic functions and their graphs",
+  "unit": "Core 8 Hyperbolic functions",
+  "year": 13,
+  "keywords": [
+   "sinh",
+   "cosh",
+   "tanh",
+   "hyperbolic"
+  ],
+  "aliases": [
+   "Hyperbolic functions"
+  ]
+ },
+ {
+  "id": "core-8-2-differentiating-and-integrating-hyperbolic-functions",
+  "code": "Core 8.2",
+  "name": "Core 8.2 Differentiating and integrating hyperbolic functions",
+  "unit": "Core 8 Hyperbolic functions",
+  "year": 13,
+  "keywords": [
+   "differentiate sinh",
+   "integrate cosh",
+   "derivative of cosh"
+  ],
+  "aliases": [
+   "Hyperbolic functions"
+  ]
+ },
+ {
+  "id": "core-8-3-inverse-hyperbolic-functions",
+  "code": "Core 8.3",
+  "name": "Core 8.3 Inverse hyperbolic functions",
+  "unit": "Core 8 Hyperbolic functions",
+  "year": 13,
+  "keywords": [
+   "arsinh",
+   "arcosh",
+   "artanh",
+   "inverse hyperbolic"
+  ],
+  "aliases": [
+   "Hyperbolic functions"
+  ]
+ },
+ {
+  "id": "core-8-4-logarithmic-forms-of-inverse-hyperbolic-functions",
+  "code": "Core 8.4",
+  "name": "Core 8.4 Logarithmic forms of inverse hyperbolic functions",
+  "unit": "Core 8 Hyperbolic functions",
+  "year": 13,
+  "keywords": [
+   "exact logarithm",
+   "ln(x+\\sqrt",
+   "logarithmic form",
+   "solve cosh",
+   "solve sinh"
+  ],
+  "aliases": [
+   "Hyperbolic functions"
+  ]
+ },
+ {
+  "id": "core-8-5-integrals-giving-inverse-hyperbolic-functions",
+  "code": "Core 8.5",
+  "name": "Core 8.5 Integrals giving inverse hyperbolic functions",
+  "unit": "Core 8 Hyperbolic functions",
+  "year": 13,
+  "keywords": [
+   "\\frac{1}{\\sqrt{x^2+",
+   "integrate using arsinh",
+   "hyperbolic substitution"
+  ],
+  "aliases": [
+   "Hyperbolic functions"
+  ]
+ },
+ {
+  "id": "core-9-1-first-order-equations-and-integrating-factors",
+  "code": "Core 9.1",
+  "name": "Core 9.1 First order equations and integrating factors",
+  "unit": "Core 9 Differential equations",
+  "year": 13,
+  "keywords": [
+   "integrating factor",
+   "first order",
+   "dy/dx + p",
+   "\\frac{dy}{dx}+"
+  ],
+  "aliases": [
+   "Differential equations"
+  ]
+ },
+ {
+  "id": "core-9-2-general-and-particular-solutions",
+  "code": "Core 9.2",
+  "name": "Core 9.2 General and particular solutions",
+  "unit": "Core 9 Differential equations",
+  "year": 13,
+  "keywords": [
+   "general solution",
+   "particular solution",
+   "boundary condition",
+   "initial condition"
+  ],
+  "aliases": [
+   "Differential equations"
+  ]
+ },
+ {
+  "id": "core-9-3-differential-equations-in-modelling",
+  "code": "Core 9.3",
+  "name": "Core 9.3 Differential equations in modelling",
+  "unit": "Core 9 Differential equations",
+  "year": 13,
+  "keywords": [
+   "model",
+   "modelling",
+   "rate",
+   "kinematics"
+  ],
+  "aliases": [
+   "Differential equations"
+  ]
+ },
+ {
+  "id": "core-9-4-second-order-homogeneous-equations",
+  "code": "Core 9.4",
+  "name": "Core 9.4 Second order homogeneous equations",
+  "unit": "Core 9 Differential equations",
+  "year": 13,
+  "keywords": [
+   "auxiliary equation",
+   "homogeneous",
+   "complementary function",
+   "y''",
+   "y″"
+  ],
+  "aliases": [
+   "Differential equations"
+  ]
+ },
+ {
+  "id": "core-9-5-second-order-non-homogeneous-equations",
+  "code": "Core 9.5",
+  "name": "Core 9.5 Second order non-homogeneous equations",
+  "unit": "Core 9 Differential equations",
+  "year": 13,
+  "keywords": [
+   "particular integral",
+   "non-homogeneous",
+   "f(x)",
+   "\\frac{d^2y}{dx^2}"
+  ],
+  "aliases": [
+   "Differential equations"
+  ]
+ },
+ {
+  "id": "core-9-6-cases-of-the-complementary-function",
+  "code": "Core 9.6",
+  "name": "Core 9.6 Cases of the complementary function",
+  "unit": "Core 9 Differential equations",
+  "year": 13,
+  "keywords": [
+   "real distinct",
+   "repeated root",
+   "complex roots of the auxiliary",
+   "three cases"
+  ],
+  "aliases": [
+   "Differential equations"
+  ]
+ },
+ {
+  "id": "core-9-7-simple-harmonic-motion-equations",
+  "code": "Core 9.7",
+  "name": "Core 9.7 Simple harmonic motion equations",
+  "unit": "Core 9 Differential equations",
+  "year": 13,
+  "keywords": [
+   "simple harmonic",
+   "shm",
+   "\\omega^2"
+  ],
+  "aliases": [
+   "Differential equations"
+  ]
+ },
+ {
+  "id": "core-9-8-damped-oscillations",
+  "code": "Core 9.8",
+  "name": "Core 9.8 Damped oscillations",
+  "unit": "Core 9 Differential equations",
+  "year": 13,
+  "keywords": [
+   "damped",
+   "damping",
+   "oscillation model"
+  ],
+  "aliases": [
+   "Differential equations"
+  ]
+ },
+ {
+  "id": "core-9-9-systems-of-differential-equations",
+  "code": "Core 9.9",
+  "name": "Core 9.9 Systems of differential equations",
+  "unit": "Core 9 Differential equations",
+  "year": 13,
+  "keywords": [
+   "coupled",
+   "simultaneous differential",
+   "system of differential",
+   "modelling situations with one"
+  ],
+  "aliases": [
+   "Differential equations"
+  ]
+ },
+ {
+  "id": "fp1-1-further-trigonometry",
+  "code": "FP1 1",
+  "name": "FP1 1 Further trigonometry",
+  "unit": "Further Pure 1",
+  "year": 13,
+  "keywords": [
+   "t-formula",
+   "t = tan"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "fp1-2-further-calculus",
+  "code": "FP1 2",
+  "name": "FP1 2 Further calculus",
+  "unit": "Further Pure 1",
+  "year": 13,
+  "keywords": [
+   "taylor",
+   "leibnitz",
+   "l'hospital",
+   "weierstrass"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "fp1-3-further-differential-equations",
+  "code": "FP1 3",
+  "name": "FP1 3 Further differential equations",
+  "unit": "Further Pure 1",
+  "year": 13,
+  "keywords": [
+   "taylor series method",
+   "reducible by substitution"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "fp1-4-coordinate-systems",
+  "code": "FP1 4",
+  "name": "FP1 4 Coordinate systems",
+  "unit": "Further Pure 1",
+  "year": 13,
+  "keywords": [
+   "parabola",
+   "ellipse",
+   "hyperbola",
+   "focus",
+   "directrix",
+   "conic"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "fp1-5-further-vectors",
+  "code": "FP1 5",
+  "name": "FP1 5 Further vectors",
+  "unit": "Further Pure 1",
+  "year": 13,
+  "keywords": [
+   "vector product",
+   "scalar triple",
+   "cross product",
+   "volume of tetrahedron"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "fp1-6-further-numerical-methods",
+  "code": "FP1 6",
+  "name": "FP1 6 Further numerical methods",
+  "unit": "Further Pure 1",
+  "year": 13,
+  "keywords": [
+   "numerical solution",
+   "simpson",
+   "euler's method",
+   "newton-raphson",
+   "step length"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "fp1-7-inequalities",
+  "code": "FP1 7",
+  "name": "FP1 7 Inequalities",
+  "unit": "Further Pure 1",
+  "year": 13,
+  "keywords": [
+   "inequalit",
+   "rational inequality",
+   "modulus inequality"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "fp2-1-groups",
+  "code": "FP2 1",
+  "name": "FP2 1 Groups",
+  "unit": "Further Pure 2",
+  "year": 13,
+  "keywords": [
+   "group",
+   "cayley table",
+   "lagrange",
+   "isomorphism",
+   "axioms"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "fp2-2-further-calculus-reduction-formulae-and-arc-length",
+  "code": "FP2 2",
+  "name": "FP2 2 Further calculus (reduction formulae and arc length)",
+  "unit": "Further Pure 2",
+  "year": 13,
+  "keywords": [
+   "reduction formula",
+   "arc length",
+   "surface of revolution"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "fp2-3-further-matrix-algebra",
+  "code": "FP2 3",
+  "name": "FP2 3 Further matrix algebra",
+  "unit": "Further Pure 2",
+  "year": 13,
+  "keywords": [
+   "eigenvalue",
+   "eigenvector",
+   "diagonal",
+   "cayley-hamilton",
+   "symmetric matri"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "fp2-4-further-complex-numbers",
+  "code": "FP2 4",
+  "name": "FP2 4 Further complex numbers",
+  "unit": "Further Pure 2",
+  "year": 13,
+  "keywords": [
+   "z-plane",
+   "w-plane",
+   "transformation from",
+   "loci and regions"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "fp2-5-number-theory",
+  "code": "FP2 5",
+  "name": "FP2 5 Number theory",
+  "unit": "Further Pure 2",
+  "year": 13,
+  "keywords": [
+   "modular",
+   "bezout",
+   "fermat",
+   "divisib",
+   "congruence",
+   "permutations",
+   "combinations"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "fp2-6-further-sequences-and-series",
+  "code": "FP2 6",
+  "name": "FP2 6 Further sequences and series",
+  "unit": "Further Pure 2",
+  "year": 13,
+  "keywords": [
+   "recurrence relation",
+   "closed form",
+   "u_{n+1}",
+   "second order recurrence"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats1-1-discrete-probability-distributions",
+  "code": "Stats1 1",
+  "name": "Stats1 1 Discrete probability distributions",
+  "unit": "Further Statistics 1",
+  "year": 13,
+  "keywords": [
+   "expectation",
+   "variance of discrete",
+   "discrete uniform"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats1-2-poisson-and-binomial-distributions",
+  "code": "Stats1 2",
+  "name": "Stats1 2 Poisson and binomial distributions",
+  "unit": "Further Statistics 1",
+  "year": 13,
+  "keywords": [
+   "poisson",
+   "approximat"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats1-3-geometric-and-negative-binomial-distributions",
+  "code": "Stats1 3",
+  "name": "Stats1 3 Geometric and negative binomial distributions",
+  "unit": "Further Statistics 1",
+  "year": 13,
+  "keywords": [
+   "geometric distribution",
+   "negative binomial"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats1-4-hypothesis-testing-poisson-and-geometric",
+  "code": "Stats1 4",
+  "name": "Stats1 4 Hypothesis testing (Poisson and geometric)",
+  "unit": "Further Statistics 1",
+  "year": 13,
+  "keywords": [
+   "hypothesis test",
+   "poisson test"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats1-5-the-central-limit-theorem",
+  "code": "Stats1 5",
+  "name": "Stats1 5 The Central Limit Theorem",
+  "unit": "Further Statistics 1",
+  "year": 13,
+  "keywords": [
+   "central limit"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats1-6-chi-squared-tests",
+  "code": "Stats1 6",
+  "name": "Stats1 6 Chi-squared tests",
+  "unit": "Further Statistics 1",
+  "year": 13,
+  "keywords": [
+   "chi",
+   "goodness of fit",
+   "contingency",
+   "observed frequenc",
+   "expected frequenc"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats1-7-probability-generating-functions",
+  "code": "Stats1 7",
+  "name": "Stats1 7 Probability generating functions",
+  "unit": "Further Statistics 1",
+  "year": 13,
+  "keywords": [
+   "probability generating",
+   "pgf"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats1-8-quality-of-tests",
+  "code": "Stats1 8",
+  "name": "Stats1 8 Quality of tests",
+  "unit": "Further Statistics 1",
+  "year": 13,
+  "keywords": [
+   "type i",
+   "type ii",
+   "power of the test",
+   "size of the test"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats2-1-linear-regression",
+  "code": "Stats2 1",
+  "name": "Stats2 1 Linear regression",
+  "unit": "Further Statistics 2",
+  "year": 13,
+  "keywords": [
+   "least squares",
+   "residual",
+   "regression"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats2-2-continuous-probability-distributions",
+  "code": "Stats2 2",
+  "name": "Stats2 2 Continuous probability distributions",
+  "unit": "Further Statistics 2",
+  "year": 13,
+  "keywords": [
+   "continuous random",
+   "probability density",
+   "pdf",
+   "cumulative distribution",
+   "uniform"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats2-3-correlation",
+  "code": "Stats2 3",
+  "name": "Stats2 3 Correlation",
+  "unit": "Further Statistics 2",
+  "year": 13,
+  "keywords": [
+   "product moment",
+   "spearman",
+   "rank correlation"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats2-4-combinations-of-random-variables",
+  "code": "Stats2 4",
+  "name": "Stats2 4 Combinations of random variables",
+  "unit": "Further Statistics 2",
+  "year": 13,
+  "keywords": [
+   "linear combination",
+   "sum of independent"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats2-5-estimation-confidence-intervals-and-tests-using-a-normal-distribution",
+  "code": "Stats2 5",
+  "name": "Stats2 5 Estimation, confidence intervals and tests using a normal distribution",
+  "unit": "Further Statistics 2",
+  "year": 13,
+  "keywords": [
+   "confidence interval",
+   "standard error",
+   "estimator",
+   "unbiased"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats2-6-other-hypothesis-tests-and-confidence-intervals",
+  "code": "Stats2 6",
+  "name": "Stats2 6 Other hypothesis tests and confidence intervals",
+  "unit": "Further Statistics 2",
+  "year": 13,
+  "keywords": [
+   "f test",
+   "variance of a normal"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "stats2-7-confidence-intervals-and-tests-using-the-t-distribution",
+  "code": "Stats2 7",
+  "name": "Stats2 7 Confidence intervals and tests using the t distribution",
+  "unit": "Further Statistics 2",
+  "year": 13,
+  "keywords": [
+   "t distribution",
+   "t-test",
+   "paired"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "mech1-1-momentum-and-impulse",
+  "code": "Mech1 1",
+  "name": "Mech1 1 Momentum and impulse",
+  "unit": "Further Mechanics 1",
+  "year": 13,
+  "keywords": [
+   "impulse",
+   "momentum"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "mech1-2-work-energy-and-power",
+  "code": "Mech1 2",
+  "name": "Mech1 2 Work, energy and power",
+  "unit": "Further Mechanics 1",
+  "year": 13,
+  "keywords": [
+   "work",
+   "energy",
+   "power",
+   "kinetic",
+   "potential"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "mech1-3-elastic-strings-and-springs-and-elastic-energy",
+  "code": "Mech1 3",
+  "name": "Mech1 3 Elastic strings and springs and elastic energy",
+  "unit": "Further Mechanics 1",
+  "year": 13,
+  "keywords": [
+   "elastic string",
+   "hooke",
+   "spring",
+   "elastic energy",
+   "natural length",
+   "modulus of elasticity"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "mech1-4-elastic-collisions-in-one-dimension",
+  "code": "Mech1 4",
+  "name": "Mech1 4 Elastic collisions in one dimension",
+  "unit": "Further Mechanics 1",
+  "year": 13,
+  "keywords": [
+   "collision",
+   "coefficient of restitution",
+   "newton's law of restitution",
+   "direct impact",
+   "smooth sphere"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "mech1-5-elastic-collisions-in-two-dimensions",
+  "code": "Mech1 5",
+  "name": "Mech1 5 Elastic collisions in two dimensions",
+  "unit": "Further Mechanics 1",
+  "year": 13,
+  "keywords": [
+   "oblique",
+   "smooth plane",
+   "two dimensions collision"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "mech2-1-circular-motion",
+  "code": "Mech2 1",
+  "name": "Mech2 1 Circular motion",
+  "unit": "Further Mechanics 2",
+  "year": 13,
+  "keywords": [
+   "circular",
+   "angular speed",
+   "vertical circle",
+   "conical pendulum",
+   "banked"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "mech2-2-centres-of-mass-of-plane-figures",
+  "code": "Mech2 2",
+  "name": "Mech2 2 Centres of mass of plane figures",
+  "unit": "Further Mechanics 2",
+  "year": 13,
+  "keywords": [
+   "centre of mass",
+   "lamina",
+   "composite"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "mech2-3-further-centres-of-mass",
+  "code": "Mech2 3",
+  "name": "Mech2 3 Further centres of mass",
+  "unit": "Further Mechanics 2",
+  "year": 13,
+  "keywords": [
+   "rigid body",
+   "toppling",
+   "sliding",
+   "solid of revolution",
+   "equilibrium of rigid"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "mech2-4-further-dynamics",
+  "code": "Mech2 4",
+  "name": "Mech2 4 Further dynamics",
+  "unit": "Further Mechanics 2",
+  "year": 13,
+  "keywords": [
+   "newton's laws",
+   "resistive force",
+   "variable force",
+   "shm",
+   "simple harmonic"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "mech2-5-further-kinematics",
+  "code": "Mech2 5",
+  "name": "Mech2 5 Further kinematics",
+  "unit": "Further Mechanics 2",
+  "year": 13,
+  "keywords": [
+   "kinematics",
+   "variable acceleration",
+   "vector kinematics",
+   "differential equation of motion"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dec1-1-algorithms-and-graph-theory",
+  "code": "Dec1 1",
+  "name": "Dec1 1 Algorithms and graph theory",
+  "unit": "Decision Mathematics 1",
+  "year": 13,
+  "keywords": [
+   "algorithm",
+   "bin packing",
+   "bubble sort",
+   "quick sort",
+   "graph",
+   "eulerian",
+   "planar",
+   "hamilton",
+   "degree",
+   "order of the nodes",
+   "bipartite"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dec1-2-algorithms-on-graphs",
+  "code": "Dec1 2",
+  "name": "Dec1 2 Algorithms on graphs",
+  "unit": "Decision Mathematics 1",
+  "year": 13,
+  "keywords": [
+   "minimum spanning",
+   "prim",
+   "kruskal",
+   "dijkstra",
+   "floyd",
+   "shortest path"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dec1-3-algorithms-on-graphs-ii",
+  "code": "Dec1 3",
+  "name": "Dec1 3 Algorithms on graphs II",
+  "unit": "Decision Mathematics 1",
+  "year": 13,
+  "keywords": [
+   "route inspection",
+   "chinese postman",
+   "travelling salesman",
+   "nearest neighbour",
+   "tsp"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dec1-4-critical-path-analysis",
+  "code": "Dec1 4",
+  "name": "Dec1 4 Critical path analysis",
+  "unit": "Decision Mathematics 1",
+  "year": 13,
+  "keywords": [
+   "critical path",
+   "activity network",
+   "float",
+   "precedence",
+   "gantt",
+   "cascade",
+   "resource histogram"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dec1-5-linear-programming",
+  "code": "Dec1 5",
+  "name": "Dec1 5 Linear programming",
+  "unit": "Decision Mathematics 1",
+  "year": 13,
+  "keywords": [
+   "linear programming",
+   "simplex",
+   "objective function",
+   "feasible region",
+   "big-m",
+   "graphical"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dec2-1-transportation-problems",
+  "code": "Dec2 1",
+  "name": "Dec2 1 Transportation problems",
+  "unit": "Decision Mathematics 2",
+  "year": 13,
+  "keywords": [
+   "transportation",
+   "north-west corner",
+   "stepping-stone",
+   "basic feasible"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dec2-2-allocation-assignment-problems",
+  "code": "Dec2 2",
+  "name": "Dec2 2 Allocation (assignment) problems",
+  "unit": "Decision Mathematics 2",
+  "year": 13,
+  "keywords": [
+   "assignment",
+   "hungarian",
+   "allocation",
+   "cost matrix"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dec2-3-flows-in-networks",
+  "code": "Dec2 3",
+  "name": "Dec2 3 Flows in networks",
+  "unit": "Decision Mathematics 2",
+  "year": 13,
+  "keywords": [
+   "flow",
+   "max-flow",
+   "min-cut",
+   "cut",
+   "labelling",
+   "source and sink"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dec2-4-dynamic-programming",
+  "code": "Dec2 4",
+  "name": "Dec2 4 Dynamic programming",
+  "unit": "Decision Mathematics 2",
+  "year": 13,
+  "keywords": [
+   "dynamic programming",
+   "bellman",
+   "stage",
+   "state"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dec2-5-game-theory",
+  "code": "Dec2 5",
+  "name": "Dec2 5 Game theory",
+  "unit": "Decision Mathematics 2",
+  "year": 13,
+  "keywords": [
+   "zero-sum",
+   "pay-off",
+   "play-safe",
+   "mixed strategy",
+   "saddle",
+   "game"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dec2-6-recurrence-relations",
+  "code": "Dec2 6",
+  "name": "Dec2 6 Recurrence relations",
+  "unit": "Decision Mathematics 2",
+  "year": 13,
+  "keywords": [
+   "recurrence",
+   "first order",
+   "second order linear"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "dec2-7-decision-analysis",
+  "code": "Dec2 7",
+  "name": "Dec2 7 Decision analysis",
+  "unit": "Decision Mathematics 2",
+  "year": 13,
+  "keywords": [
+   "decision tree",
+   "emv",
+   "expected monetary",
+   "utility"
+  ],
+  "aliases": []
+ }
+]

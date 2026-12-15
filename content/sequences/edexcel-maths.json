@@ -1,0 +1,65 @@
+[
+ {
+  "id": "edexcel-maths-seq-1",
+  "title": "Solving an optimisation problem with differentiation",
+  "steps": [
+   "Define the variables and write an expression for the quantity to optimise",
+   "Use the constraint to write it as a function of one variable",
+   "Differentiate the function",
+   "Set the derivative equal to zero and solve",
+   "Use the second derivative to check whether it is a maximum or minimum",
+   "Substitute back to find the optimum value and answer in context"
+  ],
+  "topic": "pure-7-3-tangents-normals-and-stationary-points"
+ },
+ {
+  "id": "edexcel-maths-seq-3",
+  "title": "Completing the square for ax^2 + bx + c",
+  "steps": [
+   "Factor out a from the x^2 and x terms",
+   "Halve the coefficient of x inside the bracket",
+   "Write the bracket as (x + p) squared and subtract p squared",
+   "Multiply through by a and add the remaining constant",
+   "Read off the turning point and the line of symmetry"
+  ],
+  "topic": "pure-2-3-quadratic-functions"
+ },
+ {
+  "id": "edexcel-maths-seq-4",
+  "title": "Carrying out a hypothesis test",
+  "steps": [
+   "State the null and alternative hypotheses",
+   "Choose the significance level",
+   "Assume the null hypothesis is true and define the test statistic distribution",
+   "Find the probability or critical region",
+   "Compare it with the significance level",
+   "Write a conclusion in the context of the question"
+  ],
+  "topic": "stats-5-2-hypothesis-test-for-a-proportion"
+ },
+ {
+  "id": "edexcel-maths-seq-5",
+  "title": "Integration by substitution",
+  "steps": [
+   "Choose a substitution u = g(x)",
+   "Differentiate to find du in terms of dx",
+   "Rewrite the whole integral in terms of u",
+   "Integrate with respect to u",
+   "Substitute back to give the answer in terms of x"
+  ],
+  "topic": "pure-8-5-integration-by-substitution-and-by-parts"
+ },
+ {
+  "id": "edexcel-maths-seq-6",
+  "title": "Solving a trigonometric equation in a given range",
+  "steps": [
+   "Use an identity to get one trigonometric function if needed",
+   "Rearrange to make the function the subject",
+   "Use the inverse function to find the principal value",
+   "Use the symmetry of the graph to find other solutions in one cycle",
+   "Add or subtract full cycles to cover the whole range",
+   "Check that every answer lies in the given range"
+  ],
+  "topic": "pure-5-7-solving-trigonometric-equations"
+ }
+]

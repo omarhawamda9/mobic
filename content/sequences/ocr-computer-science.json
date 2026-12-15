@@ -1,0 +1,80 @@
+[
+ {
+  "id": "ocr-computer-science-seq-1",
+  "title": "The fetch-decode-execute cycle",
+  "steps": [
+   "The address in the program counter is copied to the memory address register",
+   "The instruction at that address is fetched into the memory data register",
+   "The instruction is copied to the current instruction register",
+   "The program counter is incremented",
+   "The control unit decodes the instruction",
+   "The instruction is executed",
+   "The cycle repeats"
+  ],
+  "topic": "1-1-1-structure-and-function-of-the-processor"
+ },
+ {
+  "id": "ocr-computer-science-seq-2",
+  "title": "Performing a binary search",
+  "steps": [
+   "Check the list is sorted",
+   "Find the middle item",
+   "Compare the middle item with the target",
+   "If it matches, stop: the item is found",
+   "If the target is smaller, discard the upper half; otherwise discard the lower half",
+   "Repeat on the remaining half until found or the list is empty"
+  ],
+  "topic": "2-3-1-algorithms"
+ },
+ {
+  "id": "ocr-computer-science-seq-3",
+  "title": "Stages of compilation",
+  "steps": [
+   "Lexical analysis breaks the source code into tokens",
+   "Syntax analysis checks the tokens against the grammar and builds a tree",
+   "Semantic analysis checks meaning, such as types",
+   "Code generation produces machine code",
+   "Optimisation improves the speed or size of the code"
+  ],
+  "topic": "1-2-2-applications-generation"
+ },
+ {
+  "id": "ocr-computer-science-seq-4",
+  "title": "Sending data across a network using packets",
+  "steps": [
+   "The data is split into packets",
+   "Each packet is given a header with source, destination and sequence number",
+   "Routers send each packet along the best available route",
+   "Packets may arrive out of order",
+   "The destination uses the sequence numbers to reassemble the data",
+   "Any missing packets are requested again"
+  ],
+  "topic": "1-3-3-networks"
+ },
+ {
+  "id": "ocr-computer-science-seq-5",
+  "title": "Dijkstra's shortest path algorithm",
+  "steps": [
+   "Set the start node's distance to 0 and every other node's to infinity",
+   "Mark all nodes as unvisited",
+   "Choose the unvisited node with the smallest distance",
+   "Update the distance to each neighbour if the route through this node is shorter",
+   "Mark the current node as visited",
+   "Repeat until every node is visited or the target is reached"
+  ],
+  "topic": "2-3-1-algorithms"
+ },
+ {
+  "id": "ocr-computer-science-seq-6",
+  "title": "Merge sort",
+  "steps": [
+   "If the list has one item, it is already sorted",
+   "Split the list into two halves",
+   "Sort each half by applying the same method",
+   "Compare the first items of the two sorted halves",
+   "Move the smaller item to the new list",
+   "Repeat until both halves are empty"
+  ],
+  "topic": "2-3-1-algorithms"
+ }
+]

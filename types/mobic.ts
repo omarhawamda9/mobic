@@ -1,13 +1,19 @@
-export type Subject = "aqa-biology" | "aqa-chemistry" | "edexcel-maths";
+import subjectsJson from "@/content/subjects.json";
+
+export type Subject =
+  | "aqa-biology"
+  | "aqa-chemistry"
+  | "edexcel-maths"
+  | "aqa-physics"
+  | "edexcel-further-maths"
+  | "ocr-computer-science"
+  | "edexcel-economics";
 export type Mode = "tutor" | "grader";
 export type Role = "user" | "assistant";
 export type ModelId = "gemini-3.5-flash-lite" | "gemini-3.8-flash";
 
-export const SUBJECT_LABEL: Record<Subject, string> = {
-  "aqa-biology": "AQA A-Level Biology (7402)",
-  "aqa-chemistry": "AQA A-Level Chemistry (7405)",
-  "edexcel-maths": "Edexcel A-Level Mathematics (9MA0)",
-};
+/** Full names come from content/subjects.json. */
+export const SUBJECT_LABEL = Object.fromEntries(subjectsJson.map((x) => [x.id, x.fullName])) as Record<Subject, string>;
 
 export interface ExaminerResponse {
   specTag: string;
@@ -69,3 +75,25 @@ export interface GradedEntry {
 }
 
 export type GradedHistory = GradedEntry[];
+
+/** One answer to be marked against a mark scheme (POST /api/mark). */
+export interface MarkRequest {
+  subject: Subject;
+  question: string;
+  marks: number;
+  markScheme: string[];
+  modelAnswer?: string;
+  answer: string;
+}
+
+export interface MarkResult {
+  ok: true;
+  /** whole marks awarded, 0 to marks */
+  score: number;
+  max: number;
+  /** one entry per mark scheme point */
+  points: { index: number; awarded: boolean; comment: string }[];
+  feedback: string;
+  improve: string;
+}
+export type MarkResponse = MarkResult | ChatFailure;

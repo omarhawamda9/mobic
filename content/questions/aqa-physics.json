@@ -1,0 +1,430 @@
+[
+ {
+  "id": "phys-01",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.1.1 Use of SI units and their prefixes",
+  "marks": 1,
+  "question": "State the SI base unit of electric current. [1 mark]",
+  "modelAnswer": "The ampere (A).",
+  "markScheme": [
+   "**ampere** / A (1)."
+  ]
+ },
+ {
+  "id": "phys-02",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.1.2 Limitation of physical measurements",
+  "marks": 3,
+  "question": "A student measures the diameter of a wire as $0.52\\ \\mathrm{mm}$ with an uncertainty of $\\pm0.02\\ \\mathrm{mm}$. Calculate the percentage uncertainty in the cross-sectional area of the wire. [3 marks]",
+  "modelAnswer": "Percentage uncertainty in $d$ is $\\frac{0.02}{0.52}\\times100=3.8\\%$. Area is proportional to $d^2$, so the percentage uncertainty is doubled: $7.7\\%$.",
+  "markScheme": [
+   "Percentage uncertainty in diameter $=\\frac{0.02}{0.52}\\times100=3.8(5)\\%$ (1).",
+   "Area $\\propto d^2$, so the percentage uncertainty is **doubled** (1).",
+   "$7.7\\%$ (1)."
+  ]
+ },
+ {
+  "id": "phys-03",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.1.2 Limitation of physical measurements",
+  "marks": 3,
+  "question": "A student investigates a simple pendulum and plots a graph of $T^2$ (y-axis) against $l$ (x-axis). The relationship is $T^2=\\frac{4\\pi^2}{g}l$. The gradient of the line of best fit is $4.0\\ \\mathrm{s^2\\,m^{-1}}$. Calculate the value of $g$. [3 marks]",
+  "modelAnswer": "The gradient equals $\\frac{4\\pi^2}{g}$, so $g=\\frac{4\\pi^2}{4.0}=9.9\\ \\mathrm{m\\,s^{-2}}$.",
+  "markScheme": [
+   "**Gradient** $=\\frac{4\\pi^2}{g}$ (1).",
+   "$g=\\frac{4\\pi^2}{\\text{gradient}}=\\frac{4\\pi^2}{4.0}$ (1).",
+   "$9.9\\ \\mathrm{m\\,s^{-2}}$ ($9.87$) (1)."
+  ]
+ },
+ {
+  "id": "phys-04",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.2.1 Particles",
+  "marks": 2,
+  "question": "State the quark composition of a proton and of a neutron. [2 marks]",
+  "modelAnswer": "A proton is uud and a neutron is udd.",
+  "markScheme": [
+   "Proton: **uud** (1).",
+   "Neutron: **udd** (1)."
+  ]
+ },
+ {
+  "id": "phys-05",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.2.1 Particles",
+  "marks": 3,
+  "question": "A gamma ray photon produces an electron-positron pair. Calculate the minimum energy of the photon. Electron mass $=9.11\\times10^{-31}\\ \\mathrm{kg}$, $c=3.00\\times10^8\\ \\mathrm{m\\,s^{-1}}$. [3 marks]",
+  "modelAnswer": "The minimum energy is the combined rest energy of the pair: $E=2mc^2=2\\times9.11\\times10^{-31}\\times(3.00\\times10^8)^2=1.64\\times10^{-13}\\ \\mathrm{J}$ (about $1.02\\ \\mathrm{MeV}$).",
+  "markScheme": [
+   "Minimum energy is the **rest energy of two particles**, $E=2mc^2$ (1).",
+   "$E=2\\times9.11\\times10^{-31}\\times(3.00\\times10^8)^2$ (1).",
+   "$1.64\\times10^{-13}\\ \\mathrm{J}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-06",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.2.2 Electromagnetic radiation and quantum phenomena",
+  "marks": 3,
+  "question": "The threshold frequency of a metal is $5.5\\times10^{14}\\ \\mathrm{Hz}$. Light of frequency $8.0\\times10^{14}\\ \\mathrm{Hz}$ is incident on the metal. Calculate the maximum kinetic energy of the emitted photoelectrons. $h=6.63\\times10^{-34}\\ \\mathrm{J\\,s}$. [3 marks]",
+  "modelAnswer": "Work function $\\phi=hf_0=3.65\\times10^{-19}\\ \\mathrm{J}$. Photon energy $hf=5.30\\times10^{-19}\\ \\mathrm{J}$. $E_{k(max)}=hf-\\phi=1.66\\times10^{-19}\\ \\mathrm{J}$.",
+  "markScheme": [
+   "$\\phi=hf_0=6.63\\times10^{-34}\\times5.5\\times10^{14}=3.65\\times10^{-19}\\ \\mathrm{J}$ (1).",
+   "$hf=6.63\\times10^{-34}\\times8.0\\times10^{14}=5.30\\times10^{-19}\\ \\mathrm{J}$ (1).",
+   "$E_{k(max)}=hf-\\phi=1.66\\times10^{-19}\\ \\mathrm{J}$ (accept $1.65\\times10^{-19}\\ \\mathrm{J}$ from rounded values) (1)."
+  ]
+ },
+ {
+  "id": "phys-07",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.3.2 Refraction, diffraction and interference",
+  "marks": 2,
+  "question": "State what is meant by coherent sources of waves. [2 marks]",
+  "modelAnswer": "Sources that emit waves with the same frequency and a constant phase difference.",
+  "markScheme": [
+   "Same **frequency** / wavelength (1).",
+   "**Constant phase difference** (1)."
+  ]
+ },
+ {
+  "id": "phys-08",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.3.2 Refraction, diffraction and interference",
+  "marks": 3,
+  "question": "In a Young's double slit experiment the slit separation is $0.50\\ \\mathrm{mm}$ and the screen is $2.0\\ \\mathrm{m}$ from the slits. The fringe spacing is $2.4\\ \\mathrm{mm}$. Calculate the wavelength of the light. [3 marks]",
+  "modelAnswer": "$\\lambda=\\frac{ws}{D}=\\frac{2.4\\times10^{-3}\\times0.50\\times10^{-3}}{2.0}=6.0\\times10^{-7}\\ \\mathrm{m}$ ($600\\ \\mathrm{nm}$).",
+  "markScheme": [
+   "$w=\\frac{\\lambda D}{s}$, so $\\lambda=\\frac{ws}{D}$ (1).",
+   "$\\lambda=\\frac{2.4\\times10^{-3}\\times0.50\\times10^{-3}}{2.0}$ (1).",
+   "$6.0\\times10^{-7}\\ \\mathrm{m}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-09",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.3.1 Progressive and stationary waves",
+  "marks": 4,
+  "question": "A string of length $0.60\\ \\mathrm{m}$ is fixed at both ends. The frequency of the fundamental mode is $150\\ \\mathrm{Hz}$. (a) Calculate the speed of the waves on the string. [3 marks] (b) State the frequency of the second harmonic. [1 mark]",
+  "modelAnswer": "(a) For the fundamental, $\\lambda=2L=1.20\\ \\mathrm{m}$, so $v=f\\lambda=150\\times1.20=180\\ \\mathrm{m\\,s^{-1}}$. (b) $300\\ \\mathrm{Hz}$.",
+  "markScheme": [
+   "(a) $\\lambda=2L=1.20\\ \\mathrm{m}$ (1).",
+   "$v=f\\lambda$ (1).",
+   "$180\\ \\mathrm{m\\,s^{-1}}$ (1).",
+   "(b) $300\\ \\mathrm{Hz}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-10",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.4.1 Force, energy and momentum",
+  "marks": 2,
+  "question": "Define the moment of a force about a point. [2 marks]",
+  "modelAnswer": "The product of the force and the perpendicular distance from the line of action of the force to the point.",
+  "markScheme": [
+   "Force **multiplied by** distance (1).",
+   "**Perpendicular** distance from the line of action of the force to the pivot / point (1)."
+  ]
+ },
+ {
+  "id": "phys-11",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.4.1 Force, energy and momentum",
+  "marks": 4,
+  "question": "A ball is thrown horizontally at $12\\ \\mathrm{m\\,s^{-1}}$ from the top of a cliff $45\\ \\mathrm{m}$ high. Ignore air resistance. Calculate (a) the time taken to reach the ground and (b) the horizontal distance travelled. Use $g=9.81\\ \\mathrm{m\\,s^{-2}}$. [4 marks]",
+  "modelAnswer": "(a) Vertically, $s=\\frac12gt^2$, so $t=\\sqrt{\\frac{2\\times45}{9.81}}=3.0\\ \\mathrm{s}$. (b) $x=vt=12\\times3.03=36\\ \\mathrm{m}$.",
+  "markScheme": [
+   "Vertical motion: $s=\\frac12gt^2$ (initial vertical velocity $0$) (1).",
+   "$t=3.0\\ \\mathrm{s}$ ($3.03$) (1).",
+   "Horizontal speed is constant, $x=vt$ (1).",
+   "$36\\ \\mathrm{m}$ ($36.3$) (1)."
+  ]
+ },
+ {
+  "id": "phys-12",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.4.2 Materials",
+  "marks": 4,
+  "question": "A steel wire of length $2.00\\ \\mathrm{m}$ and diameter $0.40\\ \\mathrm{mm}$ extends by $1.5\\ \\mathrm{mm}$ when a force of $20\\ \\mathrm{N}$ is applied. Calculate the Young modulus of the steel. [4 marks]",
+  "modelAnswer": "Area $=\\pi(0.20\\times10^{-3})^2=1.26\\times10^{-7}\\ \\mathrm{m^2}$. Stress $=\\frac{20}{1.26\\times10^{-7}}=1.59\\times10^8\\ \\mathrm{Pa}$. Strain $=\\frac{1.5\\times10^{-3}}{2.00}=7.5\\times10^{-4}$. $E=\\frac{1.59\\times10^8}{7.5\\times10^{-4}}=2.1\\times10^{11}\\ \\mathrm{Pa}$.",
+  "markScheme": [
+   "Cross-sectional area $A=\\pi r^2=1.26\\times10^{-7}\\ \\mathrm{m^2}$ (1).",
+   "Stress $=\\frac{F}{A}=1.59\\times10^8\\ \\mathrm{Pa}$ (1).",
+   "Strain $=\\frac{\\Delta L}{L}=7.5\\times10^{-4}$ (1).",
+   "$E=\\frac{\\text{stress}}{\\text{strain}}=2.1\\times10^{11}\\ \\mathrm{Pa}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-13",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.5.1 Current electricity",
+  "marks": 2,
+  "question": "State what is meant by the electromotive force (emf) of a cell. [2 marks]",
+  "modelAnswer": "The energy transferred to each coulomb of charge by the cell (chemical energy converted to electrical energy per unit charge).",
+  "markScheme": [
+   "**Energy transferred / converted** per unit charge (1).",
+   "From chemical to electrical / as charge passes through the **source** (1)."
+  ]
+ },
+ {
+  "id": "phys-14",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.5.1 Current electricity",
+  "marks": 4,
+  "question": "A cell of emf $6.0\\ \\mathrm{V}$ and internal resistance $0.50\\ \\Omega$ is connected to a $5.5\\ \\Omega$ resistor. Calculate (a) the current in the circuit and (b) the terminal potential difference. [4 marks]",
+  "modelAnswer": "(a) Total resistance $=6.0\\ \\Omega$, so $I=\\frac{6.0}{6.0}=1.0\\ \\mathrm{A}$. (b) $V=IR=1.0\\times5.5=5.5\\ \\mathrm{V}$.",
+  "markScheme": [
+   "Total resistance $R+r=6.0\\ \\Omega$ (1).",
+   "$I=\\frac{\\varepsilon}{R+r}=1.0\\ \\mathrm{A}$ (1).",
+   "$V=IR$ or $V=\\varepsilon-Ir$ (1).",
+   "$5.5\\ \\mathrm{V}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-15",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.5.1 Current electricity",
+  "marks": 2,
+  "question": "Two resistors of $12\\ \\Omega$ and $4.0\\ \\Omega$ are connected in parallel. Calculate their combined resistance. [2 marks]",
+  "modelAnswer": "$\\frac1R=\\frac1{12}+\\frac1{4.0}=\\frac13$, so $R=3.0\\ \\Omega$.",
+  "markScheme": [
+   "$\\frac1R=\\frac1{R_1}+\\frac1{R_2}$ used correctly (1).",
+   "$3.0\\ \\Omega$ (1)."
+  ]
+ },
+ {
+  "id": "phys-16",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.6.1 Periodic motion",
+  "marks": 3,
+  "question": "A mass of $0.40\\ \\mathrm{kg}$ oscillates on a spring of spring constant $64\\ \\mathrm{N\\,m^{-1}}$. Calculate the period of the oscillations. [3 marks]",
+  "modelAnswer": "$T=2\\pi\\sqrt{\\frac mk}=2\\pi\\sqrt{\\frac{0.40}{64}}=0.50\\ \\mathrm{s}$.",
+  "markScheme": [
+   "$T=2\\pi\\sqrt{\\frac mk}$ (1).",
+   "$T=2\\pi\\sqrt{\\frac{0.40}{64}}$ (1).",
+   "$0.50\\ \\mathrm{s}$ ($0.497$) (1)."
+  ]
+ },
+ {
+  "id": "phys-17",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.6.2 Thermal physics",
+  "marks": 3,
+  "question": "A fixed mass of gas is at $300\\ \\mathrm{K}$ and a pressure of $1.0\\times10^5\\ \\mathrm{Pa}$ in a rigid container. The gas is heated to $450\\ \\mathrm{K}$. Calculate the new pressure. [3 marks]",
+  "modelAnswer": "At constant volume, $p\\propto T$, so $p_2=1.0\\times10^5\\times\\frac{450}{300}=1.5\\times10^5\\ \\mathrm{Pa}$.",
+  "markScheme": [
+   "Constant volume and amount so $\\frac{p_1}{T_1}=\\frac{p_2}{T_2}$ with temperatures in **kelvin** (1).",
+   "$p_2=1.0\\times10^5\\times\\frac{450}{300}$ (1).",
+   "$1.5\\times10^5\\ \\mathrm{Pa}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-18",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.6.1 Periodic motion",
+  "marks": 3,
+  "question": "A car of mass $900\\ \\mathrm{kg}$ travels at $20\\ \\mathrm{m\\,s^{-1}}$ around a circular bend of radius $50\\ \\mathrm{m}$. Calculate the centripetal force and state what provides it. [3 marks]",
+  "modelAnswer": "$F=\\frac{mv^2}{r}=\\frac{900\\times20^2}{50}=7200\\ \\mathrm{N}$. It is provided by the friction between the tyres and the road.",
+  "markScheme": [
+   "$F=\\frac{mv^2}{r}$ (1).",
+   "$7200\\ \\mathrm{N}$ ($7.2\\times10^3\\ \\mathrm{N}$) (1).",
+   "Provided by **friction** between the tyres and the road (1)."
+  ]
+ },
+ {
+  "id": "phys-19",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.7.2 Gravitational fields",
+  "marks": 3,
+  "question": "Mars has mass $6.42\\times10^{23}\\ \\mathrm{kg}$ and radius $3.39\\times10^6\\ \\mathrm{m}$. Calculate the gravitational field strength at its surface. $G=6.67\\times10^{-11}\\ \\mathrm{N\\,m^2\\,kg^{-2}}$. [3 marks]",
+  "modelAnswer": "$g=\\frac{GM}{r^2}=\\frac{6.67\\times10^{-11}\\times6.42\\times10^{23}}{(3.39\\times10^6)^2}=3.73\\ \\mathrm{N\\,kg^{-1}}$.",
+  "markScheme": [
+   "$g=\\frac{GM}{r^2}$ (1).",
+   "Correct substitution (1).",
+   "$3.73\\ \\mathrm{N\\,kg^{-1}}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-20",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.7.4 Capacitance",
+  "marks": 4,
+  "question": "A $470\\ \\mu\\mathrm{F}$ capacitor discharges through a $22\\ \\mathrm{k\\Omega}$ resistor. Calculate (a) the time constant and (b) the time taken for the charge to fall to $25\\%$ of its initial value. [4 marks]",
+  "modelAnswer": "(a) $\\tau=RC=22\\times10^3\\times470\\times10^{-6}=10.3\\ \\mathrm{s}$. (b) $Q=Q_0e^{-t/\\tau}$, so $t=\\tau\\ln4=10.3\\times1.386=14\\ \\mathrm{s}$.",
+  "markScheme": [
+   "$\\tau=RC$ (1).",
+   "$10.3\\ \\mathrm{s}$ (1).",
+   "$0.25=e^{-t/\\tau}$, so $t=\\tau\\ln4$ (1).",
+   "$14\\ \\mathrm{s}$ ($14.3$) (1)."
+  ]
+ },
+ {
+  "id": "phys-21",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.7.3 Electric fields",
+  "marks": 4,
+  "question": "Two parallel plates $8.0\\ \\mathrm{mm}$ apart have a potential difference of $400\\ \\mathrm{V}$ across them. Calculate (a) the electric field strength between the plates and (b) the force on an electron between them. $e=1.60\\times10^{-19}\\ \\mathrm{C}$. [4 marks]",
+  "modelAnswer": "(a) $E=\\frac Vd=\\frac{400}{8.0\\times10^{-3}}=5.0\\times10^4\\ \\mathrm{V\\,m^{-1}}$. (b) $F=eE=1.60\\times10^{-19}\\times5.0\\times10^4=8.0\\times10^{-15}\\ \\mathrm{N}$.",
+  "markScheme": [
+   "$E=\\frac Vd$ (1).",
+   "$5.0\\times10^4\\ \\mathrm{V\\,m^{-1}}$ (1).",
+   "$F=eE$ (1).",
+   "$8.0\\times10^{-15}\\ \\mathrm{N}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-22",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.8.1 Radioactivity",
+  "marks": 2,
+  "question": "A radioactive source has an activity of $800\\ \\mathrm{Bq}$ and a half-life of $6.0$ hours. Calculate its activity after $18$ hours. [2 marks]",
+  "modelAnswer": "$18$ hours is $3$ half-lives, so $800\\to400\\to200\\to100\\ \\mathrm{Bq}$.",
+  "markScheme": [
+   "$\\frac{18}{6.0}=3$ half-lives (1).",
+   "$100\\ \\mathrm{Bq}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-23",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.8.1 Radioactivity",
+  "marks": 4,
+  "question": "A helium-4 nucleus has a mass of $4.0015\\ \\mathrm{u}$. A proton has mass $1.00728\\ \\mathrm{u}$ and a neutron $1.00867\\ \\mathrm{u}$. Calculate the binding energy of the nucleus in MeV. $1\\ \\mathrm{u}=931.5\\ \\mathrm{MeV}$. [4 marks]",
+  "modelAnswer": "Mass of separate nucleons $=2(1.00728)+2(1.00867)=4.0319\\ \\mathrm{u}$. Mass defect $=4.0319-4.0015=0.0304\\ \\mathrm{u}$. Binding energy $=0.0304\\times931.5=28\\ \\mathrm{MeV}$.",
+  "markScheme": [
+   "Total mass of separate nucleons $=4.0319\\ \\mathrm{u}$ (1).",
+   "Mass defect $=0.0304\\ \\mathrm{u}$ (1).",
+   "Convert using $1\\ \\mathrm{u}=931.5\\ \\mathrm{MeV}$ (1).",
+   "$28\\ \\mathrm{MeV}$ ($28.3$) (1)."
+  ]
+ },
+ {
+  "id": "phys-24",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.8.1 Radioactivity",
+  "marks": 4,
+  "question": "Describe how the results of the alpha particle scattering experiment provide evidence for the nuclear model of the atom. [4 marks]",
+  "modelAnswer": "Most alpha particles passed straight through, so the atom is mostly empty space. A few were deflected through large angles, showing a small, positively charged, dense nucleus.",
+  "markScheme": [
+   "Most alpha particles pass **straight through** / undeflected, so the atom is mostly empty space (1).",
+   "A small number are deflected through large angles, so there is a **positive** charge (that repels alpha particles) (1).",
+   "A very small number (about 1 in 10 000) are deflected through more than $90^\\circ$ / rebound (1).",
+   "So the charge and mass are concentrated in a **very small, dense nucleus** (1)."
+  ]
+ },
+ {
+  "id": "phys-25",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.1.2 Limitation of physical measurements",
+  "marks": 2,
+  "question": "State the difference between a random error and a systematic error. [2 marks]",
+  "modelAnswer": "A random error makes readings scatter unpredictably about the true value and can be reduced by repeating and averaging. A systematic error shifts every reading by the same amount in the same direction.",
+  "markScheme": [
+   "**Random**: readings vary / scatter unpredictably about the true value (1).",
+   "**Systematic**: all readings are shifted by the same amount or in the same direction (1)."
+  ]
+ },
+ {
+  "id": "phys-26",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.3.1 Progressive and stationary waves",
+  "marks": 2,
+  "question": "A progressive wave has a frequency of $50\\,\\text{Hz}$ and a wavelength of $0.60\\,\\text{m}$. Calculate its speed. [2 marks]",
+  "modelAnswer": "$v = f\\lambda = 50 \\times 0.60 = 30\\,\\text{m s}^{-1}$.",
+  "markScheme": [
+   "Use $v = f\\lambda$ (1).",
+   "$v = 30\\,\\text{m s}^{-1}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-27",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.4.1 Force, energy and momentum",
+  "marks": 3,
+  "question": "A car of mass $1200\\,\\text{kg}$ accelerates uniformly from rest to $20\\,\\text{m s}^{-1}$ in $8.0\\,\\text{s}$. Calculate the resultant force on the car. [3 marks]",
+  "modelAnswer": "$a = 20/8.0 = 2.5\\,\\text{m s}^{-2}$ and $F = ma = 1200 \\times 2.5 = 3000\\,\\text{N}$.",
+  "markScheme": [
+   "Acceleration $a = \\Delta v / \\Delta t = 2.5\\,\\text{m s}^{-2}$ (1).",
+   "Use $F = ma$ (1).",
+   "$F = 3000\\,\\text{N}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-29",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.2.2 Electromagnetic radiation and quantum phenomena",
+  "marks": 1,
+  "question": "State what is meant by the work function of a metal. [1 mark]",
+  "modelAnswer": "The minimum energy needed to remove an electron from the surface of the metal.",
+  "markScheme": [
+   "The **minimum energy** needed to remove an electron from the (surface of the) metal (1)."
+  ]
+ },
+ {
+  "id": "phys-30",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.6.2 Thermal physics",
+  "marks": 2,
+  "question": "A fixed mass of gas at $300\\,\\text{K}$ is heated at constant volume to $450\\,\\text{K}$. Its initial pressure is $1.0 \\times 10^{5}\\,\\text{Pa}$. Calculate the final pressure. [2 marks]",
+  "modelAnswer": "At constant volume $p/T$ is constant, so $p = 1.0 \\times 10^{5} \\times 450/300 = 1.5 \\times 10^{5}\\,\\text{Pa}$.",
+  "markScheme": [
+   "Use $p_1/T_1 = p_2/T_2$ with temperatures in kelvin (1).",
+   "$p_2 = 1.5 \\times 10^{5}\\,\\text{Pa}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-31",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.8.1 Radioactivity",
+  "marks": 2,
+  "question": "A radioactive sample has an initial activity of $800\\,\\text{Bq}$ and a half-life of $6.0$ hours. Calculate its activity after $18$ hours. [2 marks]",
+  "modelAnswer": "$18$ hours is $3$ half-lives, so the activity is $800/2^3 = 100\\,\\text{Bq}$.",
+  "markScheme": [
+   "**Three half-lives** have passed (1).",
+   "Activity $= 800/8 = 100\\,\\text{Bq}$ (1)."
+  ]
+ },
+ {
+  "id": "phys-32",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.7.2 Gravitational fields",
+  "marks": 3,
+  "question": "Calculate the gravitational force between masses of $5.0\\,\\text{kg}$ and $8.0\\,\\text{kg}$ separated by $0.50\\,\\text{m}$. $G = 6.67 \\times 10^{-11}\\,\\text{N m}^2\\,\\text{kg}^{-2}$. [3 marks]",
+  "modelAnswer": "$F = Gm_1m_2/r^2 = 6.67 \\times 10^{-11} \\times 5.0 \\times 8.0 / 0.50^2 = 1.07 \\times 10^{-8}\\,\\text{N}$.",
+  "markScheme": [
+   "Use $F = Gm_1m_2/r^2$ (1).",
+   "Correct substitution: $6.67 \\times 10^{-11} \\times 40 / 0.25$ (1).",
+   "$F = 1.07 \\times 10^{-8}\\,\\text{N}$ (1)."
+  ]
+ }
+]

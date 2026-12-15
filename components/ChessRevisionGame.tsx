@@ -16,15 +16,20 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react";
+import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { Chess } from "chess.js";
 import type { Color, Move, PieceSymbol, Square } from "chess.js";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import { BLITZ_BANK } from "@/data/blitzbank";
+import { getSubject, subjectFromGameWord } from "@/lib/subjects";
+import { recordEvidence } from "@/lib/evidence";
+import type { Subject as CourseSubject } from "@/types/mobic";
 import type { BlitzQuestion, BlitzSubject } from "@/data/blitzbank";
 
 export interface ChessRevisionGameProps {
+  /** The course picked on the Games page; both players start on it (changeable in the lobby). */
+  initialSubject?: CourseSubject;
   onClose?: () => void;
   onAskAI?: (prompt: string) => void;
 }
@@ -133,12 +138,16 @@ const PIECE_NAMES: Record<PieceSymbol, string> = {
   k: "king",
 };
 const COLOR_NAMES: Record<Color, string> = { w: "White", b: "Black" };
-const SUBJECTS: readonly BlitzSubject[] = ["Biology", "Chemistry", "Mathematics"];
+const SUBJECTS: readonly BlitzSubject[] = ["Biology", "Chemistry", "Mathematics", "Physics", "Further Maths", "Computer Science", "Economics"];
 
 const SUBJECT_THEME: Record<BlitzSubject, { accent: string; blurb: string }> = {
   Biology: { accent: "#7FB08F", blurb: "Cells, genetics, physiology and ecology" },
   Chemistry: { accent: "#9AA3D4", blurb: "Physical, inorganic and organic chemistry" },
   Mathematics: { accent: "#C4AD75", blurb: "Pure, statistics and mechanics" },
+  Physics: { accent: "#C48BDB", blurb: "Forces, waves, fields and nuclear physics" },
+  "Further Maths": { accent: "#7FA0E8", blurb: "Complex numbers, matrices and differential equations" },
+  "Computer Science": { accent: "#6FC7BD", blurb: "Systems, algorithms and data structures" },
+  Economics: { accent: "#E58A9A", blurb: "Markets, macroeconomics and trade" },
 };
 
 const BOARD_THEMES: Record<BoardThemeName, { light: string; dark: string }> = {
@@ -147,17 +156,18 @@ const BOARD_THEMES: Record<BoardThemeName, { light: string; dark: string }> = {
 };
 
 const C = {
-  bg: "#0B1226",
-  panel: "#141E3D",
-  matte: "#141E3D",
-  raised: "#171C27",
-  border: "rgba(255,255,255,0.08)",
-  borderStrong: "rgba(255,255,255,0.22)",
-  text: "#F8FAFC",
-  muted: "#94A3B8",
-  faint: "#8B9BB4",
-  positive: "#8FBF9F",
-  negative: "#E09090",
+  // All app colours come from the theme variables, so this screen follows light, dark, high contrast and warm.
+  bg: "var(--m-canvas)",
+  panel: "var(--m-surface)",
+  matte: "var(--m-surface)",
+  raised: "var(--m-box)",
+  border: "var(--m-border)",
+  borderStrong: "var(--m-border-strong)",
+  text: "var(--m-text)",
+  muted: "var(--m-muted)",
+  faint: "var(--m-faint)",
+  positive: "var(--m-good)",
+  negative: "var(--m-bad)",
 };
 
 const HAIRLINE = `1px solid ${C.border}`;
@@ -275,6 +285,142 @@ const FALLBACK_QUESTIONS: Record<BlitzSubject, ArenaQuestion[]> = {
       correctIndex: 0,
     },
   ],
+  Physics: [
+    {
+      id: "fallback-phys-1",
+      subject: "Physics",
+      topic: "Measurements and errors",
+      question: "Which of these is the SI base unit of electric current?",
+      options: ["Ampere", "Coulomb", "Volt", "Ohm"],
+      correctIndex: 0,
+    },
+    {
+      id: "fallback-phys-2",
+      subject: "Physics",
+      topic: "Measurements and errors",
+      question: "Which of these quantities is a vector?",
+      options: ["Velocity", "Speed", "Mass", "Energy"],
+      correctIndex: 0,
+    },
+    {
+      id: "fallback-phys-3",
+      subject: "Physics",
+      topic: "Particles and radiation",
+      question: "What is the quark composition of a neutron?",
+      options: ["udd", "uud", "uus", "ddd"],
+      correctIndex: 0,
+    },
+    {
+      id: "fallback-phys-4",
+      subject: "Physics",
+      topic: "Particles and radiation",
+      question: "Which particle is a lepton?",
+      options: ["Electron", "Proton", "Pion", "Neutron"],
+      correctIndex: 0,
+    },
+  ],
+  "Further Maths": [
+    {
+      id: "fallback-fm-1",
+      subject: "Further Maths",
+      topic: "Complex numbers",
+      question: "What is the value of i²?",
+      options: ["-1", "1", "i", "0"],
+      correctIndex: 0,
+    },
+    {
+      id: "fallback-fm-2",
+      subject: "Further Maths",
+      topic: "Complex numbers",
+      question: "What is |3 + 4i|?",
+      options: ["5", "7", "25", "1"],
+      correctIndex: 0,
+    },
+    {
+      id: "fallback-fm-3",
+      subject: "Further Maths",
+      topic: "Complex numbers",
+      question: "What is the complex conjugate of 2 - 3i?",
+      options: ["2 + 3i", "-2 + 3i", "-2 - 3i", "3 - 2i"],
+      correctIndex: 0,
+    },
+    {
+      id: "fallback-fm-4",
+      subject: "Further Maths",
+      topic: "Complex numbers",
+      question: "What is e^(iπ)?",
+      options: ["-1", "1", "i", "0"],
+      correctIndex: 0,
+    },
+  ],
+  "Computer Science": [
+    {
+      id: "fallback-cs-1",
+      subject: "Computer Science",
+      topic: "Processors",
+      question: "What does the program counter hold?",
+      options: ["The address of the next instruction", "The current instruction", "The result of the ALU", "Data from memory"],
+      correctIndex: 0,
+    },
+    {
+      id: "fallback-cs-2",
+      subject: "Computer Science",
+      topic: "Processors",
+      question: "What does the arithmetic logic unit (ALU) do?",
+      options: ["Performs arithmetic and logic operations", "Fetches instructions", "Stores programs", "Controls input devices"],
+      correctIndex: 0,
+    },
+    {
+      id: "fallback-cs-3",
+      subject: "Computer Science",
+      topic: "Data",
+      question: "How many bits are there in one byte?",
+      options: ["8", "4", "16", "10"],
+      correctIndex: 0,
+    },
+    {
+      id: "fallback-cs-4",
+      subject: "Computer Science",
+      topic: "Data",
+      question: "What is the binary number 1010 in denary?",
+      options: ["10", "12", "5", "8"],
+      correctIndex: 0,
+    },
+  ],
+  Economics: [
+    {
+      id: "fallback-econ-1",
+      subject: "Economics",
+      topic: "Scarcity and choice",
+      question: "What does scarcity mean in economics?",
+      options: ["Limited resources compared with unlimited wants", "Too much supply", "High prices", "A budget surplus"],
+      correctIndex: 0,
+    },
+    {
+      id: "fallback-econ-2",
+      subject: "Economics",
+      topic: "Scarcity and choice",
+      question: "What is opportunity cost?",
+      options: ["The next best alternative forgone", "The money paid", "The total cost", "A sunk cost"],
+      correctIndex: 0,
+    },
+    {
+      id: "fallback-econ-3",
+      subject: "Economics",
+      topic: "Elasticities",
+      question: "What is the sign of income elasticity of demand for a normal good?",
+      options: ["Positive", "Negative", "Zero", "Infinite"],
+      correctIndex: 0,
+    },
+    {
+      id: "fallback-econ-4",
+      subject: "Economics",
+      topic: "Elasticities",
+      question: "What is the sign of income elasticity of demand for an inferior good?",
+      options: ["Negative", "Positive", "Zero", "Always greater than 1"],
+      correctIndex: 0,
+    },
+  ],
 };
 
 function shuffle<T>(items: readonly T[]): T[] {
@@ -346,6 +492,10 @@ function createDecks(): Record<BlitzSubject, Deck> {
     Biology: { subject: "Biology", queue: [], lastId: null },
     Chemistry: { subject: "Chemistry", queue: [], lastId: null },
     Mathematics: { subject: "Mathematics", queue: [], lastId: null },
+    Physics: { subject: "Physics", queue: [], lastId: null },
+    "Further Maths": { subject: "Further Maths", queue: [], lastId: null },
+    "Computer Science": { subject: "Computer Science", queue: [], lastId: null },
+    Economics: { subject: "Economics", queue: [], lastId: null },
   };
 }
 
@@ -501,7 +651,7 @@ function getDifficulty(elo: number): Difficulty {
       blunderRate: lerp(0.75, 0.35, (elo - 400) / 450),
       noise: 60,
       timeMs: 0,
-      color: "#8FBF9F",
+      color: "var(--m-good)",
     };
   }
   if (elo <= 1350) {
@@ -512,7 +662,7 @@ function getDifficulty(elo: number): Difficulty {
       blunderRate: lerp(0.28, 0.1, (elo - 900) / 450),
       noise: 45,
       timeMs: 0,
-      color: "#C4AD75",
+      color: "var(--m-warn)",
     };
   }
   if (elo <= 1850) {
@@ -523,7 +673,7 @@ function getDifficulty(elo: number): Difficulty {
       blunderRate: lerp(0.08, 0.01, (elo - 1400) / 450),
       noise: lerp(20, 0, (elo - 1400) / 450),
       timeMs: 0,
-      color: "#D39B76",
+      color: "var(--m-warn)",
     };
   }
   return {
@@ -533,7 +683,7 @@ function getDifficulty(elo: number): Difficulty {
     blunderRate: 0,
     noise: 0,
     timeMs: lerp(1800, 3200, (elo - 1900) / 300),
-    color: "#E09090",
+    color: "var(--m-bad)",
   };
 }
 
@@ -1415,6 +1565,7 @@ function Board({
 }: BoardProps) {
   const boardRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<DragState | null>(null);
+  const tapRef = useRef<{ id: number; square: Square } | null>(null);
   const [drag, setDragState] = useState<DragState | null>(null);
   const colors = BOARD_THEMES[theme];
   const turn = position.turn();
@@ -1466,7 +1617,9 @@ function Board({
       });
       onSelect(square);
     } else if (selected && isTarget(square)) {
-      onMove(selected, square);
+      // Remember the tap; the move is made when the pointer lifts (see onPointerUp), so the answer panel
+      // cannot appear under a finger that is still down.
+      tapRef.current = { id: event.pointerId, square };
     } else {
       onSelect(null);
     }
@@ -1488,6 +1641,13 @@ function Board({
   };
 
   const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const tap = tapRef.current;
+    if (tap && tap.id === event.pointerId) {
+      tapRef.current = null;
+      const upSquare = squareAt(event.clientX, event.clientY);
+      if (upSquare === tap.square && selected && isTarget(upSquare)) onMove(selected, upSquare);
+      return;
+    }
     const current = dragRef.current;
     if (!current || current.pointerId !== event.pointerId) return;
     setDrag(null);
@@ -1523,7 +1683,10 @@ function Board({
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onPointerCancel={() => setDrag(null)}
+        onPointerCancel={() => {
+          tapRef.current = null;
+          setDrag(null);
+        }}
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(8, minmax(0, 1fr))",
@@ -1583,7 +1746,7 @@ function Board({
                   <span
                     style={{
                       ...overlayStyle,
-                      background: "radial-gradient(circle, rgba(200,50,50,0.85) 0%, rgba(200,50,50,0) 72%)",
+                      background: "rgba(200,50,50,0.55)",
                     }}
                   />
                 )}
@@ -1597,10 +1760,10 @@ function Board({
                   />
                 )}
                 {displayCol === 0 && (
-                  <span aria-hidden="true" style={{ ...coordStyle, top: 3, left: 3, color: labelColor }}>{8 - r}</span>
+                  <span className="mc-coord" aria-hidden="true" data-c={8 - r} style={{ ...coordStyle, top: 3, left: 3, color: labelColor }} />
                 )}
                 {displayRow === 7 && (
-                  <span aria-hidden="true" style={{ ...coordStyle, bottom: 2, right: 3, color: labelColor }}>{FILES[c]}</span>
+                  <span className="mc-coord" aria-hidden="true" data-c={FILES[c]} style={{ ...coordStyle, bottom: 2, right: 3, color: labelColor }} />
                 )}
                 {piece && (
                   <span
@@ -1633,8 +1796,8 @@ function Board({
                     style={{
                       ...overlayStyle,
                       zIndex: 3,
-                      background:
-                        "radial-gradient(circle closest-side, transparent 81%, rgba(15,23,42,0.28) 82%, rgba(15,23,42,0.28) 98%, transparent 99%)",
+                      borderRadius: "50%",
+                      boxShadow: "inset 0 0 0 4px rgba(15,23,42,0.28)",
                     }}
                   />
                 )}
@@ -1712,10 +1875,10 @@ const buttonStyle: CSSProperties = {
 const primaryButtonStyle: CSSProperties = {
   padding: "12px 24px",
   borderRadius: 14,
-  border: "1px solid #4560D8",
-  background: "#4560D8",
+  border: "1px solid rgb(var(--m-primary-rgb))",
+  background: "rgb(var(--m-primary-rgb))",
   color: "#FFFFFF",
-  boxShadow: "0 4px 0 0 #2C3F9E",
+  boxShadow: "0 4px 0 0 rgb(0 0 0 / 0.35)",
   fontSize: 15,
   fontWeight: 700,
   cursor: "pointer",
@@ -1743,7 +1906,7 @@ const copiedPillStyle: CSSProperties = {
   padding: "5px 11px",
   borderRadius: 999,
   border: `1px solid ${C.positive}`,
-  background: "rgba(143,191,159,0.14)",
+  background: "var(--m-good-bg)",
   color: C.positive,
   fontSize: 12,
   fontWeight: 700,
@@ -1755,15 +1918,16 @@ const GLOBAL_CSS = `
 .mc-root button, .mc-root input { font-family: inherit; -webkit-tap-highlight-color: transparent; }
 .mc-root button:focus-visible, .mc-root input:focus-visible { outline: 2px solid #94A3B8; outline-offset: 2px; }
 .mc-btn { transition: background-color 0.12s ease, border-color 0.12s ease, filter 0.12s ease; }
-.mc-btn:hover:not(:disabled) { filter: brightness(1.12); border-color: rgba(255,255,255,0.22) !important; }
+.mc-coord::after { content: attr(data-c); }
+.mc-btn:hover:not(:disabled) { filter: brightness(1.08); border-color: var(--m-border-strong) !important; }
 .mc-btn:disabled { cursor: default; opacity: 0.45; }
 .mc-answer:disabled { opacity: 1; }
 .mc-arena { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 18px; }
 .mc-board-column { width: min(92vw, 440px); max-width: 100%; flex: 0 0 auto; }
 @media (min-width: 900px) { .mc-board-column { width: min(76vh, 640px); } }
 .mc-range { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; cursor: pointer; margin: 0; }
-.mc-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.14); }
-.mc-range::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.14); }
+.mc-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--m-track); }
+.mc-range::-moz-range-track { height: 4px; border-radius: 2px; background: var(--m-track); }
 .mc-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; border: 3px solid #141E3D; background: #F8FAFC; box-shadow: 0 0 0 1px rgba(255,255,255,0.3); }
 .mc-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; border: 3px solid #141E3D; background: #F8FAFC; box-shadow: 0 0 0 1px rgba(255,255,255,0.3); }
 @keyframes mcFade { from { opacity: 0; } to { opacity: 1; } }
@@ -2067,8 +2231,8 @@ function LifeIndicators({ lives }: { lives: number }) {
         <svg key={i} width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
           <path
             d="M8 1.5 L14 3.8 V8 C14 11.4 11.4 13.6 8 15 C4.6 13.6 2 11.4 2 8 V3.8 Z"
-            fill={i < lives ? "#CBD5E1" : "none"}
-            stroke={i < lives ? "#CBD5E1" : "#475569"}
+            fill={i < lives ? "var(--m-text)" : "none"}
+            stroke={i < lives ? "var(--m-text)" : "var(--m-faint)"}
             strokeWidth="1.3"
             strokeLinejoin="round"
           />
@@ -2146,6 +2310,16 @@ interface QuestionCardProps {
 }
 
 function QuestionCard({ question, moveLabel, playerLabel, picked, onAnswer, onContinue }: QuestionCardProps) {
+  // On a touchscreen the tap that makes a move is followed by a click, which lands on whatever has appeared under the finger.
+  // Without this guard that click answered the question by itself. Keyboard activation (detail 0) is never blocked.
+  const openedAt = useRef(0);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
+  const guardedAnswer = (index: number, event: ReactMouseEvent<HTMLButtonElement>) => {
+    if (event.detail > 0 && Date.now() - openedAt.current < 600) return;
+    onAnswer(index);
+  };
   const answered = picked !== null;
   const wasCorrect = picked === question.correctIndex;
   const accent = SUBJECT_THEME[question.subject].accent;
@@ -2188,7 +2362,7 @@ function QuestionCard({ question, moveLabel, playerLabel, picked, onAnswer, onCo
               type="button"
               className="mc-btn mc-answer"
               disabled={answered}
-              onClick={() => onAnswer(index)}
+              onClick={(event) => guardedAnswer(index, event)}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -2198,7 +2372,7 @@ function QuestionCard({ question, moveLabel, playerLabel, picked, onAnswer, onCo
                 padding: "10px 12px",
                 borderRadius: 8,
                 border: `1px solid ${isCorrect ? C.positive : isWrongPick ? C.negative : C.border}`,
-                background: isCorrect ? "rgba(143,191,159,0.12)" : isWrongPick ? "rgba(224,144,144,0.12)" : C.matte,
+                background: isCorrect ? "var(--m-good-bg)" : isWrongPick ? "var(--m-bad-bg)" : C.matte,
                 color: C.text,
                 fontSize: 14,
                 lineHeight: 1.45,
@@ -2479,10 +2653,11 @@ const EMPTY_STATS: Record<Color, PlayerStats> = {
 };
 const NO_CAPTURES: Record<Color, PieceSymbol[]> = { w: [], b: [] };
 
-export default function ChessRevisionGame({ onClose, onAskAI }: ChessRevisionGameProps) {
+export default function ChessRevisionGame({ onClose, onAskAI, initialSubject }: ChessRevisionGameProps) {
+  const startWord = (initialSubject ? getSubject(initialSubject).game.word : "Biology") as BlitzSubject;
   const [screen, setScreen] = useState<Screen>("lobby");
   const [mode, setMode] = useState<GameMode>("bot");
-  const [subjects, setSubjects] = useState<Record<Color, BlitzSubject>>({ w: "Biology", b: "Biology" });
+  const [subjects, setSubjects] = useState<Record<Color, BlitzSubject>>({ w: startWord, b: startWord });
   const [elo, setElo] = useState(1000);
   const [boardTheme, setBoardTheme] = useState<BoardThemeName>("green");
   const [autoFlip, setAutoFlip] = useState(true);
@@ -2515,7 +2690,7 @@ export default function ChessRevisionGame({ onClose, onAskAI }: ChessRevisionGam
   const [blackName, setBlackName] = useState("Black");
   const [nameModal, setNameModal] = useState(false);
   const [nameDraft, setNameDraft] = useState("");
-  const [modalSubject, setModalSubject] = useState<BlitzSubject>("Biology");
+  const [modalSubject, setModalSubject] = useState<BlitzSubject>(startWord);
   const [joinInvite, setJoinInvite] = useState<JoinInvite | null>(null);
 
   const gameRef = useRef<Chess>(new Chess());
@@ -2542,6 +2717,10 @@ export default function ChessRevisionGame({ onClose, onAskAI }: ChessRevisionGam
       Biology: getSubjectPool("Biology").length,
       Chemistry: getSubjectPool("Chemistry").length,
       Mathematics: getSubjectPool("Mathematics").length,
+      Physics: getSubjectPool("Physics").length,
+      "Further Maths": getSubjectPool("Further Maths").length,
+      "Computer Science": getSubjectPool("Computer Science").length,
+      Economics: getSubjectPool("Economics").length,
     }),
     [],
   );
@@ -2791,6 +2970,8 @@ export default function ChessRevisionGame({ onClose, onAskAI }: ChessRevisionGam
     answerLockRef.current = true;
     const mover = gameRef.current.turn();
     const correct = index === question.correctIndex;
+    const course = subjectFromGameWord(question.subject);
+    if (course) recordEvidence({ subject: course, topic: (question as { topic?: string }).topic, text: String((question as { prompt?: string; question?: string }).prompt ?? (question as { question?: string }).question ?? ""), src: "chess", got: correct ? 1 : 0, max: 1 });
     setPicked(index);
     setPhase("resolving");
     setStats((current) => ({
@@ -3347,7 +3528,7 @@ export default function ChessRevisionGame({ onClose, onAskAI }: ChessRevisionGam
                       padding: "3px 9px",
                       borderRadius: 999,
                       border: `1px solid ${C.positive}`,
-                      background: "rgba(143,191,159,0.12)",
+                      background: "var(--m-good-bg)",
                       color: C.positive,
                       fontSize: 11,
                       fontWeight: 700,
@@ -3469,7 +3650,7 @@ export default function ChessRevisionGame({ onClose, onAskAI }: ChessRevisionGam
               </label>
             )}
 
-            {activeSubject === "Mathematics" && (
+            {(activeSubject === "Mathematics" || activeSubject === "Further Maths" || activeSubject === "Physics") && (
               <Calculator keyboardEnabled={(phase === "ready" || phase === "waiting") && !modalOpen} />
             )}
           </aside>

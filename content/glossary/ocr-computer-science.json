@@ -1,0 +1,252 @@
+[
+ {
+  "term": "Algorithm",
+  "definition": "A sequence of steps that solves a problem.",
+  "topic": "2-3-1-algorithms"
+ },
+ {
+  "term": "Abstraction",
+  "definition": "Removing unnecessary detail to focus on what matters for a problem.",
+  "topic": "2-1-1-thinking-abstractly"
+ },
+ {
+  "term": "Decomposition",
+  "definition": "Breaking a problem down into smaller, manageable parts.",
+  "topic": "2-1-3-thinking-procedurally"
+ },
+ {
+  "term": "Recursion",
+  "definition": "A technique in which a subroutine calls itself until a base case is reached.",
+  "topic": "2-2-1-programming-techniques"
+ },
+ {
+  "term": "Stack",
+  "definition": "A last in, first out data structure.",
+  "topic": "1-4-2-data-structures"
+ },
+ {
+  "term": "Queue",
+  "definition": "A first in, first out data structure.",
+  "topic": "1-4-2-data-structures"
+ },
+ {
+  "term": "Linked list",
+  "definition": "A data structure of nodes in which each node holds data and a pointer to the next node.",
+  "topic": "1-4-2-data-structures"
+ },
+ {
+  "term": "Binary search",
+  "definition": "A search that repeatedly halves a sorted list to find an item.",
+  "topic": "2-3-1-algorithms"
+ },
+ {
+  "term": "Bubble sort",
+  "definition": "A sort that repeatedly compares adjacent items and swaps them if they are in the wrong order.",
+  "topic": "2-3-1-algorithms"
+ },
+ {
+  "term": "Big O notation",
+  "definition": "A way of describing how the time or space an algorithm needs grows with the size of the input.",
+  "topic": "2-3-1-algorithms"
+ },
+ {
+  "term": "Compiler",
+  "definition": "Translates the whole of a high-level program into machine code before it runs.",
+  "topic": "1-2-4-types-of-programming-language"
+ },
+ {
+  "term": "Interpreter",
+  "definition": "Translates and executes source code one statement at a time.",
+  "topic": "1-2-4-types-of-programming-language"
+ },
+ {
+  "term": "Assembler",
+  "definition": "Translates assembly language into machine code.",
+  "topic": "1-2-4-types-of-programming-language"
+ },
+ {
+  "term": "Operating system",
+  "definition": "Software that manages the hardware and resources of a computer.",
+  "topic": "1-2-1-systems-software"
+ },
+ {
+  "term": "Fetch-execute cycle",
+  "definition": "The process by which the processor repeatedly fetches, decodes and runs instructions.",
+  "topic": "1-1-1-structure-and-function-of-the-processor"
+ },
+ {
+  "term": "Cache",
+  "definition": "Small, fast memory close to the processor that stores frequently used data and instructions.",
+  "topic": "1-1-1-structure-and-function-of-the-processor"
+ },
+ {
+  "term": "Register",
+  "definition": "A very small, very fast storage location inside the processor.",
+  "topic": "1-1-1-structure-and-function-of-the-processor"
+ },
+ {
+  "term": "Primary key",
+  "definition": "A field that uniquely identifies each record in a database table.",
+  "topic": "1-3-2-databases"
+ },
+ {
+  "term": "Foreign key",
+  "definition": "A field in one table that links to the primary key of another table.",
+  "topic": "1-3-2-databases"
+ },
+ {
+  "term": "Normalisation",
+  "definition": "Organising a database to reduce redundancy and improve integrity.",
+  "topic": "1-3-2-databases"
+ },
+ {
+  "term": "SQL",
+  "definition": "A language used to query and manipulate data in relational databases.",
+  "topic": "1-3-2-databases"
+ },
+ {
+  "term": "Encryption",
+  "definition": "Scrambling data so that only someone with the key can read it.",
+  "topic": "1-3-1-compression-encryption-and-hashing"
+ },
+ {
+  "term": "Hashing",
+  "definition": "Converting data into a fixed-size value using a one-way function.",
+  "topic": "1-3-1-compression-encryption-and-hashing"
+ },
+ {
+  "term": "Protocol",
+  "definition": "A set of rules that governs how devices communicate.",
+  "topic": "1-3-3-networks"
+ },
+ {
+  "term": "Packet switching",
+  "definition": "A method of sending data split into small units that may take different routes.",
+  "topic": "1-3-3-networks"
+ },
+ {
+  "term": "Firewall",
+  "definition": "A system that monitors and filters network traffic according to rules.",
+  "topic": "1-3-3-networks"
+ },
+ {
+  "term": "Object-oriented programming",
+  "definition": "A paradigm that structures programs around objects that combine data and methods.",
+  "topic": "2-2-1-programming-techniques"
+ },
+ {
+  "term": "Encapsulation",
+  "definition": "Bundling data and methods together and hiding the internal state of an object.",
+  "topic": "2-2-1-programming-techniques"
+ },
+ {
+  "term": "Inheritance",
+  "definition": "A class acquiring attributes and methods from a parent class.",
+  "topic": "2-2-1-programming-techniques"
+ },
+ {
+  "term": "Polymorphism",
+  "definition": "The ability of objects of different classes to respond to the same method call in different ways.",
+  "topic": "2-2-1-programming-techniques"
+ },
+ {
+  "term": "Variable",
+  "definition": "A named memory location whose value can change while a program runs.",
+  "topic": "2-2-1-programming-techniques"
+ },
+ {
+  "term": "Constant",
+  "definition": "A named value that cannot change while the program runs.",
+  "topic": "2-2-1-programming-techniques"
+ },
+ {
+  "term": "Iteration",
+  "definition": "Repeating a set of instructions, using a loop.",
+  "topic": "2-2-1-programming-techniques"
+ },
+ {
+  "term": "Selection",
+  "definition": "Choosing which instructions to run based on a condition.",
+  "topic": "2-2-1-programming-techniques"
+ },
+ {
+  "term": "Array",
+  "definition": "A fixed-size data structure holding items of the same type, accessed by an index.",
+  "topic": "1-4-2-data-structures"
+ },
+ {
+  "term": "Tree",
+  "definition": "A hierarchical data structure of nodes connected by edges, with one root.",
+  "topic": "1-4-2-data-structures"
+ },
+ {
+  "term": "Graph",
+  "definition": "A data structure of nodes joined by edges.",
+  "topic": "1-4-2-data-structures"
+ },
+ {
+  "term": "Hash table",
+  "definition": "A data structure that stores items at positions found by applying a hash function to the key.",
+  "topic": "1-4-2-data-structures"
+ },
+ {
+  "term": "Merge sort",
+  "definition": "A divide and conquer sort that splits a list into halves, sorts each half and merges them.",
+  "topic": "2-3-1-algorithms"
+ },
+ {
+  "term": "Dijkstra's algorithm",
+  "definition": "An algorithm that finds the shortest path from one node to every other node in a weighted graph.",
+  "topic": "2-3-1-algorithms"
+ },
+ {
+  "term": "Pipelining",
+  "definition": "Starting the next instruction before the previous one has finished by overlapping the fetch, decode and execute stages.",
+  "topic": "1-1-1-structure-and-function-of-the-processor"
+ },
+ {
+  "term": "Von Neumann architecture",
+  "definition": "A design in which instructions and data share the same memory and bus.",
+  "topic": "1-1-1-structure-and-function-of-the-processor"
+ },
+ {
+  "term": "Virtual memory",
+  "definition": "Using part of secondary storage as an extension of RAM.",
+  "topic": "1-2-1-systems-software"
+ },
+ {
+  "term": "Two's complement",
+  "definition": "A way of representing negative binary numbers by inverting the bits and adding one.",
+  "topic": "1-4-1-data-types"
+ },
+ {
+  "term": "Floating point",
+  "definition": "A way of storing real numbers using a mantissa and an exponent.",
+  "topic": "1-4-1-data-types"
+ },
+ {
+  "term": "Unicode",
+  "definition": "A character set that gives a code to characters from nearly all the world's writing systems.",
+  "topic": "1-4-1-data-types"
+ },
+ {
+  "term": "Lossy compression",
+  "definition": "Reducing file size by permanently removing some of the data.",
+  "topic": "1-3-1-compression-encryption-and-hashing"
+ },
+ {
+  "term": "Lossless compression",
+  "definition": "Reducing file size without losing any of the original data.",
+  "topic": "1-3-1-compression-encryption-and-hashing"
+ },
+ {
+  "term": "Domain name system",
+  "definition": "A service that translates website names into IP addresses.",
+  "topic": "1-3-3-networks"
+ },
+ {
+  "term": "Phishing",
+  "definition": "Fake messages designed to trick people into revealing personal information.",
+  "topic": "1-3-3-networks"
+ }
+]

@@ -9,14 +9,19 @@ import { PRACTICALS_BANK, RequiredPractical, Subject } from "../data/practicalsb
 
 export interface RequiredPracticalsProps {
   onClose?: () => void;
+  /** Inside the app shell: no back button, no full-height page. */
+  embedded?: boolean;
+  /** Embedded: the course chosen in the app header decides which practicals show. */
+  course?: string;
 }
 
-const C = { bg: "#0B1226", panel: "#141E3D", line: "#1F2A52", text: "#F8FAFC", mute: "#94A3B8" };
-const ACCENT: Record<Subject, string> = { Biology: "#7A92F0", Chemistry: "#34D399" };
+// All app colours come from the theme variables, so this screen follows light, dark, high contrast and warm.
+const C = { bg: "var(--m-canvas)", panel: "var(--m-surface)", line: "var(--m-border-strong)", text: "var(--m-text)", mute: "var(--m-muted)" };
+const ACCENT: Record<Subject, string> = { Biology: "var(--m-accent-text)", Chemistry: "var(--m-good)" };
 
-const card: React.CSSProperties = { background: C.panel, border: `1px solid ${C.line}`, borderRadius: 12, padding: 20, minWidth: 0 };
+const card: React.CSSProperties = { background: C.panel, border: "none", borderRadius: 24, padding: 22, minWidth: 0 };
 const heading: React.CSSProperties = { margin: "0 0 12px", fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" };
-const button: React.CSSProperties = { background: "transparent", color: C.text, border: `1px solid ${C.line}`, borderRadius: 8, padding: "8px 14px", font: "inherit", fontSize: 13, cursor: "pointer" };
+const button: React.CSSProperties = { background: "var(--m-track)", color: "var(--m-heading)", border: "1px solid transparent", borderRadius: 999, padding: "9px 18px", font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer", minHeight: 40 };
 const list: React.CSSProperties = { margin: 0, paddingLeft: 20, display: "grid", gap: 8 };
 
 /* Escapes all non-maths text before it is inserted as HTML. */
@@ -216,12 +221,12 @@ function ExamCheck({ practical }: { practical: RequiredPractical }) {
                     disabled={done}
                     aria-pressed={choice === oi}
                     onClick={() => setPicked((p) => ({ ...p, [qi]: oi }))}
-                    style={{ ...button, textAlign: "left", cursor: done ? "default" : "pointer", borderColor: right ? "#34D399" : wrong ? "#F87171" : C.line }}
+                    style={{ ...button, textAlign: "left", cursor: done ? "default" : "pointer", borderColor: right ? "var(--m-good)" : wrong ? "var(--m-bad)" : C.line }}
                   >
                     <strong style={{ marginRight: 10, color: C.mute }}>{"ABCD"[oi]}</strong>
                     <Rich text={option} />
-                    {right && <span style={{ float: "right", color: "#34D399" }}>Correct</span>}
-                    {wrong && <span style={{ float: "right", color: "#F87171" }}>Your answer</span>}
+                    {right && <span style={{ float: "right", color: "var(--m-good)" }}>Correct</span>}
+                    {wrong && <span style={{ float: "right", color: "var(--m-bad)" }}>Your answer</span>}
                   </button>
                 );
               })}
@@ -336,11 +341,10 @@ function PracticalView({ practical }: { practical: RequiredPractical }) {
   const accent = ACCENT[practical.subject];
   const [open, setOpen] = useState(false);
   const close = React.useCallback(() => setOpen(false), []);
-  const grid: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: 16 };
   const { variables: v } = practical;
 
   return (
-    <main style={{ maxWidth: 900, margin: "0 auto", padding: "24px 16px 112px", display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
+    <div style={{ maxWidth: 1000, margin: 0, padding: "24px 0 112px", display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
       <header>
         <div style={{ color: accent, fontSize: 12, fontWeight: 600, letterSpacing: "0.08em" }}>{practical.code} · {practical.specRef}</div>
         <h1 style={{ margin: "6px 0 0", fontSize: 24, lineHeight: 1.3, fontWeight: 600 }}>{practical.title}</h1>
@@ -350,11 +354,27 @@ function PracticalView({ practical }: { practical: RequiredPractical }) {
         <h2 style={{ ...heading, color: accent }}>Summary</h2>
         <p style={{ margin: 0 }}><Rich text={practical.summary} /></p>
       </section>
-      <div style={grid}>
-        <Section title="Independent variable" accent={accent} items={v.independent} />
-        <Section title="Dependent variable" accent={accent} items={v.dependent} />
-        <Section title="Control variables" accent={accent} items={v.control} />
-      </div>
+      <section style={card} aria-labelledby="mrp-vars">
+        <h2 id="mrp-vars" style={{ ...heading, color: accent }}>Variables</h2>
+        <dl style={{ margin: 0 }}>
+          {([["Independent variable", v.independent], ["Dependent variable", v.dependent], ["Control variables", v.control]] as [string, string[]][])
+            .filter(([, items]) => items.length)
+            .map(([label, items], i) => (
+              <div key={label} style={{ display: "grid", gridTemplateColumns: "minmax(0, 11rem) minmax(0, 1fr)", gap: "4px 24px", padding: "14px 0", borderTop: i ? "1px solid var(--m-border)" : "none" }} className="mrp-var">
+                <dt style={{ fontWeight: 700, color: "var(--m-heading)" }}>{label}</dt>
+                <dd style={{ margin: 0 }}>
+                  <ul style={{ ...list, gap: 4 }}>
+                    {items.map((item, j) => (
+                      <li key={j} style={{ overflowWrap: "anywhere" }}>
+                        <Rich text={item} />
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+        </dl>
+      </section>
       <Section title="Key reagents" accent={accent} items={practical.reagents} />
       <Section title="Key observations" accent={accent} items={practical.observations} />
       <Section title="Apparatus" accent={accent} items={practical.apparatus} />
@@ -366,19 +386,23 @@ function PracticalView({ practical }: { practical: RequiredPractical }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        style={{ ...button, position: "fixed", right: 20, bottom: 20, zIndex: 30, display: "flex", alignItems: "center", gap: 10, background: C.panel, borderColor: accent, borderRadius: 14, padding: "10px 16px", boxShadow: "0 8px 24px rgba(0,0,0,.45)" }}
+        className="mrp-fab" style={{ ...button, position: "fixed", right: 20, bottom: 20, zIndex: 30, display: "flex", alignItems: "center", gap: 10, background: C.panel, borderColor: accent, borderRadius: 14, padding: "10px 16px", boxShadow: "0 8px 24px rgba(0,0,0,.45)" }}
       >
         <NotebookIcon accent={accent} />
         Lab Notebook
       </button>
       {open && <LabSheet practical={practical} onClose={close} />}
-    </main>
+    </div>
   );
 }
 
-export default function RequiredPracticals({ onClose }: RequiredPracticalsProps) {
-  const [subject, setSubject] = useState<Subject>("Biology");
+export default function RequiredPracticals({ onClose, embedded = false, course }: RequiredPracticalsProps) {
+  const [picked, setSubject] = useState<Subject>("Biology");
+  const followsHeader = embedded && !!course;
+  const unsupported = followsHeader && course !== "Biology" && course !== "Chemistry";
+  const subject: Subject = followsHeader && !unsupported ? (course as Subject) : picked;
   const [number, setNumber] = useState(1);
+  useEffect(() => setNumber(1), [course]);
   const root = useRef<HTMLDivElement>(null);
   const items = PRACTICALS_BANK.filter((p) => p.subject === subject);
   const practical = items.find((p) => p.number === number) ?? items[0];
@@ -387,17 +411,26 @@ export default function RequiredPracticals({ onClose }: RequiredPracticalsProps)
     root.current?.scrollTo({ top: 0 });
   }, [practical.id]);
 
+  if (unsupported)
+    return (
+      <p role="status" style={{ color: C.mute, fontSize: 15, lineHeight: 1.6, maxWidth: 560 }}>
+        There are no required practicals to show for {course}. They are available for Biology and Chemistry. Pick one of those courses at the top to see them.
+      </p>
+    );
+
   return (
-    <div ref={root} className="mrp-root" style={{ height: "100%", overflowY: "auto", background: C.bg, color: C.text, fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif", fontSize: 14, lineHeight: 1.65 }}>
+    <div ref={root} className="mrp-root" style={{ height: embedded ? "auto" : "100%", overflowY: embedded ? "visible" : "auto", background: embedded ? "transparent" : C.bg, color: C.text, fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif", fontSize: 14, lineHeight: 1.65 }}>
       <style>{`
         .mrp-root *{box-sizing:border-box}
         .mrp-root button:focus-visible,.mrp-root a:focus-visible,.mrp-root textarea:focus-visible{outline:2px solid ${ACCENT[subject]};outline-offset:2px}
         .mrp-root .katex-display{overflow-x:auto;overflow-y:hidden}
+        @media (max-width: 767px){ .mrp-fab{ bottom: 88px !important } }
+        @media (max-width: 640px){ .mrp-var{ grid-template-columns: minmax(0, 1fr) !important } }
       `}</style>
-      <nav style={{ position: "sticky", top: 0, zIndex: 20, background: C.bg, borderBottom: `1px solid ${C.line}`, padding: "12px 16px" }}>
+      <nav style={{ position: "sticky", top: embedded ? -32 : 0, zIndex: 20, background: embedded ? "var(--m-canvas)" : C.bg, borderBottom: "none", padding: "8px 0 4px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          <button type="button" style={button} onClick={() => onClose?.()}>← Back to Chat</button>
-          <div style={{ display: "flex", gap: 6 }}>
+          {embedded ? <span /> : <button type="button" style={button} onClick={() => onClose?.()}>← Back to Chat</button>}
+          <div style={{ display: followsHeader ? "none" : "flex", gap: 6 }}>
             {(["Biology", "Chemistry"] as Subject[]).map((s) => (
               <button key={s} type="button" aria-pressed={s === subject} onClick={() => { setSubject(s); setNumber(1); }} style={{ ...button, borderColor: s === subject ? ACCENT[s] : C.line, color: s === subject ? ACCENT[s] : C.mute }}>
                 {s} (12)
@@ -409,9 +442,9 @@ export default function RequiredPracticals({ onClose }: RequiredPracticalsProps)
           {items.map((p) => {
             const active = p.id === practical.id;
             return (
-              <button key={p.id} type="button" title={p.title} aria-current={active ? "page" : undefined} onClick={() => setNumber(p.number)} style={{ ...button, flex: "0 0 auto", width: 210, textAlign: "left", borderColor: active ? ACCENT[subject] : C.line, background: active ? C.panel : "transparent" }}>
-                <span style={{ display: "block", fontSize: 11, fontWeight: 700, color: ACCENT[subject] }}>RP{p.number} · {p.code}</span>
-                <span style={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", color: active ? C.text : C.mute }}>{p.title}</span>
+              <button key={p.id} type="button" title={p.title} aria-current={active ? "page" : undefined} onClick={() => setNumber(p.number)} style={{ ...button, flex: "0 0 auto", maxWidth: 260, textAlign: "left", borderRadius: 20, padding: "8px 16px", background: active ? "rgb(var(--m-primary-rgb))" : "var(--m-track)", color: active ? "#FFFFFF" : "var(--m-heading)" }}>
+                <span style={{ display: "block", fontSize: 11, fontWeight: 700, color: active ? "#FFFFFF" : ACCENT[subject] }}>RP{p.number} · {p.code}</span>
+                <span style={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.title}</span>
               </button>
             );
           })}

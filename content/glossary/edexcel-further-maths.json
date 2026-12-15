@@ -1,0 +1,252 @@
+[
+ {
+  "term": "Complex number",
+  "definition": "A number of the form a + bi, where i squared equals -1.",
+  "topic": "core-2-2-arithmetic-with-complex-numbers"
+ },
+ {
+  "term": "Argument",
+  "definition": "The angle between the positive real axis and the line joining the origin to a point on an Argand diagram.",
+  "topic": "core-2-5-modulus-argument-form"
+ },
+ {
+  "term": "Argand diagram",
+  "definition": "A diagram that represents complex numbers as points on a plane with a real axis and an imaginary axis.",
+  "topic": "core-2-4-argand-diagrams"
+ },
+ {
+  "term": "De Moivre's theorem",
+  "definition": "Raising cos x + i sin x to the power n gives cos nx + i sin nx.",
+  "topic": "core-2-8-de-moivre-s-theorem"
+ },
+ {
+  "term": "Complex conjugate",
+  "definition": "The complex number with the same real part and an imaginary part of equal size but opposite sign.",
+  "topic": "core-2-3-the-complex-conjugate"
+ },
+ {
+  "term": "Matrix",
+  "definition": "A rectangular array of numbers arranged in rows and columns.",
+  "topic": "core-3-1-matrix-arithmetic"
+ },
+ {
+  "term": "Determinant",
+  "definition": "A value from a square matrix whose size gives the area or volume scale factor of the transformation.",
+  "topic": "core-3-5-determinants"
+ },
+ {
+  "term": "Inverse matrix",
+  "definition": "The matrix that multiplies with the original matrix to give the identity matrix.",
+  "topic": "core-3-6-singular-and-non-singular-matrices-and-inverses"
+ },
+ {
+  "term": "Identity matrix",
+  "definition": "A square matrix with ones on the leading diagonal and zeros elsewhere.",
+  "topic": "core-3-2-zero-and-identity-matrices"
+ },
+ {
+  "term": "Eigenvalue",
+  "definition": "A scalar by which a matrix stretches a vector whose direction it leaves unchanged.",
+  "topic": "fp2-3-further-matrix-algebra"
+ },
+ {
+  "term": "Eigenvector",
+  "definition": "A non-zero vector whose direction is unchanged by a matrix transformation.",
+  "topic": "fp2-3-further-matrix-algebra"
+ },
+ {
+  "term": "Invariant point",
+  "definition": "A point that is mapped to itself by a transformation.",
+  "topic": "core-3-4-invariant-points-and-lines"
+ },
+ {
+  "term": "Mathematical induction",
+  "definition": "A proof method that shows a statement is true for a base case, then that truth for n = k implies truth for n = k + 1.",
+  "topic": "core-1-1-proof-by-induction"
+ },
+ {
+  "term": "Maclaurin series",
+  "definition": "A power series expansion of a function about x = 0.",
+  "topic": "core-4-5-maclaurin-series"
+ },
+ {
+  "term": "Differential equation",
+  "definition": "An equation involving a function and its derivatives.",
+  "topic": "core-9-1-first-order-equations-and-integrating-factors"
+ },
+ {
+  "term": "Integrating factor",
+  "definition": "A function multiplied through a first-order linear equation to make the left-hand side integrable.",
+  "topic": "core-9-1-first-order-equations-and-integrating-factors"
+ },
+ {
+  "term": "Hyperbolic function",
+  "definition": "Functions such as sinh and cosh, defined using exponentials.",
+  "topic": "core-8-1-hyperbolic-functions-and-their-graphs"
+ },
+ {
+  "term": "Polar coordinates",
+  "definition": "A way of locating a point by its distance from the origin and the angle from the initial line.",
+  "topic": "core-7-1-polar-coordinates"
+ },
+ {
+  "term": "Method of differences",
+  "definition": "A technique for summing a series by cancelling terms in pairs.",
+  "topic": "core-4-4-the-method-of-differences"
+ },
+ {
+  "term": "Vector product",
+  "definition": "An operation on two vectors that gives a vector perpendicular to both.",
+  "topic": "fp1-5-further-vectors"
+ },
+ {
+  "term": "Scalar product",
+  "definition": "An operation on two vectors that gives a number, equal to the product of their magnitudes and the cosine of the angle between them.",
+  "topic": "core-6-3-the-scalar-product-and-angles"
+ },
+ {
+  "term": "Locus",
+  "definition": "The set of points that satisfy a given condition.",
+  "topic": "core-2-7-loci-in-the-argand-diagram"
+ },
+ {
+  "term": "Even function",
+  "definition": "A function with f(-x) = f(x), which is symmetrical about the y-axis.",
+  "topic": "core-4-5-maclaurin-series"
+ },
+ {
+  "term": "Oblique asymptote",
+  "definition": "An asymptote that is neither horizontal nor vertical.",
+  "topic": "fp1-7-inequalities"
+ },
+ {
+  "term": "Recurrence relation",
+  "definition": "A rule that defines each term of a sequence using the previous terms.",
+  "topic": "fp2-6-further-sequences-and-series"
+ },
+ {
+  "term": "Shear",
+  "definition": "A transformation that fixes a line and moves points parallel to it by a distance proportional to their distance from that line.",
+  "topic": "core-3-3-matrices-as-linear-transformations"
+ },
+ {
+  "term": "Roots of unity",
+  "definition": "The n complex solutions of z^n = 1, equally spaced around a circle.",
+  "topic": "core-2-11-roots-of-unity-and-geometry"
+ },
+ {
+  "term": "Newton-Raphson method",
+  "definition": "An iterative method of finding roots by using the tangent at each estimate.",
+  "topic": "fp1-6-further-numerical-methods"
+ },
+ {
+  "term": "Mean value of a function",
+  "definition": "The integral of the function over an interval divided by the length of the interval.",
+  "topic": "core-5-3-mean-value-of-a-function"
+ },
+ {
+  "term": "Scalar triple product",
+  "definition": "The product a . (b x c), which gives the volume of the parallelepiped formed by three vectors.",
+  "topic": "fp1-5-further-vectors"
+ },
+ {
+  "term": "Modulus of a complex number",
+  "definition": "The distance from the origin to the point representing it on an Argand diagram.",
+  "topic": "core-2-5-modulus-argument-form"
+ },
+ {
+  "term": "Euler's formula",
+  "definition": "e raised to the power ix equals cos x plus i sin x.",
+  "topic": "core-2-9-euler-s-form-of-a-complex-number"
+ },
+ {
+  "term": "Characteristic equation",
+  "definition": "The equation formed by setting the determinant of A minus lambda I to zero, whose solutions are the eigenvalues.",
+  "topic": "fp2-3-further-matrix-algebra"
+ },
+ {
+  "term": "Diagonalisation",
+  "definition": "Writing a matrix as P D P inverse, where D is a diagonal matrix of its eigenvalues.",
+  "topic": "fp2-3-further-matrix-algebra"
+ },
+ {
+  "term": "Singular matrix",
+  "definition": "A matrix with a determinant of zero, which has no inverse.",
+  "topic": "core-3-6-singular-and-non-singular-matrices-and-inverses"
+ },
+ {
+  "term": "Transpose",
+  "definition": "A matrix formed by swapping the rows and columns of another matrix.",
+  "topic": "core-3-1-matrix-arithmetic"
+ },
+ {
+  "term": "Linear transformation",
+  "definition": "A transformation that can be represented by a matrix, mapping straight lines to straight lines and the origin to itself.",
+  "topic": "core-3-3-matrices-as-linear-transformations"
+ },
+ {
+  "term": "Skew lines",
+  "definition": "Lines in three dimensions that are neither parallel nor intersecting.",
+  "topic": "core-6-5-intersections-of-lines-and-planes"
+ },
+ {
+  "term": "Normal vector",
+  "definition": "A vector perpendicular to a plane.",
+  "topic": "core-6-2-vector-and-cartesian-equations-of-a-plane"
+ },
+ {
+  "term": "Reduction formula",
+  "definition": "A formula that expresses an integral in terms of a similar integral with a smaller power.",
+  "topic": "fp2-2-further-calculus-reduction-formulae-and-arc-length"
+ },
+ {
+  "term": "Improper integral",
+  "definition": "An integral with an infinite limit, or of a function that is undefined within the interval.",
+  "topic": "core-5-2-improper-integrals"
+ },
+ {
+  "term": "Volume of revolution",
+  "definition": "The volume formed when a curve is rotated through 360 degrees about an axis.",
+  "topic": "core-5-1-volumes-of-revolution"
+ },
+ {
+  "term": "Auxiliary equation",
+  "definition": "The quadratic in m obtained from a constant-coefficient second-order differential equation, used to find its complementary function.",
+  "topic": "core-9-4-second-order-homogeneous-equations"
+ },
+ {
+  "term": "Complementary function",
+  "definition": "The general solution of the homogeneous version of a differential equation.",
+  "topic": "core-9-4-second-order-homogeneous-equations"
+ },
+ {
+  "term": "Particular integral",
+  "definition": "One solution of the full differential equation, containing no arbitrary constants.",
+  "topic": "core-9-5-second-order-non-homogeneous-equations"
+ },
+ {
+  "term": "Cardioid",
+  "definition": "A heart-shaped polar curve with equation r = a(1 + cos x).",
+  "topic": "core-7-2-sketching-polar-curves"
+ },
+ {
+  "term": "Rational function",
+  "definition": "A function that is the ratio of two polynomials.",
+  "topic": "fp1-7-inequalities"
+ },
+ {
+  "term": "Invariant line",
+  "definition": "A line that is mapped onto itself by a transformation, although the points on it may move.",
+  "topic": "core-3-4-invariant-points-and-lines"
+ },
+ {
+  "term": "Orthogonal matrix",
+  "definition": "A square matrix whose transpose is its inverse.",
+  "topic": "fp2-3-further-matrix-algebra"
+ },
+ {
+  "term": "Orthogonal vectors",
+  "definition": "Two vectors whose scalar product is zero.",
+  "topic": "core-6-3-the-scalar-product-and-angles"
+ }
+]

@@ -1,0 +1,252 @@
+[
+ {
+  "term": "Mole",
+  "definition": "The amount of substance that contains 6.02 x 10^23 particles.",
+  "topic": "3-1-2-amount-of-substance"
+ },
+ {
+  "term": "Enthalpy change",
+  "definition": "The heat energy change measured at constant pressure.",
+  "topic": "3-1-4-energetics"
+ },
+ {
+  "term": "Activation energy",
+  "definition": "The minimum energy that colliding particles need for a reaction to occur.",
+  "topic": "3-1-5-kinetics"
+ },
+ {
+  "term": "Catalyst",
+  "definition": "A substance that speeds up a reaction by providing an alternative route with a lower activation energy, without being used up.",
+  "topic": "3-1-5-kinetics"
+ },
+ {
+  "term": "Le Chatelier's principle",
+  "definition": "If a system at equilibrium is disturbed, the position of equilibrium shifts to oppose the change.",
+  "topic": "3-1-6-chemical-equilibria-le-chatelier-s-principle-and-kc"
+ },
+ {
+  "term": "Dynamic equilibrium",
+  "definition": "The state in which the forward and reverse reactions occur at the same rate, so concentrations stay constant.",
+  "topic": "3-1-6-chemical-equilibria-le-chatelier-s-principle-and-kc"
+ },
+ {
+  "term": "Oxidation",
+  "definition": "Loss of electrons from an atom, ion or molecule.",
+  "topic": "3-1-7-oxidation-reduction-and-redox-equations"
+ },
+ {
+  "term": "Reduction",
+  "definition": "Gain of electrons, or a decrease in oxidation state.",
+  "topic": "3-1-7-oxidation-reduction-and-redox-equations"
+ },
+ {
+  "term": "Electronegativity",
+  "definition": "The ability of an atom to attract the bonding pair of electrons in a covalent bond.",
+  "topic": "3-1-3-bonding"
+ },
+ {
+  "term": "Isotopes",
+  "definition": "Atoms of the same element with the same number of protons but different numbers of neutrons.",
+  "topic": "3-1-1-atomic-structure"
+ },
+ {
+  "term": "Relative atomic mass",
+  "definition": "The weighted mean mass of an atom of an element compared with one twelfth of the mass of a carbon-12 atom.",
+  "topic": "3-1-1-atomic-structure"
+ },
+ {
+  "term": "Ionic bonding",
+  "definition": "The electrostatic attraction between oppositely charged ions.",
+  "topic": "3-1-3-bonding"
+ },
+ {
+  "term": "Covalent bond",
+  "definition": "A shared pair of electrons between two atoms.",
+  "topic": "3-1-3-bonding"
+ },
+ {
+  "term": "Hess's law",
+  "definition": "The enthalpy change of a reaction is independent of the route taken, provided the starting and ending conditions are the same.",
+  "topic": "3-1-4-energetics"
+ },
+ {
+  "term": "Standard enthalpy of formation",
+  "definition": "The enthalpy change when one mole of a compound is formed from its elements in their standard states.",
+  "topic": "3-1-4-energetics"
+ },
+ {
+  "term": "Bond enthalpy",
+  "definition": "The energy needed to break one mole of a covalent bond in gaseous molecules.",
+  "topic": "3-1-4-energetics"
+ },
+ {
+  "term": "Homologous series",
+  "definition": "A family of organic compounds with the same functional group and general formula, each differing by a CH2 unit.",
+  "topic": "3-3-1-introduction-to-organic-chemistry"
+ },
+ {
+  "term": "Functional group",
+  "definition": "The atom or group of atoms in a molecule that determines its characteristic reactions.",
+  "topic": "3-3-1-introduction-to-organic-chemistry"
+ },
+ {
+  "term": "Structural isomers",
+  "definition": "Compounds with the same molecular formula but different structural formulae.",
+  "topic": "3-3-1-introduction-to-organic-chemistry"
+ },
+ {
+  "term": "Nucleophile",
+  "definition": "An electron pair donor.",
+  "topic": "3-3-3-halogenoalkanes"
+ },
+ {
+  "term": "Electrophile",
+  "definition": "An electron pair acceptor.",
+  "topic": "3-3-4-alkenes"
+ },
+ {
+  "term": "Free radical",
+  "definition": "A species with an unpaired electron.",
+  "topic": "3-3-2-alkanes"
+ },
+ {
+  "term": "Addition polymerisation",
+  "definition": "Many unsaturated monomers joining together to form a long chain with no other product.",
+  "topic": "3-3-12-polymers"
+ },
+ {
+  "term": "Chiral centre",
+  "definition": "A carbon atom bonded to four different atoms or groups.",
+  "topic": "3-3-7-optical-isomerism"
+ },
+ {
+  "term": "Bronsted-Lowry acid",
+  "definition": "A proton donor.",
+  "topic": "3-1-12-acids-and-bases"
+ },
+ {
+  "term": "Buffer solution",
+  "definition": "A solution that resists changes in pH when small amounts of acid or alkali are added.",
+  "topic": "3-1-12-acids-and-bases"
+ },
+ {
+  "term": "Rate-determining step",
+  "definition": "The slowest step in a reaction mechanism, which determines the overall rate.",
+  "topic": "3-1-9-rate-equations"
+ },
+ {
+  "term": "Order of reaction",
+  "definition": "The power to which the concentration of a reactant is raised in the rate equation.",
+  "topic": "3-1-9-rate-equations"
+ },
+ {
+  "term": "Ligand",
+  "definition": "A molecule or ion that donates a lone pair of electrons to a central metal ion to form a co-ordinate bond.",
+  "topic": "3-2-5-transition-metals"
+ },
+ {
+  "term": "Transition metal",
+  "definition": "A d-block element that forms at least one ion with a partially filled d sub-shell.",
+  "topic": "3-2-5-transition-metals"
+ },
+ {
+  "term": "Avogadro constant",
+  "definition": "The number of particles in one mole, 6.02 x 10^23 per mole.",
+  "topic": "3-1-2-amount-of-substance"
+ },
+ {
+  "term": "Empirical formula",
+  "definition": "The simplest whole-number ratio of atoms of each element in a compound.",
+  "topic": "3-1-2-amount-of-substance"
+ },
+ {
+  "term": "Molecular formula",
+  "definition": "The actual number of atoms of each element in one molecule.",
+  "topic": "3-1-2-amount-of-substance"
+ },
+ {
+  "term": "Percentage yield",
+  "definition": "The actual amount of product as a percentage of the theoretical maximum amount.",
+  "topic": "3-1-2-amount-of-substance"
+ },
+ {
+  "term": "Atom economy",
+  "definition": "The relative formula mass of the desired product as a percentage of the total relative formula mass of all products.",
+  "topic": "3-1-2-amount-of-substance"
+ },
+ {
+  "term": "Ionisation energy",
+  "definition": "The energy needed to remove one electron from each atom in one mole of gaseous atoms.",
+  "topic": "3-1-1-atomic-structure"
+ },
+ {
+  "term": "Metallic bonding",
+  "definition": "The attraction between positive metal ions and delocalised electrons.",
+  "topic": "3-1-3-bonding"
+ },
+ {
+  "term": "Van der Waals forces",
+  "definition": "Weak forces between molecules caused by temporary and induced dipoles.",
+  "topic": "3-1-3-bonding"
+ },
+ {
+  "term": "Hydrogen bonding",
+  "definition": "A strong intermolecular force between a hydrogen atom bonded to nitrogen, oxygen or fluorine and a lone pair on another such atom.",
+  "topic": "3-1-3-bonding"
+ },
+ {
+  "term": "Lone pair",
+  "definition": "A pair of electrons in the outer shell that is not involved in bonding.",
+  "topic": "3-1-3-bonding"
+ },
+ {
+  "term": "Co-ordinate bond",
+  "definition": "A covalent bond in which both shared electrons come from the same atom.",
+  "topic": "3-1-3-bonding"
+ },
+ {
+  "term": "Entropy",
+  "definition": "A measure of the disorder of a system, or the number of ways energy can be distributed.",
+  "topic": "3-1-8-thermodynamics"
+ },
+ {
+  "term": "Equilibrium constant",
+  "definition": "The ratio of product concentrations to reactant concentrations, each raised to the power of its coefficient, at equilibrium.",
+  "topic": "3-1-6-chemical-equilibria-le-chatelier-s-principle-and-kc"
+ },
+ {
+  "term": "Strong acid",
+  "definition": "An acid that completely dissociates in aqueous solution.",
+  "topic": "3-1-12-acids-and-bases"
+ },
+ {
+  "term": "Standard electrode potential",
+  "definition": "The voltage of a half-cell compared with the standard hydrogen electrode under standard conditions.",
+  "topic": "3-1-11-electrode-potentials-and-electrochemical-cells"
+ },
+ {
+  "term": "Cracking",
+  "definition": "Breaking long-chain alkanes into shorter, more useful alkanes and alkenes.",
+  "topic": "3-3-2-alkanes"
+ },
+ {
+  "term": "Esterification",
+  "definition": "The reaction of an alcohol with a carboxylic acid to form an ester and water.",
+  "topic": "3-3-9-carboxylic-acids-and-derivatives"
+ },
+ {
+  "term": "Condensation polymerisation",
+  "definition": "Monomers joining together with the loss of a small molecule, such as water, each time a bond forms.",
+  "topic": "3-3-12-polymers"
+ },
+ {
+  "term": "Optical isomers",
+  "definition": "Stereoisomers that are non-superimposable mirror images of each other.",
+  "topic": "3-3-7-optical-isomerism"
+ },
+ {
+  "term": "Racemic mixture",
+  "definition": "An equimolar mixture of two enantiomers, which does not rotate plane-polarised light.",
+  "topic": "3-3-7-optical-isomerism"
+ }
+]

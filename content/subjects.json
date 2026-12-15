@@ -1,0 +1,128 @@
+[
+ {
+  "id": "aqa-biology",
+  "name": "Biology",
+  "fullName": "AQA A-Level Biology (7402)",
+  "code": "AQA 7402",
+  "specLabel": "AQA Specification",
+  "colour": "#10B981",
+  "examTitle": {
+   "12": "AQA AS BIOLOGY (7401)",
+   "13": "AQA A-LEVEL BIOLOGY (7402)"
+  },
+  "boundaries": [["A*", 76.5], ["A", 66.9], ["B", 56.2], ["C", 45.4], ["D", 34.6], ["E", 24.2]],
+  "boundariesProvisional": false,
+  "game": {
+   "word": "Biology",
+   "scene": "biology"
+  }
+ },
+ {
+  "id": "aqa-chemistry",
+  "name": "Chemistry",
+  "fullName": "AQA A-Level Chemistry (7405)",
+  "code": "AQA 7405",
+  "specLabel": "AQA Specification",
+  "colour": "#F59E0B",
+  "examTitle": {
+   "12": "AQA AS CHEMISTRY (7404)",
+   "13": "AQA A-LEVEL CHEMISTRY (7405)"
+  },
+  "boundaries": [["A*", 78], ["A", 66.3], ["B", 54], ["C", 42], ["D", 30.3], ["E", 18.7]],
+  "boundariesProvisional": false,
+  "game": {
+   "word": "Chemistry",
+   "scene": "chemistry"
+  }
+ },
+ {
+  "id": "edexcel-maths",
+  "name": "Maths",
+  "fullName": "Edexcel A-Level Mathematics (9MA0)",
+  "code": "Edexcel 9MA0",
+  "specLabel": "Edexcel Specification",
+  "colour": "#0EA5E9",
+  "examTitle": {
+   "12": "EDEXCEL AS MATHEMATICS (8MA0)",
+   "13": "EDEXCEL A-LEVEL MATHEMATICS (9MA0)"
+  },
+  "boundaries": [["A*", 84.3], ["A", 69.3], ["B", 56.3], ["C", 43.3], ["D", 30.7], ["E", 18]],
+  "boundariesProvisional": false,
+  "game": {
+   "word": "Mathematics",
+   "scene": "mathematics"
+  }
+ },
+ {
+  "id": "aqa-physics",
+  "name": "Physics",
+  "fullName": "AQA A-Level Physics (7408)",
+  "code": "AQA 7408",
+  "specLabel": "AQA Specification",
+  "colour": "#C026D3",
+  "examTitle": {
+   "12": "AQA AS PHYSICS (7407)",
+   "13": "AQA A-LEVEL PHYSICS (7408)"
+  },
+  "boundaries": [["A*", 76], ["A", 63], ["B", 52], ["C", 41], ["D", 30], ["E", 20]],
+  "boundariesProvisional": true,
+  "game": {
+   "word": "Physics",
+   "scene": "physics"
+  }
+ },
+ {
+  "id": "edexcel-further-maths",
+  "name": "Further Maths",
+  "fullName": "Edexcel A-Level Further Mathematics (9FM0)",
+  "code": "Edexcel 9FM0",
+  "specLabel": "Edexcel Specification",
+  "colour": "#2563EB",
+  "examTitle": {
+   "12": "EDEXCEL AS FURTHER MATHEMATICS (8FM0)",
+   "13": "EDEXCEL A-LEVEL FURTHER MATHEMATICS (9FM0)"
+  },
+  "boundaries": [["A*", 78], ["A", 63], ["B", 50], ["C", 38], ["D", 27], ["E", 17]],
+  "boundariesProvisional": true,
+  "game": {
+   "word": "Further Maths",
+   "scene": "furthermaths"
+  }
+ },
+ {
+  "id": "ocr-computer-science",
+  "name": "Computer Science",
+  "fullName": "OCR A-Level Computer Science (H446)",
+  "code": "OCR H446",
+  "specLabel": "OCR Specification",
+  "colour": "#14B8A6",
+  "examTitle": {
+   "12": "OCR AS COMPUTER SCIENCE (H046)",
+   "13": "OCR A-LEVEL COMPUTER SCIENCE (H446)"
+  },
+  "boundaries": [["A*", 72], ["A", 61], ["B", 51], ["C", 41], ["D", 31], ["E", 21]],
+  "boundariesProvisional": true,
+  "game": {
+   "word": "Computer Science",
+   "scene": "computerscience"
+  }
+ },
+ {
+  "id": "edexcel-economics",
+  "name": "Economics",
+  "fullName": "Edexcel A-Level Economics A (9EC0)",
+  "code": "Edexcel 9EC0",
+  "specLabel": "Edexcel Specification",
+  "colour": "#F43F5E",
+  "examTitle": {
+   "12": "EDEXCEL AS ECONOMICS A (8EC0)",
+   "13": "EDEXCEL A-LEVEL ECONOMICS A (9EC0)"
+  },
+  "boundaries": [["A*", 77], ["A", 64], ["B", 52], ["C", 40], ["D", 29], ["E", 18]],
+  "boundariesProvisional": true,
+  "game": {
+   "word": "Economics",
+   "scene": "economics"
+  }
+ }
+]

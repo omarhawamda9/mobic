@@ -1,0 +1,81 @@
+[
+ {
+  "id": "aqa-biology-seq-1",
+  "title": "Protein synthesis, from gene to polypeptide",
+  "steps": [
+   "The DNA double helix unwinds at the gene and the strands separate",
+   "RNA polymerase builds a pre-mRNA strand using complementary bases",
+   "Introns are removed by splicing to leave mature mRNA",
+   "The mRNA leaves the nucleus through a nuclear pore",
+   "The mRNA attaches to a ribosome",
+   "tRNA molecules bring amino acids that match each codon",
+   "Peptide bonds form between amino acids to build the polypeptide"
+  ],
+  "topic": "3-4-2-dna-and-protein-synthesis"
+ },
+ {
+  "id": "aqa-biology-seq-2",
+  "title": "Stages of mitosis",
+  "steps": [
+   "Interphase: DNA replicates",
+   "Prophase: chromosomes condense and the nuclear envelope breaks down",
+   "Metaphase: chromosomes line up at the equator of the cell",
+   "Anaphase: centromeres divide and sister chromatids are pulled to opposite poles",
+   "Telophase: nuclear envelopes reform around each set of chromosomes",
+   "Cytokinesis: the cytoplasm divides to form two daughter cells"
+  ],
+  "topic": "3-2-2-all-cells-arise-from-other-cells"
+ },
+ {
+  "id": "aqa-biology-seq-3",
+  "title": "The specific immune response",
+  "steps": [
+   "A phagocyte engulfs a pathogen and presents its antigens",
+   "A helper T cell with a complementary receptor binds to the antigen",
+   "The helper T cell stimulates a B cell with a matching antibody",
+   "The B cell divides by mitosis to form a clone",
+   "Plasma cells secrete large amounts of antibody",
+   "Memory cells remain to give a faster response to a second infection"
+  ],
+  "topic": "3-2-4-cell-recognition-and-the-immune-system"
+ },
+ {
+  "id": "aqa-biology-seq-4",
+  "title": "A nerve impulse (action potential)",
+  "steps": [
+   "The neurone is at its resting potential, with the inside negative",
+   "A stimulus opens some sodium ion channels",
+   "Sodium ions diffuse in and the membrane depolarises",
+   "The threshold is reached and many more sodium channels open",
+   "Sodium channels close and potassium channels open",
+   "Potassium ions leave and the membrane repolarises",
+   "The sodium-potassium pump restores the resting potential"
+  ],
+  "topic": "3-6-2-nervous-coordination"
+ },
+ {
+  "id": "aqa-biology-seq-5",
+  "title": "The polymerase chain reaction (PCR)",
+  "steps": [
+   "Heat the DNA to about 95 degrees Celsius so the strands separate",
+   "Cool to about 55 degrees so primers anneal to the single strands",
+   "Heat to about 72 degrees so Taq polymerase extends the primers",
+   "Each cycle doubles the number of DNA copies",
+   "Repeat the cycle many times"
+  ],
+  "topic": "3-8-4-gene-technologies-allow-the-study-and-alteration-of-gene-function-allowing-a-better-understanding-of-organism-function-and-the-design-of-new-industrial-and-medical-processes"
+ },
+ {
+  "id": "aqa-biology-seq-6",
+  "title": "Stages of aerobic respiration",
+  "steps": [
+   "Glycolysis: glucose is split into pyruvate in the cytoplasm",
+   "Pyruvate enters the mitochondrial matrix",
+   "The link reaction: pyruvate becomes acetyl coenzyme A",
+   "The Krebs cycle releases carbon dioxide and produces reduced coenzymes",
+   "Oxidative phosphorylation: electrons pass down the electron transport chain",
+   "Oxygen is the final electron acceptor, forming water, and ATP is made"
+  ],
+  "topic": "3-5-2-respiration"
+ }
+]

@@ -1,0 +1,77 @@
+[
+ {
+  "id": "aqa-chemistry-seq-1",
+  "title": "Free radical substitution of methane with chlorine",
+  "steps": [
+   "Initiation: UV light splits Cl-Cl into two chlorine radicals",
+   "Propagation: a chlorine radical removes a hydrogen from methane to give HCl and a methyl radical",
+   "Propagation: the methyl radical reacts with Cl2 to give chloromethane and a new chlorine radical",
+   "The chain continues as the new radical repeats the cycle",
+   "Termination: two radicals combine and the chain ends"
+  ],
+  "topic": "3-3-2-alkanes"
+ },
+ {
+  "id": "aqa-chemistry-seq-2",
+  "title": "Carrying out an acid-base titration",
+  "steps": [
+   "Rinse the burette with the solution it will contain and fill it",
+   "Record the initial burette reading",
+   "Pipette a fixed volume of the other solution into a conical flask",
+   "Add a few drops of indicator",
+   "Add the solution from the burette, swirling, and slow to drops near the end point",
+   "Record the final reading and calculate the titre",
+   "Repeat until two titres agree within 0.10 cm3"
+  ],
+  "topic": "3-1-2-amount-of-substance"
+ },
+ {
+  "id": "aqa-chemistry-seq-3",
+  "title": "Making a standard solution",
+  "steps": [
+   "Weigh the solid accurately in a weighing bottle",
+   "Dissolve it in distilled water in a beaker",
+   "Transfer the solution to a volumetric flask, rinsing the beaker into it",
+   "Add distilled water up to the graduation mark, using a dropper for the last drops",
+   "Stopper the flask and invert it several times to mix"
+  ],
+  "topic": "3-1-2-amount-of-substance"
+ },
+ {
+  "id": "aqa-chemistry-seq-4",
+  "title": "Nucleophilic substitution of a haloalkane (SN2)",
+  "steps": [
+   "The nucleophile approaches the carbon atom on the side opposite the halogen",
+   "The nucleophile's lone pair starts to form a bond with the carbon",
+   "A transition state forms, with partial bonds to both the nucleophile and the halogen",
+   "The carbon-halogen bond breaks and the halide ion leaves",
+   "The substituted product forms"
+  ],
+  "topic": "3-3-3-halogenoalkanes"
+ },
+ {
+  "id": "aqa-chemistry-seq-5",
+  "title": "Preparing and purifying an organic liquid",
+  "steps": [
+   "Heat the reaction mixture under reflux",
+   "Distil the product from the reaction mixture",
+   "Wash the distillate in a separating funnel",
+   "Dry the product with an anhydrous salt",
+   "Redistil and collect the fraction at the boiling point of the product"
+  ],
+  "topic": "3-3-5-alcohols"
+ },
+ {
+  "id": "aqa-chemistry-seq-6",
+  "title": "Measuring an enthalpy change of combustion by calorimetry",
+  "steps": [
+   "Measure a known mass of water into the calorimeter",
+   "Record the starting temperature of the water",
+   "Weigh the spirit burner and fuel",
+   "Burn the fuel to heat the water, stirring",
+   "Record the highest temperature and reweigh the burner",
+   "Calculate q = mc delta T, then divide by the moles of fuel burned"
+  ],
+  "topic": "3-1-4-energetics"
+ }
+]

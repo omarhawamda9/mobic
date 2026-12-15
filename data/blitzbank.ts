@@ -1,4 +1,4 @@
-export type BlitzSubject = "Biology" | "Chemistry" | "Mathematics";
+export type BlitzSubject = "Biology" | "Chemistry" | "Mathematics" | "Physics" | "Further Maths" | "Computer Science" | "Economics";
 
 export interface BlitzQuestion {
   id: string;
@@ -9,7 +9,7 @@ export interface BlitzQuestion {
   correctIndex: 0 | 1 | 2 | 3;
 }
 
-export const BLITZ_BANK: BlitzQuestion[] = [
+const BLITZ_BASE: BlitzQuestion[] = [
   {
     id: "blitz-bio-001",
     subject: "Biology",
@@ -2395,3 +2395,7 @@ export const BLITZ_BANK: BlitzQuestion[] = [
   correctIndex: 3,
 }
 ];
+
+import { BLITZ_EXTRA } from "./blitzextra";
+
+export const BLITZ_BANK: BlitzQuestion[] = [...BLITZ_BASE, ...BLITZ_EXTRA];

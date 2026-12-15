@@ -1,0 +1,1703 @@
+[
+ {
+  "id": "1-1-1-economics-as-a-social-science",
+  "code": "1.1.1",
+  "name": "1.1.1 Economics as a social science",
+  "unit": "1.1 Nature of economics",
+  "year": 12,
+  "keywords": [
+   "social science",
+   "ceteris paribus",
+   "economic model",
+   "assumption"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-1-2-positive-and-normative-economic-statements",
+  "code": "1.1.2",
+  "name": "1.1.2 Positive and normative economic statements",
+  "unit": "1.1 Nature of economics",
+  "year": 12,
+  "keywords": [
+   "positive",
+   "normative",
+   "value judgement",
+   "statement"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-1-3-the-economic-problem",
+  "code": "1.1.3",
+  "name": "1.1.3 The economic problem",
+  "unit": "1.1 Nature of economics",
+  "year": 12,
+  "keywords": [
+   "scarcity",
+   "opportunity cost",
+   "finite resources",
+   "renewable",
+   "wants"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-1-4-production-possibility-frontiers",
+  "code": "1.1.4",
+  "name": "1.1.4 Production possibility frontiers",
+  "unit": "1.1 Nature of economics",
+  "year": 12,
+  "keywords": [
+   "production possibility",
+   "ppf",
+   "ppc",
+   "capital goods",
+   "consumer goods",
+   "unobtainable"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-1-5-specialisation-and-the-division-of-labour",
+  "code": "1.1.5",
+  "name": "1.1.5 Specialisation and the division of labour",
+  "unit": "1.1 Nature of economics",
+  "year": 12,
+  "keywords": [
+   "specialisation",
+   "division of labour",
+   "adam smith",
+   "functions of money",
+   "medium of exchange"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-1-6-free-market-economies-mixed-economy-and-command-economy",
+  "code": "1.1.6",
+  "name": "1.1.6 Free market economies, mixed economy and command economy",
+  "unit": "1.1 Nature of economics",
+  "year": 12,
+  "keywords": [
+   "free market economy",
+   "mixed economy",
+   "command economy",
+   "hayek",
+   "marx",
+   "planned economy"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-2-1-rational-decision-making",
+  "code": "1.2.1",
+  "name": "1.2.1 Rational decision making",
+  "unit": "1.2 How markets work",
+  "year": 12,
+  "keywords": [
+   "rational",
+   "utility",
+   "profit maximis",
+   "consumer decision",
+   "marginal utility",
+   "diminishing marginal"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-2-2-demand",
+  "code": "1.2.2",
+  "name": "1.2.2 Demand",
+  "unit": "1.2 How markets work",
+  "year": 12,
+  "keywords": [
+   "demand curve",
+   "law of demand",
+   "shift in demand",
+   "extension",
+   "contraction",
+   "determinants of demand",
+   "substitute",
+   "complement",
+   "normal good",
+   "inferior good",
+   "demand"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-2-3-price-income-and-cross-elasticities-of-demand",
+  "code": "1.2.3",
+  "name": "1.2.3 Price, income and cross elasticities of demand",
+  "unit": "1.2 How markets work",
+  "year": 12,
+  "keywords": [
+   "elasticity of demand",
+   "ped",
+   "yed",
+   "xed",
+   "elastic",
+   "inelastic",
+   "cross elasticity",
+   "income elasticity",
+   "price elasticity"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-2-4-supply",
+  "code": "1.2.4",
+  "name": "1.2.4 Supply",
+  "unit": "1.2 How markets work",
+  "year": 12,
+  "keywords": [
+   "supply curve",
+   "law of supply",
+   "shift in supply",
+   "determinants of supply",
+   "costs of production",
+   "supply"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-2-5-elasticity-of-supply",
+  "code": "1.2.5",
+  "name": "1.2.5 Elasticity of supply",
+  "unit": "1.2 How markets work",
+  "year": 12,
+  "keywords": [
+   "elasticity of supply",
+   "pes",
+   "spare capacity",
+   "stocks"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-2-6-price-determination",
+  "code": "1.2.6",
+  "name": "1.2.6 Price determination",
+  "unit": "1.2 How markets work",
+  "year": 12,
+  "keywords": [
+   "equilibrium price",
+   "excess demand",
+   "excess supply",
+   "market equilibrium",
+   "price determination",
+   "shortage",
+   "surplus"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-2-7-price-mechanism",
+  "code": "1.2.7",
+  "name": "1.2.7 Price mechanism",
+  "unit": "1.2 How markets work",
+  "year": 12,
+  "keywords": [
+   "price mechanism",
+   "signalling",
+   "rationing",
+   "incentive function",
+   "allocate resources"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-2-8-consumer-and-producer-surplus",
+  "code": "1.2.8",
+  "name": "1.2.8 Consumer and producer surplus",
+  "unit": "1.2 How markets work",
+  "year": 12,
+  "keywords": [
+   "consumer surplus",
+   "producer surplus",
+   "welfare",
+   "area under demand"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-2-9-indirect-taxes-and-subsidies",
+  "code": "1.2.9",
+  "name": "1.2.9 Indirect taxes and subsidies",
+  "unit": "1.2 How markets work",
+  "year": 12,
+  "keywords": [
+   "indirect tax",
+   "subsidy",
+   "specific tax",
+   "ad valorem",
+   "incidence",
+   "tax burden",
+   "vat"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-2-10-alternative-views-of-consumer-behaviour",
+  "code": "1.2.10",
+  "name": "1.2.10 Alternative views of consumer behaviour",
+  "unit": "1.2 How markets work",
+  "year": 12,
+  "keywords": [
+   "behavioural",
+   "nudge",
+   "bounded rationality",
+   "habit",
+   "herding",
+   "altruism",
+   "fairness",
+   "choice architecture"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-3-1-types-of-market-failure",
+  "code": "1.3.1",
+  "name": "1.3.1 Types of market failure",
+  "unit": "1.3 Market failure",
+  "year": 12,
+  "keywords": [
+   "market failure",
+   "complete market failure",
+   "partial market failure",
+   "allocative inefficiency",
+   "welfare loss"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-3-2-externalities",
+  "code": "1.3.2",
+  "name": "1.3.2 Externalities",
+  "unit": "1.3 Market failure",
+  "year": 12,
+  "keywords": [
+   "externality",
+   "external cost",
+   "external benefit",
+   "social cost",
+   "private cost",
+   "negative externality",
+   "positive externality",
+   "third party"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-3-3-public-goods",
+  "code": "1.3.3",
+  "name": "1.3.3 Public goods",
+  "unit": "1.3 Market failure",
+  "year": 12,
+  "keywords": [
+   "public good",
+   "non-excludable",
+   "non-rival",
+   "free rider",
+   "merit good",
+   "demerit good",
+   "quasi-public"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-3-4-information-gaps",
+  "code": "1.3.4",
+  "name": "1.3.4 Information gaps",
+  "unit": "1.3 Market failure",
+  "year": 12,
+  "keywords": [
+   "information gap",
+   "asymmetric information",
+   "information failure",
+   "moral hazard",
+   "adverse selection",
+   "imperfect information"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-4-1-government-intervention-in-markets",
+  "code": "1.4.1",
+  "name": "1.4.1 Government intervention in markets",
+  "unit": "1.4 Government intervention",
+  "year": 12,
+  "keywords": [
+   "government intervention",
+   "maximum price",
+   "minimum price",
+   "regulation",
+   "tradable permit",
+   "nationalisation",
+   "price cap",
+   "buffer stock",
+   "provision of information",
+   "state provision"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "1-4-2-government-failure",
+  "code": "1.4.2",
+  "name": "1.4.2 Government failure",
+  "unit": "1.4 Government intervention",
+  "year": 12,
+  "keywords": [
+   "government failure",
+   "unintended consequence",
+   "regulatory capture",
+   "administrative cost",
+   "distortion"
+  ],
+  "aliases": [
+   "Scarcity and choice",
+   "Supply",
+   "Elasticities",
+   "Market failure"
+  ]
+ },
+ {
+  "id": "2-1-1-economic-growth",
+  "code": "2.1.1",
+  "name": "2.1.1 Economic growth",
+  "unit": "2.1 Measures of economic performance",
+  "year": 12,
+  "keywords": [
+   "economic growth",
+   "gdp",
+   "real gdp",
+   "gni",
+   "per capita",
+   "ppp",
+   "nominal"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-1-2-inflation",
+  "code": "2.1.2",
+  "name": "2.1.2 Inflation",
+  "unit": "2.1 Measures of economic performance",
+  "year": 12,
+  "keywords": [
+   "inflation",
+   "cpi",
+   "rpi",
+   "deflation",
+   "disinflation",
+   "cost-push",
+   "demand-pull",
+   "price level",
+   "weighted",
+   "basket"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-1-3-employment-and-unemployment",
+  "code": "2.1.3",
+  "name": "2.1.3 Employment and unemployment",
+  "unit": "2.1 Measures of economic performance",
+  "year": 12,
+  "keywords": [
+   "unemployment",
+   "employment",
+   "claimant count",
+   "labour force survey",
+   "participation",
+   "structural unemployment",
+   "cyclical",
+   "frictional",
+   "natural rate"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-1-4-balance-of-payments",
+  "code": "2.1.4",
+  "name": "2.1.4 Balance of payments",
+  "unit": "2.1 Measures of economic performance",
+  "year": 12,
+  "keywords": [
+   "balance of payments",
+   "current account",
+   "financial account",
+   "trade deficit",
+   "trade in goods",
+   "capital account"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-2-1-the-characteristics-of-ad",
+  "code": "2.2.1",
+  "name": "2.2.1 The characteristics of AD",
+  "unit": "2.2 Aggregate demand (AD)",
+  "year": 12,
+  "keywords": [
+   "aggregate demand",
+   "ad curve",
+   "components of ad",
+   "shift in ad",
+   "ad = c",
+   "ad=c"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-2-2-consumption-c",
+  "code": "2.2.2",
+  "name": "2.2.2 Consumption (C)",
+  "unit": "2.2 Aggregate demand (AD)",
+  "year": 12,
+  "keywords": [
+   "consumption",
+   "consumer spending",
+   "disposable income",
+   "wealth effect",
+   "consumer confidence",
+   "marginal propensity to consume",
+   "saving"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-2-3-investment-i",
+  "code": "2.2.3",
+  "name": "2.2.3 Investment (I)",
+  "unit": "2.2 Aggregate demand (AD)",
+  "year": 12,
+  "keywords": [
+   "investment",
+   "capital spending",
+   "accelerator",
+   "animal spirits",
+   "business confidence",
+   "interest rate and investment"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-2-4-government-expenditure-g",
+  "code": "2.2.4",
+  "name": "2.2.4 Government expenditure (G)",
+  "unit": "2.2 Aggregate demand (AD)",
+  "year": 12,
+  "keywords": [
+   "government expenditure",
+   "government spending",
+   "public spending",
+   "transfer payment"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-2-5-net-trade-x-m",
+  "code": "2.2.5",
+  "name": "2.2.5 Net trade (X-M)",
+  "unit": "2.2 Aggregate demand (AD)",
+  "year": 12,
+  "keywords": [
+   "net trade",
+   "exports",
+   "imports",
+   "exchange rate effect on trade",
+   "marshall-lerner",
+   "x-m"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-3-1-the-characteristics-of-as",
+  "code": "2.3.1",
+  "name": "2.3.1 The characteristics of AS",
+  "unit": "2.3 Aggregate supply (AS)",
+  "year": 12,
+  "keywords": [
+   "aggregate supply",
+   "as curve",
+   "shift in as",
+   "productive capacity"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-3-2-short-run-as",
+  "code": "2.3.2",
+  "name": "2.3.2 Short-run AS",
+  "unit": "2.3 Aggregate supply (AS)",
+  "year": 12,
+  "keywords": [
+   "short-run as",
+   "sras",
+   "short run aggregate supply",
+   "wage costs",
+   "raw material",
+   "unit labour"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-3-3-long-run-as",
+  "code": "2.3.3",
+  "name": "2.3.3 Long-run AS",
+  "unit": "2.3 Aggregate supply (AS)",
+  "year": 12,
+  "keywords": [
+   "long-run as",
+   "lras",
+   "keynesian",
+   "classical",
+   "long run aggregate supply",
+   "full employment"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-4-1-national-income",
+  "code": "2.4.1",
+  "name": "2.4.1 National income",
+  "unit": "2.4 National income",
+  "year": 12,
+  "keywords": [
+   "national income",
+   "circular flow",
+   "income flow",
+   "gdp measurement"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-4-2-injections-and-withdrawals",
+  "code": "2.4.2",
+  "name": "2.4.2 Injections and withdrawals",
+  "unit": "2.4 National income",
+  "year": 12,
+  "keywords": [
+   "injection",
+   "withdrawal",
+   "leakage",
+   "saving",
+   "taxation",
+   "imports as withdrawal"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-4-3-equilibrium-levels-of-real-national-output",
+  "code": "2.4.3",
+  "name": "2.4.3 Equilibrium levels of real national output",
+  "unit": "2.4 National income",
+  "year": 12,
+  "keywords": [
+   "equilibrium level of output",
+   "macroeconomic equilibrium",
+   "ad/as",
+   "real national output",
+   "deflationary gap",
+   "inflationary gap"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-4-4-the-multiplier",
+  "code": "2.4.4",
+  "name": "2.4.4 The multiplier",
+  "unit": "2.4 National income",
+  "year": 12,
+  "keywords": [
+   "multiplier",
+   "marginal propensity",
+   "mpc",
+   "mps",
+   "mpw",
+   "multiplier effect"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-5-1-causes-of-growth",
+  "code": "2.5.1",
+  "name": "2.5.1 Causes of growth",
+  "unit": "2.5 Economic growth",
+  "year": 12,
+  "keywords": [
+   "causes of growth",
+   "capital accumulation",
+   "technological",
+   "human capital",
+   "labour productivity",
+   "trade-led"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-5-2-output-gaps",
+  "code": "2.5.2",
+  "name": "2.5.2 Output gaps",
+  "unit": "2.5 Economic growth",
+  "year": 12,
+  "keywords": [
+   "output gap",
+   "negative output gap",
+   "positive output gap",
+   "spare capacity in economy",
+   "trend growth"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-5-3-trade-business-cycle",
+  "code": "2.5.3",
+  "name": "2.5.3 Trade (business) cycle",
+  "unit": "2.5 Economic growth",
+  "year": 12,
+  "keywords": [
+   "trade cycle",
+   "business cycle",
+   "boom",
+   "recession",
+   "recovery",
+   "slump"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-5-4-the-impact-of-economic-growth",
+  "code": "2.5.4",
+  "name": "2.5.4 The impact of economic growth",
+  "unit": "2.5 Economic growth",
+  "year": 12,
+  "keywords": [
+   "impact of growth",
+   "living standards",
+   "sustainab",
+   "inequality from growth",
+   "environment",
+   "benefits of growth"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-6-1-possible-macroeconomic-objectives",
+  "code": "2.6.1",
+  "name": "2.6.1 Possible macroeconomic objectives",
+  "unit": "2.6 Macroeconomic objectives and policies",
+  "year": 12,
+  "keywords": [
+   "macroeconomic objective",
+   "low unemployment",
+   "stable prices",
+   "balance of payments objective",
+   "equity",
+   "government aim"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-6-2-demand-side-policies",
+  "code": "2.6.2",
+  "name": "2.6.2 Demand-side policies",
+  "unit": "2.6 Macroeconomic objectives and policies",
+  "year": 12,
+  "keywords": [
+   "fiscal policy",
+   "monetary policy",
+   "interest rate",
+   "base rate",
+   "quantitative easing",
+   "tax",
+   "budget",
+   "bank of england",
+   "mpc",
+   "money supply",
+   "austerity"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-6-3-supply-side-policies",
+  "code": "2.6.3",
+  "name": "2.6.3 Supply-side policies",
+  "unit": "2.6 Macroeconomic objectives and policies",
+  "year": 12,
+  "keywords": [
+   "supply-side",
+   "privatisation",
+   "deregulation",
+   "education and training",
+   "labour market reform",
+   "incentives",
+   "trade union reform"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "2-6-4-conflicts-and-trade-offs-between-objectives-and-policies",
+  "code": "2.6.4",
+  "name": "2.6.4 Conflicts and trade-offs between objectives and policies",
+  "unit": "2.6 Macroeconomic objectives and policies",
+  "year": 12,
+  "keywords": [
+   "trade-off",
+   "conflict",
+   "phillips",
+   "inflation and unemployment trade",
+   "growth and inequality"
+  ],
+  "aliases": [
+   "Macroeconomics"
+  ]
+ },
+ {
+  "id": "3-1-1-sizes-and-types-of-firms",
+  "code": "3.1.1",
+  "name": "3.1.1 Sizes and types of firms",
+  "unit": "3.1 Business growth",
+  "year": 13,
+  "keywords": [
+   "small firm",
+   "large firm",
+   "private sector",
+   "public sector",
+   "public limited",
+   "limited liability",
+   "franchise",
+   "sole trader",
+   "partnership",
+   "multinational"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-1-2-business-growth",
+  "code": "3.1.2",
+  "name": "3.1.2 Business growth",
+  "unit": "3.1 Business growth",
+  "year": 13,
+  "keywords": [
+   "organic growth",
+   "external growth",
+   "merger",
+   "takeover",
+   "vertical integration",
+   "horizontal integration",
+   "conglomerate",
+   "diversification",
+   "backward",
+   "forward"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-1-3-demergers",
+  "code": "3.1.3",
+  "name": "3.1.3 Demergers",
+  "unit": "3.1 Business growth",
+  "year": 13,
+  "keywords": [
+   "demerger",
+   "divest",
+   "break up",
+   "spin off"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-2-1-business-objectives",
+  "code": "3.2.1",
+  "name": "3.2.1 Business objectives",
+  "unit": "3.2 Business objectives",
+  "year": 13,
+  "keywords": [
+   "profit maximis",
+   "sales maximis",
+   "revenue maximis",
+   "satisficing",
+   "survival",
+   "corporate social responsibility",
+   "csr",
+   "stakeholder",
+   "principal-agent",
+   "objectives"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-3-1-revenue",
+  "code": "3.3.1",
+  "name": "3.3.1 Revenue",
+  "unit": "3.3 Revenues, costs and profits",
+  "year": 13,
+  "keywords": [
+   "total revenue",
+   "average revenue",
+   "marginal revenue",
+   "revenue curve",
+   "mr"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-3-2-costs",
+  "code": "3.3.2",
+  "name": "3.3.2 Costs",
+  "unit": "3.3 Revenues, costs and profits",
+  "year": 13,
+  "keywords": [
+   "fixed cost",
+   "variable cost",
+   "total cost",
+   "average cost",
+   "marginal cost",
+   "short-run cost",
+   "law of diminishing returns",
+   "diminishing returns"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-3-3-economies-and-diseconomies-of-scale",
+  "code": "3.3.3",
+  "name": "3.3.3 Economies and diseconomies of scale",
+  "unit": "3.3 Revenues, costs and profits",
+  "year": 13,
+  "keywords": [
+   "economies of scale",
+   "diseconomies of scale",
+   "long-run average cost",
+   "lrac",
+   "minimum efficient scale",
+   "internal economies",
+   "external economies"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-3-4-normal-profits-supernormal-profits-and-losses",
+  "code": "3.3.4",
+  "name": "3.3.4 Normal profits, supernormal profits and losses",
+  "unit": "3.3 Revenues, costs and profits",
+  "year": 13,
+  "keywords": [
+   "normal profit",
+   "supernormal profit",
+   "abnormal profit",
+   "loss",
+   "shutdown",
+   "break-even"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-4-1-efficiency",
+  "code": "3.4.1",
+  "name": "3.4.1 Efficiency",
+  "unit": "3.4 Market structures",
+  "year": 13,
+  "keywords": [
+   "allocative efficiency",
+   "productive efficiency",
+   "dynamic efficiency",
+   "x-inefficiency",
+   "efficiency",
+   "p=mc",
+   "p = mc"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-4-2-perfect-competition",
+  "code": "3.4.2",
+  "name": "3.4.2 Perfect competition",
+  "unit": "3.4 Market structures",
+  "year": 13,
+  "keywords": [
+   "perfect competition",
+   "perfectly competitive",
+   "price taker",
+   "homogeneous",
+   "perfect knowledge"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-4-3-monopolistic-competition",
+  "code": "3.4.3",
+  "name": "3.4.3 Monopolistic competition",
+  "unit": "3.4 Market structures",
+  "year": 13,
+  "keywords": [
+   "monopolistic competition",
+   "differentiated",
+   "brand",
+   "product differentiation"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-4-4-oligopoly",
+  "code": "3.4.4",
+  "name": "3.4.4 Oligopoly",
+  "unit": "3.4 Market structures",
+  "year": 13,
+  "keywords": [
+   "oligopoly",
+   "collusion",
+   "cartel",
+   "kinked demand",
+   "game theory",
+   "price war",
+   "interdependence",
+   "concentration ratio",
+   "non-price competition",
+   "price leadership"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-4-5-monopoly",
+  "code": "3.4.5",
+  "name": "3.4.5 Monopoly",
+  "unit": "3.4 Market structures",
+  "year": 13,
+  "keywords": [
+   "monopoly",
+   "price maker",
+   "price discrimination",
+   "natural monopoly",
+   "barriers to entry",
+   "monopoly power",
+   "deadweight"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-4-6-monopsony",
+  "code": "3.4.6",
+  "name": "3.4.6 Monopsony",
+  "unit": "3.4 Market structures",
+  "year": 13,
+  "keywords": [
+   "monopsony",
+   "monopsonist",
+   "buyer power"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-4-7-contestability",
+  "code": "3.4.7",
+  "name": "3.4.7 Contestability",
+  "unit": "3.4 Market structures",
+  "year": 13,
+  "keywords": [
+   "contestab",
+   "hit and run",
+   "sunk cost",
+   "entry and exit",
+   "potential competition",
+   "limit pricing"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-5-1-demand-for-labour",
+  "code": "3.5.1",
+  "name": "3.5.1 Demand for labour",
+  "unit": "3.5 Labour market",
+  "year": 13,
+  "keywords": [
+   "demand for labour",
+   "derived demand",
+   "marginal revenue product",
+   "mrp",
+   "labour demand"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-5-2-supply-of-labour",
+  "code": "3.5.2",
+  "name": "3.5.2 Supply of labour",
+  "unit": "3.5 Labour market",
+  "year": 13,
+  "keywords": [
+   "supply of labour",
+   "labour supply",
+   "occupational mobility",
+   "geographical mobility",
+   "wage differentials",
+   "participation rate"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-5-3-wage-determination-in-competitive-and-non-competitive-markets",
+  "code": "3.5.3",
+  "name": "3.5.3 Wage determination in competitive and non-competitive markets",
+  "unit": "3.5 Labour market",
+  "year": 13,
+  "keywords": [
+   "wage determination",
+   "trade union",
+   "minimum wage",
+   "national living wage",
+   "collective bargaining",
+   "wage rate",
+   "monopsony employer",
+   "equilibrium wage"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-6-1-government-intervention",
+  "code": "3.6.1",
+  "name": "3.6.1 Government intervention",
+  "unit": "3.6 Government intervention",
+  "year": 13,
+  "keywords": [
+   "competition policy",
+   "regulation of monopoly",
+   "price regulation",
+   "rpi-x",
+   "windfall",
+   "privatis",
+   "nationalis",
+   "cma",
+   "competition and markets",
+   "subsidy to firms",
+   "state intervention"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "3-6-2-the-impact-of-government-intervention",
+  "code": "3.6.2",
+  "name": "3.6.2 The impact of government intervention",
+  "unit": "3.6 Government intervention",
+  "year": 13,
+  "keywords": [
+   "impact of intervention",
+   "costs and benefits of regulation",
+   "unintended",
+   "regulatory failure",
+   "effects of government policy on firms"
+  ],
+  "aliases": [
+   "Business economics",
+   "Labour markets"
+  ]
+ },
+ {
+  "id": "4-1-1-globalisation",
+  "code": "4.1.1",
+  "name": "4.1.1 Globalisation",
+  "unit": "4.1 International economics",
+  "year": 13,
+  "keywords": [
+   "globalisation",
+   "globalization",
+   "trans-national",
+   "multinational",
+   "global supply chain",
+   "offshoring",
+   "free movement"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-1-2-specialisation-and-trade",
+  "code": "4.1.2",
+  "name": "4.1.2 Specialisation and trade",
+  "unit": "4.1 International economics",
+  "year": 13,
+  "keywords": [
+   "comparative advantage",
+   "absolute advantage",
+   "specialisation and trade",
+   "gains from trade",
+   "opportunity cost of trade"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-1-3-pattern-of-trade",
+  "code": "4.1.3",
+  "name": "4.1.3 Pattern of trade",
+  "unit": "4.1 International economics",
+  "year": 13,
+  "keywords": [
+   "pattern of trade",
+   "trade flows",
+   "emerging economies trade",
+   "trading partners"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-1-4-terms-of-trade",
+  "code": "4.1.4",
+  "name": "4.1.4 Terms of trade",
+  "unit": "4.1 International economics",
+  "year": 13,
+  "keywords": [
+   "terms of trade",
+   "export prices",
+   "import prices",
+   "index of export"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-1-5-trading-blocs-and-the-world-trade-organisation-wto",
+  "code": "4.1.5",
+  "name": "4.1.5 Trading blocs and the World Trade Organisation (WTO)",
+  "unit": "4.1 International economics",
+  "year": 13,
+  "keywords": [
+   "trading bloc",
+   "wto",
+   "world trade organisation",
+   "customs union",
+   "free trade area",
+   "single market",
+   "eu"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-1-6-restrictions-on-free-trade",
+  "code": "4.1.6",
+  "name": "4.1.6 Restrictions on free trade",
+  "unit": "4.1 International economics",
+  "year": 13,
+  "keywords": [
+   "tariff",
+   "quota",
+   "protectionism",
+   "export subsid",
+   "embargo",
+   "trade barrier",
+   "infant industry"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-1-7-balance-of-payments",
+  "code": "4.1.7",
+  "name": "4.1.7 Balance of payments",
+  "unit": "4.1 International economics",
+  "year": 13,
+  "keywords": [
+   "balance of payments",
+   "current account deficit",
+   "current account surplus",
+   "correcting a deficit",
+   "trade balance"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-1-8-exchange-rates",
+  "code": "4.1.8",
+  "name": "4.1.8 Exchange rates",
+  "unit": "4.1 International economics",
+  "year": 13,
+  "keywords": [
+   "exchange rate",
+   "appreciation",
+   "depreciation",
+   "devaluation",
+   "floating",
+   "fixed exchange",
+   "pound",
+   "sterling",
+   "currency",
+   "revaluation",
+   "fall in the value"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-1-9-international-competitiveness",
+  "code": "4.1.9",
+  "name": "4.1.9 International competitiveness",
+  "unit": "4.1 International economics",
+  "year": 13,
+  "keywords": [
+   "international competitiveness",
+   "unit labour cost",
+   "relative price",
+   "productivity and competitiveness",
+   "competitive"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-2-1-absolute-and-relative-poverty",
+  "code": "4.2.1",
+  "name": "4.2.1 Absolute and relative poverty",
+  "unit": "4.2 Poverty and inequality",
+  "year": 13,
+  "keywords": [
+   "absolute poverty",
+   "relative poverty",
+   "poverty line",
+   "multidimensional poverty",
+   "poverty"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-2-2-inequality",
+  "code": "4.2.2",
+  "name": "4.2.2 Inequality",
+  "unit": "4.2 Poverty and inequality",
+  "year": 13,
+  "keywords": [
+   "inequality",
+   "gini",
+   "lorenz",
+   "income distribution",
+   "wealth distribution",
+   "progressive tax",
+   "redistribution"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-3-1-measures-of-development",
+  "code": "4.3.1",
+  "name": "4.3.1 Measures of development",
+  "unit": "4.3 Emerging and developing economies",
+  "year": 13,
+  "keywords": [
+   "human development index",
+   "hdi",
+   "measures of development",
+   "life expectancy",
+   "literacy",
+   "gdp per capita as a measure"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-3-2-factors-influencing-growth-and-development",
+  "code": "4.3.2",
+  "name": "4.3.2 Factors influencing growth and development",
+  "unit": "4.3 Emerging and developing economies",
+  "year": 13,
+  "keywords": [
+   "factors influencing growth",
+   "primary product dependency",
+   "savings gap",
+   "demographic",
+   "corruption",
+   "infrastructure",
+   "debt",
+   "access to credit",
+   "education"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-3-3-strategies-influencing-growth-and-development",
+  "code": "4.3.3",
+  "name": "4.3.3 Strategies influencing growth and development",
+  "unit": "4.3 Emerging and developing economies",
+  "year": 13,
+  "keywords": [
+   "development strategy",
+   "trade liberalisation",
+   "fair trade",
+   "aid",
+   "microfinance",
+   "industrialisation",
+   "import substitution",
+   "foreign direct investment",
+   "remittance",
+   "intervention in developing"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-4-1-role-of-financial-markets",
+  "code": "4.4.1",
+  "name": "4.4.1 Role of financial markets",
+  "unit": "4.4 The financial sector",
+  "year": 13,
+  "keywords": [
+   "financial market",
+   "money market",
+   "capital market",
+   "financial institution",
+   "bank",
+   "bond",
+   "shares",
+   "commercial bank",
+   "foreign exchange market"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-4-2-market-failure-in-the-financial-sector",
+  "code": "4.4.2",
+  "name": "4.4.2 Market failure in the financial sector",
+  "unit": "4.4 The financial sector",
+  "year": 13,
+  "keywords": [
+   "financial market failure",
+   "moral hazard in banking",
+   "asymmetric information in finance",
+   "speculation",
+   "market bubble",
+   "systemic risk",
+   "too big to fail",
+   "libor"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-4-3-role-of-central-banks",
+  "code": "4.4.3",
+  "name": "4.4.3 Role of central banks",
+  "unit": "4.4 The financial sector",
+  "year": 13,
+  "keywords": [
+   "central bank",
+   "lender of last resort",
+   "bank of england",
+   "regulation of banks",
+   "financial stability",
+   "base rate",
+   "inflation target"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-5-1-public-expenditure",
+  "code": "4.5.1",
+  "name": "4.5.1 Public expenditure",
+  "unit": "4.5 Role of the state in the macroeconomy",
+  "year": 13,
+  "keywords": [
+   "public expenditure",
+   "government expenditure",
+   "current expenditure",
+   "capital expenditure",
+   "welfare spending",
+   "public sector spending"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-5-2-taxation",
+  "code": "4.5.2",
+  "name": "4.5.2 Taxation",
+  "unit": "4.5 Role of the state in the macroeconomy",
+  "year": 13,
+  "keywords": [
+   "taxation",
+   "progressive tax",
+   "regressive",
+   "proportional",
+   "direct tax",
+   "laffer",
+   "tax incidence",
+   "tax revenue",
+   "income tax"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-5-3-public-sector-finances",
+  "code": "4.5.3",
+  "name": "4.5.3 Public sector finances",
+  "unit": "4.5 Role of the state in the macroeconomy",
+  "year": 13,
+  "keywords": [
+   "budget deficit",
+   "national debt",
+   "public sector net",
+   "fiscal deficit",
+   "structural deficit",
+   "government borrowing",
+   "public debt"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ },
+ {
+  "id": "4-5-4-macroeconomic-policies-in-a-global-context",
+  "code": "4.5.4",
+  "name": "4.5.4 Macroeconomic policies in a global context",
+  "unit": "4.5 Role of the state in the macroeconomy",
+  "year": 13,
+  "keywords": [
+   "policy in a global",
+   "international policy",
+   "global economy policy",
+   "imf",
+   "world bank",
+   "policy coordination",
+   "global imbalance"
+  ],
+  "aliases": [
+   "International economics"
+  ]
+ }
+]

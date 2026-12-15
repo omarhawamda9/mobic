@@ -1,0 +1,252 @@
+[
+ {
+  "term": "Osmosis",
+  "definition": "The net movement of water from a region of higher water potential to a region of lower water potential across a partially permeable membrane.",
+  "topic": "3-2-3-transport-across-cell-membranes"
+ },
+ {
+  "term": "Enzyme",
+  "definition": "A biological catalyst, usually a globular protein, that lowers the activation energy of a reaction.",
+  "topic": "3-1-4-proteins"
+ },
+ {
+  "term": "Active site",
+  "definition": "The region of an enzyme where the substrate binds and the reaction takes place.",
+  "topic": "3-1-4-proteins"
+ },
+ {
+  "term": "Condensation reaction",
+  "definition": "A reaction that joins two molecules together with the removal of a molecule of water.",
+  "topic": "3-1-1-monomers-and-polymers"
+ },
+ {
+  "term": "Hydrolysis",
+  "definition": "A reaction that breaks a bond by adding a molecule of water.",
+  "topic": "3-1-1-monomers-and-polymers"
+ },
+ {
+  "term": "Mitosis",
+  "definition": "Nuclear division that produces two genetically identical daughter nuclei.",
+  "topic": "3-2-2-all-cells-arise-from-other-cells"
+ },
+ {
+  "term": "Meiosis",
+  "definition": "Nuclear division in two stages that produces four genetically different haploid cells.",
+  "topic": "3-4-3-genetic-diversity-can-arise-as-a-result-of-mutation-or-during-meiosis"
+ },
+ {
+  "term": "Allele",
+  "definition": "A different version of the same gene.",
+  "topic": "3-4-1-dna-genes-and-chromosomes"
+ },
+ {
+  "term": "Genotype",
+  "definition": "The combination of alleles an organism has for a particular gene.",
+  "topic": "3-7-1-inheritance"
+ },
+ {
+  "term": "Phenotype",
+  "definition": "The observable characteristics of an organism, resulting from its genes and the environment.",
+  "topic": "3-7-1-inheritance"
+ },
+ {
+  "term": "Antigen",
+  "definition": "A molecule, usually a protein, on the surface of a cell or pathogen that triggers an immune response.",
+  "topic": "3-2-4-cell-recognition-and-the-immune-system"
+ },
+ {
+  "term": "Antibody",
+  "definition": "A protein made by plasma cells that binds to a specific antigen.",
+  "topic": "3-2-4-cell-recognition-and-the-immune-system"
+ },
+ {
+  "term": "Transcription",
+  "definition": "The making of messenger RNA from a DNA template in the nucleus.",
+  "topic": "3-4-2-dna-and-protein-synthesis"
+ },
+ {
+  "term": "Translation",
+  "definition": "The assembly of a polypeptide at a ribosome using the codons on messenger RNA.",
+  "topic": "3-4-2-dna-and-protein-synthesis"
+ },
+ {
+  "term": "Photosynthesis",
+  "definition": "The process in which plants use light energy to make glucose from carbon dioxide and water.",
+  "topic": "3-5-1-photosynthesis"
+ },
+ {
+  "term": "Glycolysis",
+  "definition": "The first stage of respiration, in which glucose is split into two pyruvate molecules in the cytoplasm.",
+  "topic": "3-5-2-respiration"
+ },
+ {
+  "term": "Ecosystem",
+  "definition": "All the living organisms and non-living factors in a particular area, and their interactions.",
+  "topic": "3-7-4-populations-in-ecosystems"
+ },
+ {
+  "term": "Biodiversity",
+  "definition": "The variety of living organisms in a habitat, including species and genetic diversity.",
+  "topic": "3-4-6-biodiversity-within-a-community"
+ },
+ {
+  "term": "Natural selection",
+  "definition": "The process in which individuals with advantageous alleles survive, reproduce and pass those alleles on.",
+  "topic": "3-4-4-genetic-diversity-and-adaptation"
+ },
+ {
+  "term": "Homeostasis",
+  "definition": "The maintenance of a stable internal environment within tolerable limits.",
+  "topic": "3-6-4-homeostasis-is-the-maintenance-of-a-stable-internal-environment"
+ },
+ {
+  "term": "Negative feedback",
+  "definition": "A control mechanism in which a change is detected and a response reverses it, restoring the optimum level.",
+  "topic": "3-6-4-homeostasis-is-the-maintenance-of-a-stable-internal-environment"
+ },
+ {
+  "term": "Stem cell",
+  "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
+  "topic": "3-8-2-gene-expression-is-controlled-by-a-number-of-features"
+ },
+ {
+  "term": "Differentiation",
+  "definition": "The process by which an unspecialised cell becomes specialised for a particular function.",
+  "topic": "3-2-1-cell-structure"
+ },
+ {
+  "term": "Diffusion",
+  "definition": "The net movement of particles from a region of higher concentration to a region of lower concentration, down a concentration gradient.",
+  "topic": "3-2-3-transport-across-cell-membranes"
+ },
+ {
+  "term": "Active transport",
+  "definition": "The movement of substances across a membrane against a concentration gradient, using ATP and carrier proteins.",
+  "topic": "3-2-3-transport-across-cell-membranes"
+ },
+ {
+  "term": "Water potential",
+  "definition": "The pressure created by water molecules; pure water has the highest value, zero, and solutions have negative values.",
+  "topic": "3-2-3-transport-across-cell-membranes"
+ },
+ {
+  "term": "Gene mutation",
+  "definition": "A change in the sequence of bases in DNA.",
+  "topic": "3-4-3-genetic-diversity-can-arise-as-a-result-of-mutation-or-during-meiosis"
+ },
+ {
+  "term": "Codon",
+  "definition": "A sequence of three bases on messenger RNA that codes for one amino acid.",
+  "topic": "3-4-1-dna-genes-and-chromosomes"
+ },
+ {
+  "term": "Population",
+  "definition": "All the organisms of one species living in the same place at the same time.",
+  "topic": "3-7-4-populations-in-ecosystems"
+ },
+ {
+  "term": "Succession",
+  "definition": "The gradual change in the community of an ecosystem over time, from pioneer species to a climax community.",
+  "topic": "3-7-4-populations-in-ecosystems"
+ },
+ {
+  "term": "Ribosome",
+  "definition": "The site of protein synthesis, made of RNA and protein.",
+  "topic": "3-2-1-cell-structure"
+ },
+ {
+  "term": "Mitochondrion",
+  "definition": "An organelle with a double membrane where the aerobic stages of respiration take place.",
+  "topic": "3-2-1-cell-structure"
+ },
+ {
+  "term": "Chloroplast",
+  "definition": "An organelle where photosynthesis takes place, containing chlorophyll in its thylakoid membranes.",
+  "topic": "3-2-1-cell-structure"
+ },
+ {
+  "term": "Lysosome",
+  "definition": "A vesicle containing digestive enzymes that breaks down worn-out organelles and engulfed material.",
+  "topic": "3-2-1-cell-structure"
+ },
+ {
+  "term": "Cofactor",
+  "definition": "A non-protein substance that helps an enzyme to work.",
+  "topic": "3-1-4-proteins"
+ },
+ {
+  "term": "Competitive inhibitor",
+  "definition": "A molecule with a shape similar to the substrate that binds to the active site and blocks it.",
+  "topic": "3-1-4-proteins"
+ },
+ {
+  "term": "Denaturation",
+  "definition": "The loss of the specific three-dimensional shape of a protein, for example from high temperature or extreme pH.",
+  "topic": "3-1-4-proteins"
+ },
+ {
+  "term": "Peptide bond",
+  "definition": "The bond formed between two amino acids in a condensation reaction.",
+  "topic": "3-1-4-proteins"
+ },
+ {
+  "term": "Semi-conservative replication",
+  "definition": "DNA copying in which each new molecule has one original strand and one newly made strand.",
+  "topic": "3-1-5-nucleic-acids-are-important-information-carrying-molecules"
+ },
+ {
+  "term": "Tertiary structure",
+  "definition": "The overall three-dimensional folding of a polypeptide, held by bonds between R groups.",
+  "topic": "3-1-4-proteins"
+ },
+ {
+  "term": "Pathogen",
+  "definition": "An organism that causes disease.",
+  "topic": "3-2-4-cell-recognition-and-the-immune-system"
+ },
+ {
+  "term": "Vaccination",
+  "definition": "Introducing a harmless form of an antigen to stimulate the production of memory cells.",
+  "topic": "3-2-4-cell-recognition-and-the-immune-system"
+ },
+ {
+  "term": "Herd immunity",
+  "definition": "Protection of unvaccinated individuals when a large proportion of a population is immune.",
+  "topic": "3-2-4-cell-recognition-and-the-immune-system"
+ },
+ {
+  "term": "Cardiac output",
+  "definition": "The volume of blood pumped out of the heart per minute.",
+  "topic": "3-3-4-mass-transport"
+ },
+ {
+  "term": "Transpiration",
+  "definition": "The loss of water vapour from the leaves of a plant, mainly through the stomata.",
+  "topic": "3-3-4-mass-transport"
+ },
+ {
+  "term": "Translocation",
+  "definition": "The movement of assimilates such as sucrose in the phloem.",
+  "topic": "3-3-4-mass-transport"
+ },
+ {
+  "term": "Codominance",
+  "definition": "Both alleles are expressed equally in the phenotype of a heterozygote.",
+  "topic": "3-7-1-inheritance"
+ },
+ {
+  "term": "Hardy-Weinberg principle",
+  "definition": "A model that predicts allele and genotype frequencies in a population that is not evolving.",
+  "topic": "3-7-2-populations"
+ },
+ {
+  "term": "Speciation",
+  "definition": "The formation of a new species from an existing one.",
+  "topic": "3-7-3-evolution-may-lead-to-speciation"
+ },
+ {
+  "term": "Carrying capacity",
+  "definition": "The maximum population size that an environment can support.",
+  "topic": "3-7-4-populations-in-ecosystems"
+ }
+]

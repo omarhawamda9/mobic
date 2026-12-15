@@ -1,0 +1,79 @@
+[
+ {
+  "id": "edexcel-economics-seq-1",
+  "title": "How a rise in interest rates reduces inflation",
+  "steps": [
+   "The central bank raises the base rate",
+   "Commercial banks raise the rates on loans and savings",
+   "Borrowing becomes more expensive and saving more attractive",
+   "Consumption and investment fall",
+   "Aggregate demand falls",
+   "Demand-pull pressure on the price level eases"
+  ],
+  "topic": "2-6-2-demand-side-policies"
+ },
+ {
+  "id": "edexcel-economics-seq-2",
+  "title": "The multiplier process",
+  "steps": [
+   "An injection, such as extra government spending, raises income",
+   "Households spend part of the extra income",
+   "That spending becomes income for other households",
+   "They in turn spend part of it",
+   "Each round is smaller, because some is saved, taxed or spent on imports",
+   "The final increase in national income is larger than the initial injection"
+  ],
+  "topic": "2-4-4-the-multiplier"
+ },
+ {
+  "id": "edexcel-economics-seq-3",
+  "title": "The effect of a subsidy on a market",
+  "steps": [
+   "The government pays producers a subsidy per unit",
+   "Producers' costs fall",
+   "The supply curve shifts to the right",
+   "The market price falls",
+   "The quantity traded rises",
+   "Consumer surplus increases, at a cost to the taxpayer"
+  ],
+  "topic": "1-2-9-indirect-taxes-and-subsidies"
+ },
+ {
+  "id": "edexcel-economics-seq-4",
+  "title": "Analysing profit maximisation for a monopoly",
+  "steps": [
+   "Find the output where marginal cost equals marginal revenue",
+   "Draw up to the average revenue curve to find the price",
+   "Draw across from that output to the average cost curve",
+   "Compare average revenue with average cost",
+   "If average revenue is higher, the firm makes supernormal profit",
+   "Calculate the profit as the gap multiplied by output"
+  ],
+  "topic": "3-4-5-monopoly"
+ },
+ {
+  "id": "edexcel-economics-seq-5",
+  "title": "How an indirect tax affects a market",
+  "steps": [
+   "The government imposes a tax per unit on suppliers",
+   "Costs of production rise",
+   "The supply curve shifts to the left",
+   "The market price rises",
+   "The quantity traded falls",
+   "Part of the tax is paid by consumers and part by producers, depending on elasticity"
+  ],
+  "topic": "1-2-9-indirect-taxes-and-subsidies"
+ },
+ {
+  "id": "edexcel-economics-seq-6",
+  "title": "Building a strong 12-mark evaluation answer",
+  "steps": [
+   "Define the key terms in the question",
+   "Build a chain of reasoning to analyse the effect",
+   "Support it with a diagram or data",
+   "Consider the other side of the argument",
+   "Evaluate: weigh up the short run against the long run and the size of the effect",
+   "Reach a justified conclusion"
+  ]
+ }
+]

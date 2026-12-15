@@ -1,0 +1,80 @@
+[
+ {
+  "id": "edexcel-further-maths-seq-1",
+  "title": "Solving a first-order differential equation with an integrating factor",
+  "steps": [
+   "Write the equation in the form dy/dx + P y = Q",
+   "Find the integrating factor e to the power of the integral of P",
+   "Multiply every term by the integrating factor",
+   "Recognise the left-hand side as the derivative of (integrating factor times y)",
+   "Integrate both sides, remembering the constant",
+   "Divide by the integrating factor to get y",
+   "Use the initial condition to find the constant"
+  ],
+  "topic": "core-9-1-first-order-equations-and-integrating-factors"
+ },
+ {
+  "id": "edexcel-further-maths-seq-2",
+  "title": "Finding eigenvalues and eigenvectors of a matrix",
+  "steps": [
+   "Write the characteristic equation: determinant of (A minus lambda I) equals zero",
+   "Expand the determinant to form a polynomial in lambda",
+   "Solve to find the eigenvalues",
+   "Substitute one eigenvalue into (A minus lambda I) times the vector equals zero",
+   "Solve the equations for the direction of the eigenvector",
+   "Repeat for each eigenvalue"
+  ],
+  "topic": "fp2-3-further-matrix-algebra"
+ },
+ {
+  "id": "edexcel-further-maths-seq-3",
+  "title": "Finding the cube roots of a complex number",
+  "steps": [
+   "Write the number in modulus-argument form",
+   "Take the cube root of the modulus",
+   "Divide the argument by three for the first root",
+   "Add 2 pi over three to the argument for the second root",
+   "Add 4 pi over three to the argument for the third root"
+  ],
+  "topic": "core-2-10-the-nth-roots-of-a-complex-number"
+ },
+ {
+  "id": "edexcel-further-maths-seq-4",
+  "title": "Proof by induction for a summation formula",
+  "steps": [
+   "Check the formula holds for n = 1",
+   "Assume it is true for n = k",
+   "Add the next term, the (k + 1)th, to both sides",
+   "Simplify to show it matches the formula with n replaced by k + 1",
+   "State the conclusion: true for all positive integers n"
+  ],
+  "topic": "core-1-1-proof-by-induction"
+ },
+ {
+  "id": "edexcel-further-maths-seq-5",
+  "title": "Solving a second-order differential equation",
+  "steps": [
+   "Write down the auxiliary equation",
+   "Solve it to find the roots",
+   "Write the complementary function using the type of roots",
+   "Choose a trial form for the particular integral",
+   "Substitute it into the equation to find its coefficients",
+   "Add the complementary function and particular integral",
+   "Apply the initial conditions to find the constants"
+  ],
+  "topic": "core-9-5-second-order-non-homogeneous-equations"
+ },
+ {
+  "id": "edexcel-further-maths-seq-6",
+  "title": "Using the Newton-Raphson method",
+  "steps": [
+   "Write the equation in the form f(x) = 0",
+   "Differentiate to find f dash of x",
+   "Choose a starting value close to the root",
+   "Calculate the next estimate as x minus f(x) over f dash of x",
+   "Repeat with the new estimate",
+   "Stop when successive values agree to the accuracy needed"
+  ],
+  "topic": "fp1-6-further-numerical-methods"
+ }
+]

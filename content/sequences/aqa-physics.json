@@ -1,0 +1,78 @@
+[
+ {
+  "id": "aqa-physics-seq-1",
+  "title": "The photoelectric effect",
+  "steps": [
+   "A photon of electromagnetic radiation hits an electron at the metal surface",
+   "The electron absorbs all of the photon's energy in a single interaction",
+   "If the photon energy is at least the work function, the electron can escape",
+   "Any extra energy becomes the electron's kinetic energy",
+   "Raising the intensity increases the number of electrons released, not their maximum energy"
+  ],
+  "topic": "3-2-2-electromagnetic-radiation-and-quantum-phenomena"
+ },
+ {
+  "id": "aqa-physics-seq-2",
+  "title": "A controlled nuclear fission chain reaction",
+  "steps": [
+   "A slow neutron is absorbed by a uranium-235 nucleus",
+   "The nucleus becomes unstable and splits into two smaller nuclei",
+   "Two or three neutrons and a large amount of energy are released",
+   "Moderator material slows the fast neutrons",
+   "Control rods absorb some neutrons to keep one per fission",
+   "The remaining neutron causes the next fission"
+  ],
+  "topic": "3-8-1-radioactivity"
+ },
+ {
+  "id": "aqa-physics-seq-3",
+  "title": "Investigating capacitor discharge",
+  "steps": [
+   "Charge the capacitor to a known potential difference",
+   "Close the switch so it discharges through a resistor",
+   "Record the potential difference at regular time intervals",
+   "Plot ln V against time",
+   "The gradient of the straight line is minus one over RC"
+  ],
+  "topic": "3-7-4-capacitance"
+ },
+ {
+  "id": "aqa-physics-seq-4",
+  "title": "Verifying Ohm's law for a metal wire",
+  "steps": [
+   "Set up a circuit with the wire, an ammeter in series and a voltmeter in parallel",
+   "Keep the wire at a constant temperature",
+   "Change the potential difference using a variable power supply",
+   "Record the current at each potential difference",
+   "Plot current against potential difference",
+   "A straight line through the origin shows the wire is ohmic"
+  ],
+  "topic": "3-5-1-current-electricity"
+ },
+ {
+  "id": "aqa-physics-seq-5",
+  "title": "Measuring the Young modulus of a wire",
+  "steps": [
+   "Measure the diameter of the wire at several points and find the mean cross-sectional area",
+   "Fix the wire and measure its original length",
+   "Add a load and measure the extension",
+   "Increase the load in steps, recording extension each time",
+   "Plot stress against strain",
+   "The gradient of the straight section is the Young modulus"
+  ],
+  "topic": "3-4-2-materials"
+ },
+ {
+  "id": "aqa-physics-seq-6",
+  "title": "Determining the specific heat capacity of a solid block",
+  "steps": [
+   "Measure the mass of the block",
+   "Insert a heater and thermometer into the block",
+   "Record the starting temperature",
+   "Switch on the heater and record the current and voltage",
+   "Record the temperature at regular times",
+   "Calculate energy supplied and divide by mass times temperature rise"
+  ],
+  "topic": "3-6-2-thermal-physics"
+ }
+]

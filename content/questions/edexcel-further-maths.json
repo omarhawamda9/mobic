@@ -1,0 +1,446 @@
+[
+ {
+  "id": "fm-01",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 1.1 Proof by induction",
+  "marks": 4,
+  "question": "Prove by induction that $\\sum_{r=1}^{n} r(r+1)=\\frac{n(n+1)(n+2)}{3}$ for all positive integers $n$. [4 marks]",
+  "modelAnswer": "For $n=1$: LHS $=2$, RHS $=\\frac{1\\times2\\times3}{3}=2$. Assume true for $n=k$. Then $\\sum_{r=1}^{k+1}r(r+1)=\\frac{k(k+1)(k+2)}{3}+(k+1)(k+2)=\\frac{(k+1)(k+2)(k+3)}{3}$, which is the result with $n=k+1$. True for $n=1$, and true for $n=k$ implies true for $n=k+1$, so true for all positive integers $n$.",
+  "markScheme": [
+   "B1: Basis: shows the result is true for $n=1$.",
+   "M1: Assumes true for $n=k$ and adds the $(k+1)$th term.",
+   "A1: Factorises to reach $\\frac{(k+1)(k+2)(k+3)}{3}$.",
+   "A1 (cso): Correct conclusion: true for $n=1$, and if true for $n=k$ then true for $n=k+1$, so true for all positive integers $n$."
+  ]
+ },
+ {
+  "id": "fm-02",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 1.1 Proof by induction",
+  "marks": 4,
+  "question": "Prove by induction that $7^n-1$ is divisible by $6$ for all positive integers $n$. [4 marks]",
+  "modelAnswer": "For $n=1$, $7-1=6$. Assume $f(k)=7^k-1$ is divisible by $6$. Then $f(k+1)-f(k)=7^{k+1}-7^k=6\\times7^k$, so $f(k+1)=f(k)+6\\times7^k$, which is divisible by $6$. True for $n=1$ and for $n=k+1$ whenever true for $n=k$, so true for all positive integers $n$.",
+  "markScheme": [
+   "B1: Basis: $n=1$ gives $6$, divisible by $6$.",
+   "M1: Considers $f(k+1)-f(k)$ or $7^{k+1}-1=7(7^k-1)+6$.",
+   "A1: $f(k+1)=f(k)+6\\times7^k$, a sum of multiples of $6$.",
+   "A1 (cso): Correct conclusion."
+  ]
+ },
+ {
+  "id": "fm-03",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 2.2 Arithmetic with complex numbers",
+  "marks": 3,
+  "question": "Given $z_1=3+4\\mathrm{i}$ and $z_2=1-2\\mathrm{i}$, find $\\frac{z_1}{z_2}$ in the form $a+b\\mathrm{i}$. [3 marks]",
+  "modelAnswer": "$\\frac{3+4\\mathrm{i}}{1-2\\mathrm{i}}\\times\\frac{1+2\\mathrm{i}}{1+2\\mathrm{i}}=\\frac{3+6\\mathrm{i}+4\\mathrm{i}+8\\mathrm{i}^2}{5}=\\frac{-5+10\\mathrm{i}}{5}=-1+2\\mathrm{i}$.",
+  "markScheme": [
+   "M1: Multiplies numerator and denominator by the complex conjugate $1+2\\mathrm{i}$.",
+   "A1: Numerator $-5+10\\mathrm{i}$ and denominator $5$.",
+   "A1: $-1+2\\mathrm{i}$."
+  ]
+ },
+ {
+  "id": "fm-04",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 2.5 Modulus-argument form",
+  "marks": 4,
+  "question": "The complex number $z=-1+\\sqrt3\\,\\mathrm{i}$. (a) Express $z$ in modulus-argument form. [2 marks] (b) Use De Moivre's theorem to find $z^6$. [2 marks]",
+  "modelAnswer": "(a) $|z|=2$ and $\\arg z=\\frac{2\\pi}{3}$, so $z=2\\left(\\cos\\frac{2\\pi}{3}+\\mathrm{i}\\sin\\frac{2\\pi}{3}\\right)$. (b) $z^6=2^6\\left(\\cos4\\pi+\\mathrm{i}\\sin4\\pi\\right)=64$.",
+  "markScheme": [
+   "B1: $|z|=2$.",
+   "B1: $\\arg z=\\frac{2\\pi}{3}$ (second quadrant).",
+   "M1: Applies De Moivre: modulus $2^6$, argument $6\\times\\frac{2\\pi}{3}$.",
+   "A1: $64$."
+  ]
+ },
+ {
+  "id": "fm-05",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 4.1 Roots of polynomial equations",
+  "marks": 3,
+  "question": "The roots of the equation $x^3+3x^2-4x+2=0$ are $\\alpha$, $\\beta$ and $\\gamma$. Find the value of $\\alpha^2+\\beta^2+\\gamma^2$. [3 marks]",
+  "modelAnswer": "$\\sum\\alpha=-3$ and $\\sum\\alpha\\beta=-4$. $\\alpha^2+\\beta^2+\\gamma^2=(\\sum\\alpha)^2-2\\sum\\alpha\\beta=9+8=17$.",
+  "markScheme": [
+   "B1: $\\sum\\alpha=-3$ and $\\sum\\alpha\\beta=-4$.",
+   "M1: Uses $\\alpha^2+\\beta^2+\\gamma^2=(\\alpha+\\beta+\\gamma)^2-2(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha)$.",
+   "A1: $17$."
+  ]
+ },
+ {
+  "id": "fm-06",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 3.6 Singular and non-singular matrices and inverses",
+  "marks": 3,
+  "question": "Given $\\mathbf A=\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$, find $\\mathbf A^{-1}$. [3 marks]",
+  "modelAnswer": "$\\det\\mathbf A=2\\times3-1\\times5=1$, so $\\mathbf A^{-1}=\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$.",
+  "markScheme": [
+   "M1: Calculates the determinant.",
+   "A1: $\\det\\mathbf A=1$.",
+   "A1: $\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$."
+  ]
+ },
+ {
+  "id": "fm-07",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 3.3 Matrices as linear transformations",
+  "marks": 3,
+  "question": "The matrix $\\mathbf M=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ represents a transformation. (a) Describe the transformation fully. [2 marks] (b) Find the image of the point $(2,3)$. [1 mark]",
+  "modelAnswer": "(a) A rotation of $90^\\circ$ anticlockwise about the origin. (b) $\\mathbf M\\begin{pmatrix}2\\\\3\\end{pmatrix}=\\begin{pmatrix}-3\\\\2\\end{pmatrix}$, so $(-3,2)$.",
+  "markScheme": [
+   "B1: Rotation.",
+   "B1: $90^\\circ$ anticlockwise about the origin.",
+   "B1: $(-3,2)$."
+  ]
+ },
+ {
+  "id": "fm-08",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 4.3 Standard summation formulae",
+  "marks": 4,
+  "question": "Use standard summation formulae to show that $\\sum_{r=1}^{n}(r^2+3r)=\\frac{n(n+1)(n+5)}{3}$. [4 marks]",
+  "modelAnswer": "$\\sum r^2=\\frac{n(n+1)(2n+1)}{6}$ and $\\sum3r=\\frac{3n(n+1)}{2}$. Then $\\frac{n(n+1)}{6}\\left[(2n+1)+9\\right]=\\frac{n(n+1)(2n+10)}{6}=\\frac{n(n+1)(n+5)}{3}$.",
+  "markScheme": [
+   "B1: Uses $\\sum r^2=\\frac{n(n+1)(2n+1)}{6}$.",
+   "B1: Uses $\\sum r=\\frac{n(n+1)}{2}$ with the factor $3$.",
+   "M1: Takes out the common factor $\\frac{n(n+1)}{6}$.",
+   "A1 (cso): Reaches $\\frac{n(n+1)(n+5)}{3}$ with no errors."
+  ]
+ },
+ {
+  "id": "fm-09",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 4.5 Maclaurin series",
+  "marks": 4,
+  "question": "Find the Maclaurin series expansion of $\\mathrm{e}^{2x}\\sin x$ up to and including the term in $x^3$. [4 marks]",
+  "modelAnswer": "$\\mathrm{e}^{2x}=1+2x+2x^2+\\dots$ and $\\sin x=x-\\frac{x^3}{6}+\\dots$ Multiplying: $x+2x^2+\\left(2-\\frac16\\right)x^3=x+2x^2+\\frac{11}{6}x^3$.",
+  "markScheme": [
+   "B1: $\\mathrm{e}^{2x}=1+2x+2x^2+\\dots$.",
+   "B1: $\\sin x=x-\\frac{x^3}{6}+\\dots$.",
+   "M1: Multiplies the series and collects terms up to $x^3$.",
+   "A1: $x+2x^2+\\frac{11}{6}x^3$."
+  ]
+ },
+ {
+  "id": "fm-10",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 8.4 Logarithmic forms of inverse hyperbolic functions",
+  "marks": 4,
+  "question": "Solve $\\cosh x=2$, giving your answers as exact logarithms. [4 marks]",
+  "modelAnswer": "$\\frac{\\mathrm{e}^x+\\mathrm{e}^{-x}}{2}=2$, so $\\mathrm{e}^{2x}-4\\mathrm{e}^x+1=0$. Then $\\mathrm{e}^x=2\\pm\\sqrt3$, giving $x=\\ln(2+\\sqrt3)$ or $x=\\ln(2-\\sqrt3)=-\\ln(2+\\sqrt3)$.",
+  "markScheme": [
+   "M1: Uses $\\cosh x=\\frac{\\mathrm{e}^x+\\mathrm{e}^{-x}}{2}$.",
+   "A1: $\\mathrm{e}^{2x}-4\\mathrm{e}^x+1=0$.",
+   "M1: Solves the quadratic in $\\mathrm{e}^x$.",
+   "A1: $x=\\pm\\ln(2+\\sqrt3)$."
+  ]
+ },
+ {
+  "id": "fm-11",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 5.1 Volumes of revolution",
+  "marks": 3,
+  "question": "The region bounded by the curve $y=\\sqrt x$, the $x$-axis and the lines $x=1$ and $x=4$ is rotated through $2\\pi$ radians about the $x$-axis. Find the exact volume of the solid formed. [3 marks]",
+  "modelAnswer": "$V=\\pi\\int_1^4x\\,\\mathrm{d}x=\\pi\\left[\\frac{x^2}{2}\\right]_1^4=\\pi\\left(8-\\frac12\\right)=\\frac{15\\pi}{2}$.",
+  "markScheme": [
+   "M1: Uses $V=\\pi\\int y^2\\,\\mathrm{d}x$ with $y^2=x$.",
+   "A1: Correct integration $\\frac{x^2}{2}$ with limits $1$ and $4$.",
+   "A1: $\\frac{15\\pi}{2}$."
+  ]
+ },
+ {
+  "id": "fm-12",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 7.3 Area enclosed by a polar curve",
+  "marks": 5,
+  "question": "Find the area enclosed by the curve with polar equation $r=2(1+\\cos\\theta)$ for $0\\le\\theta\\le2\\pi$. [5 marks]",
+  "modelAnswer": "$A=\\frac12\\int_0^{2\\pi}r^2\\,\\mathrm{d}\\theta=2\\int_0^{2\\pi}(1+2\\cos\\theta+\\cos^2\\theta)\\,\\mathrm{d}\\theta$. Using $\\cos^2\\theta=\\frac{1+\\cos2\\theta}{2}$ the integrand is $\\frac32+2\\cos\\theta+\\frac12\\cos2\\theta$, giving $2\\left[\\frac{3\\theta}{2}+2\\sin\\theta+\\frac{\\sin2\\theta}{4}\\right]_0^{2\\pi}=2(3\\pi)=6\\pi$.",
+  "markScheme": [
+   "M1: Uses $A=\\frac12\\int r^2\\,\\mathrm{d}\\theta$.",
+   "A1: $r^2=4(1+2\\cos\\theta+\\cos^2\\theta)$.",
+   "M1: Uses a double-angle identity for $\\cos^2\\theta$.",
+   "A1: Correct integration.",
+   "A1: $6\\pi$."
+  ]
+ },
+ {
+  "id": "fm-13",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 9.1 First order equations and integrating factors",
+  "marks": 5,
+  "question": "Find the solution of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}+2y=\\mathrm{e}^{-x}$ for which $y=3$ when $x=0$. [5 marks]",
+  "modelAnswer": "The integrating factor is $\\mathrm{e}^{2x}$, so $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(y\\mathrm{e}^{2x}\\right)=\\mathrm{e}^{x}$. Integrating, $y\\mathrm{e}^{2x}=\\mathrm{e}^x+C$, so $y=\\mathrm{e}^{-x}+C\\mathrm{e}^{-2x}$. When $x=0$, $3=1+C$, so $C=2$ and $y=\\mathrm{e}^{-x}+2\\mathrm{e}^{-2x}$.",
+  "markScheme": [
+   "B1: Integrating factor $\\mathrm{e}^{2x}$.",
+   "M1: Multiplies through and writes the left side as $\\frac{\\mathrm{d}}{\\mathrm{d}x}(y\\mathrm{e}^{2x})$.",
+   "A1: $y\\mathrm{e}^{2x}=\\mathrm{e}^x+C$.",
+   "M1: Uses $y=3$ when $x=0$.",
+   "A1: $y=\\mathrm{e}^{-x}+2\\mathrm{e}^{-2x}$."
+  ]
+ },
+ {
+  "id": "fm-14",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 9.5 Second order non-homogeneous equations",
+  "marks": 5,
+  "question": "Given that $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}-5\\frac{\\mathrm{d}y}{\\mathrm{d}x}+6y=0$, and that $y=1$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=0$ when $x=0$, find $y$ in terms of $x$. [5 marks]",
+  "modelAnswer": "The auxiliary equation $m^2-5m+6=0$ has roots $2$ and $3$, so $y=A\\mathrm{e}^{2x}+B\\mathrm{e}^{3x}$. $A+B=1$ and $2A+3B=0$ give $B=-2$, $A=3$. So $y=3\\mathrm{e}^{2x}-2\\mathrm{e}^{3x}$.",
+  "markScheme": [
+   "M1: Forms the auxiliary equation $m^2-5m+6=0$.",
+   "A1: Roots $2$ and $3$.",
+   "A1: General solution $y=A\\mathrm{e}^{2x}+B\\mathrm{e}^{3x}$.",
+   "M1: Uses both initial conditions to form simultaneous equations.",
+   "A1: $y=3\\mathrm{e}^{2x}-2\\mathrm{e}^{3x}$."
+  ]
+ },
+ {
+  "id": "fm-15",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 6.1 Vector and Cartesian equations of a line",
+  "marks": 4,
+  "question": "The points $A(1,2,3)$ and $B(3,0,-1)$ lie on a line $l$. (a) Find a vector equation of $l$. [2 marks] (b) Show that the point $C(5,-2,-5)$ lies on $l$. [2 marks]",
+  "modelAnswer": "(a) $\\overrightarrow{AB}=\\begin{pmatrix}2\\\\-2\\\\-4\\end{pmatrix}$, so $\\mathbf r=\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}+\\lambda\\begin{pmatrix}2\\\\-2\\\\-4\\end{pmatrix}$. (b) With $\\lambda=2$: $(1+4,\\ 2-4,\\ 3-8)=(5,-2,-5)$.",
+  "markScheme": [
+   "M1: Finds the direction vector $\\overrightarrow{AB}$.",
+   "A1: $\\mathbf r=\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}+\\lambda\\begin{pmatrix}2\\\\-2\\\\-4\\end{pmatrix}$ (any equivalent form).",
+   "M1: Equates components to find a consistent value of $\\lambda$.",
+   "A1: $\\lambda=2$ in all three components, so $C$ lies on $l$."
+  ]
+ },
+ {
+  "id": "fm-16",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Stats1 2 Poisson and binomial distributions",
+  "marks": 4,
+  "question": "The number of faults per hour in a machine follows a Poisson distribution with mean $3.5$. Find (a) the probability of exactly $2$ faults in one hour [2 marks] and (b) the probability of at least one fault in one hour. [2 marks]",
+  "modelAnswer": "(a) $P(X=2)=\\frac{\\mathrm{e}^{-3.5}\\times3.5^2}{2!}=0.185$. (b) $P(X\\ge1)=1-P(X=0)=1-\\mathrm{e}^{-3.5}=0.970$.",
+  "markScheme": [
+   "M1: $\\frac{\\mathrm{e}^{-3.5}3.5^2}{2!}$.",
+   "A1: $0.185$.",
+   "M1: $1-P(X=0)$ or $1-\\mathrm{e}^{-3.5}$.",
+   "A1: $0.970$."
+  ]
+ },
+ {
+  "id": "fm-17",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats1 6 Chi-squared tests",
+  "marks": 5,
+  "question": "A die is rolled $120$ times. The results are: face 1: $15$, face 2: $25$, face 3: $22$, face 4: $18$, face 5: $20$, face 6: $20$. Test at the $5\\%$ significance level whether the die is fair. The critical value of $\\chi^2_5$ at $5\\%$ is $11.070$. [5 marks]",
+  "modelAnswer": "$H_0$: the die is fair. $H_1$: the die is not fair. Expected frequency $=20$ for each face. $\\chi^2=\\sum\\frac{(O-E)^2}{E}=\\frac{25+25+4+4+0+0}{20}=2.9$. Since $2.9<11.070$ there is insufficient evidence to reject $H_0$: no evidence that the die is unfair.",
+  "markScheme": [
+   "B1: $H_0$: the die is fair, $H_1$: the die is not fair.",
+   "B1: Expected frequency $20$ for each face.",
+   "M1: Uses $\\sum\\frac{(O-E)^2}{E}$.",
+   "A1: $\\chi^2=2.9$.",
+   "A1: $2.9<11.070$, so do not reject $H_0$; no evidence the die is biased (conclusion in context)."
+  ]
+ },
+ {
+  "id": "fm-18",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Mech1 3 Elastic strings and springs and elastic energy",
+  "marks": 5,
+  "question": "A particle of mass $0.5\\ \\mathrm{kg}$ hangs in equilibrium from a light elastic string of natural length $0.8\\ \\mathrm{m}$ and modulus of elasticity $20\\ \\mathrm{N}$. Use $g=9.8\\ \\mathrm{m\\,s^{-2}}$. Find (a) the extension of the string [3 marks] and (b) the elastic potential energy stored. [2 marks]",
+  "modelAnswer": "(a) $T=mg=4.9\\ \\mathrm{N}$ and $T=\\frac{\\lambda x}{l}$, so $x=\\frac{4.9\\times0.8}{20}=0.196\\ \\mathrm{m}$. (b) $\\mathrm{EPE}=\\frac{\\lambda x^2}{2l}=\\frac{20\\times0.196^2}{1.6}=0.480\\ \\mathrm{J}$.",
+  "markScheme": [
+   "B1: $T=mg=4.9\\ \\mathrm{N}$.",
+   "M1: Uses Hooke's law $T=\\frac{\\lambda x}{l}$.",
+   "A1: $x=0.196\\ \\mathrm{m}$.",
+   "M1: Uses $\\frac{\\lambda x^2}{2l}$.",
+   "A1: $0.480\\ \\mathrm{J}$."
+  ]
+ },
+ {
+  "id": "fm-19",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Mech1 4 Elastic collisions in one dimension",
+  "marks": 5,
+  "question": "A particle $A$ of mass $2\\ \\mathrm{kg}$ moving at $5\\ \\mathrm{m\\,s^{-1}}$ collides directly with a particle $B$ of mass $3\\ \\mathrm{kg}$ at rest. The coefficient of restitution is $0.4$. Find the speeds of $A$ and $B$ after the collision. [5 marks]",
+  "modelAnswer": "Conservation of momentum: $10=2v_A+3v_B$. Newton's experimental law: $v_B-v_A=0.4\\times5=2$. Substituting $v_B=v_A+2$: $10=5v_A+6$, so $v_A=0.8\\ \\mathrm{m\\,s^{-1}}$ and $v_B=2.8\\ \\mathrm{m\\,s^{-1}}$.",
+  "markScheme": [
+   "M1: Conservation of linear momentum.",
+   "A1: $2v_A+3v_B=10$.",
+   "M1: Newton's experimental law (restitution).",
+   "A1: $v_B-v_A=2$.",
+   "A1: $v_A=0.8\\ \\mathrm{m\\,s^{-1}}$ and $v_B=2.8\\ \\mathrm{m\\,s^{-1}}$."
+  ]
+ },
+ {
+  "id": "fm-20",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Dec1 1 Algorithms and graph theory",
+  "marks": 4,
+  "question": "Items of sizes $7,5,4,4,3,2,2,1$ are to be packed into bins of capacity $10$. (a) Use the first-fit decreasing algorithm to pack the items. [3 marks] (b) Explain why your solution uses the minimum possible number of bins. [1 mark]",
+  "modelAnswer": "(a) The list is already in decreasing order. Bin 1: $7,3$; Bin 2: $5,4,1$; Bin 3: $4,2,2$. (b) The total size is $28$, and $\\frac{28}{10}=2.8$, so at least $3$ bins are needed.",
+  "markScheme": [
+   "M1: Lists the items in decreasing order and applies first fit.",
+   "A1: Two bins correct, for example $\\{7,3\\}$ and $\\{5,4,1\\}$.",
+   "A1: Bin 3 is $\\{4,2,2\\}$.",
+   "B1: Total $28$, so lower bound $\\lceil2.8\\rceil=3$ bins, which equals the number used."
+  ]
+ },
+ {
+  "id": "fm-21",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Dec1 1 Algorithms and graph theory",
+  "marks": 2,
+  "question": "State the condition for a connected graph to have an Eulerian cycle. [2 marks]",
+  "modelAnswer": "Every vertex has even degree.",
+  "markScheme": [
+   "B1: Every vertex / node has **even** degree.",
+   "B1: The graph must be connected (traversing every arc exactly once and returning to the start)."
+  ]
+ },
+ {
+  "id": "fm-22",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 2.7 Loci in the Argand diagram",
+  "marks": 3,
+  "question": "Describe the locus of points in the Argand diagram satisfying $|z-2+\\mathrm{i}|=3$. [3 marks]",
+  "modelAnswer": "Writing $|z-(2-\\mathrm{i})|=3$, the locus is a circle with centre $(2,-1)$ and radius $3$.",
+  "markScheme": [
+   "M1: Rewrites as $|z-(2-\\mathrm{i})|=3$.",
+   "A1: Circle with centre $(2,-1)$.",
+   "A1: Radius $3$."
+  ]
+ },
+ {
+  "id": "fm-23",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 2.10 The nth roots of a complex number",
+  "marks": 4,
+  "question": "Solve $z^3=8$, giving the roots in the form $a+b\\mathrm{i}$ where $a$ and $b$ are exact real numbers. [4 marks]",
+  "modelAnswer": "$z=2\\left(\\cos\\frac{2k\\pi}{3}+\\mathrm{i}\\sin\\frac{2k\\pi}{3}\\right)$ for $k=0,1,2$. The roots are $2$, $-1+\\sqrt3\\,\\mathrm{i}$ and $-1-\\sqrt3\\,\\mathrm{i}$.",
+  "markScheme": [
+   "M1: Writes $8$ in polar form and takes the cube root of the modulus, $2$.",
+   "A1: Roots at angles $0$, $\\frac{2\\pi}{3}$ and $\\frac{4\\pi}{3}$ (or $-\\frac{2\\pi}{3}$).",
+   "A1: $z=2$.",
+   "A1: $z=-1\\pm\\sqrt3\\,\\mathrm{i}$."
+  ]
+ },
+ {
+  "id": "fm-24",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 3.7 Solving simultaneous equations with matrices",
+  "marks": 3,
+  "question": "Use the inverse of the matrix $\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$ to solve the simultaneous equations $2x+y=7$ and $5x+3y=18$. [3 marks]",
+  "modelAnswer": "$\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}\\begin{pmatrix}7\\\\18\\end{pmatrix}=\\begin{pmatrix}3\\\\1\\end{pmatrix}$, so $x=3$, $y=1$.",
+  "markScheme": [
+   "M1: Writes the equations as a matrix equation and multiplies by the inverse.",
+   "M1: Correct multiplication $\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}\\begin{pmatrix}7\\\\18\\end{pmatrix}$.",
+   "A1: $x=3$, $y=1$."
+  ]
+ },
+ {
+  "id": "fm-25",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 2.5 Modulus-argument form",
+  "marks": 3,
+  "question": "Given $z = 3 + 4i$, find $|z|$ and $\\arg z$, giving the argument in radians to 2 decimal places. [3 marks]",
+  "modelAnswer": "$|z| = \\sqrt{3^2 + 4^2} = 5$ and $\\arg z = \\tan^{-1}(4/3) = 0.93$.",
+  "markScheme": [
+   "$|z| = 5$ (1).",
+   "Use $\\arg z = \\tan^{-1}(4/3)$ (1).",
+   "$\\arg z = 0.93$ (1)."
+  ]
+ },
+ {
+  "id": "fm-27",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "FP2 3 Further matrix algebra",
+  "marks": 4,
+  "question": "Find the eigenvalues of $\\begin{pmatrix}4 & 1\\\\ 2 & 3\\end{pmatrix}$. [4 marks]",
+  "modelAnswer": "$\\det(A - \\lambda I) = (4 - \\lambda)(3 - \\lambda) - 2 = \\lambda^2 - 7\\lambda + 10 = 0$, so $\\lambda = 2$ or $\\lambda = 5$.",
+  "markScheme": [
+   "Form $\\det(A - \\lambda I) = 0$ (1).",
+   "$(4 - \\lambda)(3 - \\lambda) - 2 = 0$ (1).",
+   "$\\lambda^2 - 7\\lambda + 10 = 0$ (1).",
+   "$\\lambda = 2$ and $\\lambda = 5$ (1)."
+  ]
+ },
+ {
+  "id": "fm-28",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 1.1 Proof by induction",
+  "marks": 4,
+  "question": "Prove by induction that $\\sum_{r=1}^{n} r = \\tfrac{1}{2}n(n+1)$ for all positive integers $n$. [4 marks]",
+  "modelAnswer": "For $n = 1$ both sides equal $1$. Assume it is true for $n = k$. Then $\\sum_{r=1}^{k+1} r = \\tfrac{1}{2}k(k+1) + (k+1) = \\tfrac{1}{2}(k+1)(k+2)$, which is the formula with $n = k+1$. So it is true for all positive integers by induction.",
+  "markScheme": [
+   "**Base case**: $n = 1$ gives $1$ on both sides (1).",
+   "**Assume** true for $n = k$ (1).",
+   "Add the $(k+1)$th term and simplify to $\\tfrac{1}{2}(k+1)(k+2)$ (1).",
+   "**Conclusion**: true for $n = k+1$, so true for all positive integers $n$ by induction (1)."
+  ]
+ },
+ {
+  "id": "fm-29",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 5.2 Improper integrals",
+  "marks": 3,
+  "question": "Evaluate $\\int_0^{\\infty} e^{-2x}\\,dx$. [3 marks]",
+  "modelAnswer": "$\\int_0^{t} e^{-2x}dx = \\tfrac{1}{2}(1 - e^{-2t})$, which tends to $\\tfrac{1}{2}$ as $t \\to \\infty$.",
+  "markScheme": [
+   "Write as $\\lim_{t \\to \\infty}\\int_0^t e^{-2x}\\,dx$ (1).",
+   "Integrate: $\\left[-\\tfrac{1}{2}e^{-2x}\\right]_0^t$ (1).",
+   "Limit is $\\tfrac{1}{2}$ (1)."
+  ]
+ },
+ {
+  "id": "fm-31",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 6.3 The scalar product and angles",
+  "marks": 3,
+  "question": "Find the angle between the vectors $\\mathbf{a} = \\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}$ and $\\mathbf{b} = \\begin{pmatrix}2\\\\-1\\\\2\\end{pmatrix}$, to 1 decimal place. [3 marks]",
+  "modelAnswer": "$\\mathbf{a}\\cdot\\mathbf{b} = 4$ and $|\\mathbf{a}| = |\\mathbf{b}| = 3$, so $\\cos\\theta = 4/9$ and $\\theta = 63.6^\\circ$.",
+  "markScheme": [
+   "$\\mathbf{a}\\cdot\\mathbf{b} = 4$ and $|\\mathbf{a}| = |\\mathbf{b}| = 3$ (1).",
+   "$\\cos\\theta = \\dfrac{4}{9}$ (1).",
+   "$\\theta = 63.6^\\circ$ (1)."
+  ]
+ },
+ {
+  "id": "fm-32",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 2.8 De Moivre's theorem",
+  "marks": 4,
+  "question": "Use de Moivre's theorem to show that $\\cos 3\\theta = 4\\cos^3\\theta - 3\\cos\\theta$. [4 marks]",
+  "modelAnswer": "$(\\cos\\theta + i\\sin\\theta)^3$ has real part $\\cos^3\\theta - 3\\cos\\theta\\sin^2\\theta$. Replacing $\\sin^2\\theta$ by $1 - \\cos^2\\theta$ gives $4\\cos^3\\theta - 3\\cos\\theta$, and by de Moivre this real part is $\\cos 3\\theta$.",
+  "markScheme": [
+   "$\\cos 3\\theta + i\\sin 3\\theta = (\\cos\\theta + i\\sin\\theta)^3$ (1).",
+   "Expand the cube using the binomial theorem (1).",
+   "Equate real parts: $\\cos 3\\theta = \\cos^3\\theta - 3\\cos\\theta\\sin^2\\theta$ (1).",
+   "Use $\\sin^2\\theta = 1 - \\cos^2\\theta$ to reach $4\\cos^3\\theta - 3\\cos\\theta$ (1)."
+  ]
+ }
+]

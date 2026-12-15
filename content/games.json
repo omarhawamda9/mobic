@@ -1,0 +1,90 @@
+[
+ {
+  "id": "daily",
+  "title": "Daily Challenge",
+  "blurb": "Five questions, the same for everyone on your course today. Keep your streak going.",
+  "minutes": "2 min",
+  "mode": "Once a day",
+  "group": "Today",
+  "kind": "content",
+  "subjects": "all",
+  "status": "available"
+ },
+ {
+  "id": "blitz",
+  "title": "Speed Blitz",
+  "blurb": "Race the clock through quick-fire questions. Build streaks, beat your best score.",
+  "minutes": "3 to 5 min",
+  "mode": "Solo or head to head",
+  "group": "Quick play",
+  "kind": "builtin",
+  "subjects": "all",
+  "status": "available"
+ },
+ {
+  "id": "match",
+  "title": "Match",
+  "blurb": "Pair six key terms with their definitions as fast as you can. Beat your best time.",
+  "minutes": "1 min",
+  "mode": "Solo, against the clock",
+  "group": "Quick play",
+  "kind": "content",
+  "subjects": "all",
+  "status": "available"
+ },
+ {
+  "id": "gravity",
+  "title": "Gravity",
+  "blurb": "Definitions fall from the sky. Type the key term before each one lands.",
+  "minutes": "3 to 5 min",
+  "mode": "Solo, with lives",
+  "group": "Quick play",
+  "kind": "content",
+  "subjects": "all",
+  "status": "available"
+ },
+ {
+  "id": "hangman",
+  "title": "Key Term Hangman",
+  "blurb": "Read the definition and guess the term, letter by letter, before you run out of lives.",
+  "minutes": "3 to 5 min",
+  "mode": "Solo",
+  "group": "Quick play",
+  "kind": "content",
+  "subjects": "all",
+  "status": "available"
+ },
+ {
+  "id": "markscheme",
+  "title": "Mark Scheme Match",
+  "blurb": "Read an exam question and pick out the points that would earn the marks. Beware the decoys.",
+  "minutes": "5 min",
+  "mode": "Solo",
+  "group": "Exam skills",
+  "kind": "content",
+  "subjects": "all",
+  "status": "available"
+ },
+ {
+  "id": "order",
+  "title": "Order the Steps",
+  "blurb": "Put a process or method back in the right order, from protein synthesis to a titration.",
+  "minutes": "3 min",
+  "mode": "Solo",
+  "group": "Exam skills",
+  "kind": "content",
+  "subjects": "all",
+  "status": "available"
+ },
+ {
+  "id": "chess",
+  "title": "Revision Chess",
+  "blurb": "Play chess against the computer or a friend. Answer a question from your course to earn each move.",
+  "minutes": "10 to 20 min",
+  "mode": "Solo or with a friend",
+  "group": "Longer games",
+  "kind": "builtin",
+  "subjects": "all",
+  "status": "available"
+ }
+]
