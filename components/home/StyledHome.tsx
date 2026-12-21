@@ -100,8 +100,6 @@ export function WeekStrip({ week }: { week: number[] }) {
   );
 }
 
-const tint = (c: string, pct: number) => `color-mix(in srgb, ${c} ${pct}%, var(--m-canvas))`;
-
 export default function StyledHome({
   subject, name, greeting, courses, summaries, week, streak, papersDone, focus, lastChat, onAsk, onOpenChat, onOpenTopic, onPractise, onManageCourses, onGo, askSlot,
 }: {
@@ -132,7 +130,7 @@ export default function StyledHome({
   ];
 
   return (
-    <div className="m-dashboard grid min-w-0 grid-cols-1 items-start gap-5 lg:pt-2">
+    <div className="m-dashboard grid min-w-0 grid-cols-1 items-start gap-6 lg:pt-2">
       {/* The streak sits beside the greeting; on a phone it lives in the top bar instead. */}
       <header className="flex items-center justify-between gap-4">
         <Greeting greeting={greeting} name={name} />
@@ -141,7 +139,7 @@ export default function StyledHome({
 
       {/* One thing to do now */}
       {first ? (
-        <section aria-labelledby="today-h" className="min-w-0 border-b border-[color:var(--m-divider)] pb-6">
+        <section aria-labelledby="today-h" className="min-w-0 border-b border-[color:var(--m-divider)] pb-5">
           <p id="today-h" className="flex items-center gap-2 text-sm font-medium text-[color:var(--m-muted)]">
             {lead && focus && <span aria-hidden className="size-2.5 rounded-full" style={{ background: lead.colour }} />}
             {first.eyebrow}{lead && focus ? ` · ${lead.name}` : ""}
@@ -153,8 +151,7 @@ export default function StyledHome({
             {focus && (
               <button
                 onClick={() => lead && onPractise(lead.id)}
-                className="inline-flex min-h-11 items-center rounded-xl px-4 text-sm font-semibold text-[color:var(--m-heading)] hover:brightness-95"
-                style={{ background: tint(lead?.colour ?? "#6366F1", 13) }}
+                className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[color:var(--m-text)] hover:bg-[color:var(--m-surface)]"
               >
                 Practise this subject
               </button>
@@ -162,18 +159,18 @@ export default function StyledHome({
           </div>
         </section>
       ) : (
-        <button onClick={onAsk} aria-label="Ask a question" className="group flex w-full items-center justify-between gap-4 rounded-2xl border border-[color:var(--m-border)] bg-[color:var(--m-surface)] px-4 py-4 text-left transition-colors hover:border-[color:var(--m-field)]">
+        <button onClick={onAsk} aria-label="Ask a question" className="group flex w-full items-center justify-between gap-4 rounded-xl border border-[color:var(--m-divider)] bg-[color:var(--m-surface)] px-4 py-3.5 text-left transition-colors hover:border-[color:var(--m-field)]">
           <span>
             <span className="block text-base font-medium text-[color:var(--m-heading)]">Ask a question</span>
             <span className="mt-1 block text-sm text-[color:var(--m-muted)]">Explore a topic or get feedback on your answer.</span>
           </span>
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-white transition group-hover:brightness-110">
+          <span className="shrink-0 text-[color:var(--m-accent-text)] motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5">
             <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
           </span>
         </button>
       )}
 
-      <div className="m-home-side min-w-0 space-y-6">
+      <div className="m-home-side min-w-0 space-y-6 [@media(hover:hover)]:[&_li_button:not(:hover):not(:focus-visible)_svg]:invisible">
         {weeklyTotal > 0 && (
           <section className="flex flex-wrap items-center justify-between gap-3 border-b border-[color:var(--m-divider)] pb-5">
             <div>
@@ -187,7 +184,7 @@ export default function StyledHome({
       </div>
 
       <section aria-labelledby="subj-h" className="m-subjects min-w-0">
-        <div className="mb-2 flex items-baseline justify-between gap-3">
+        <div className="mb-1 flex items-baseline justify-between gap-3">
           <h2 id="subj-h" className="m-section-title">Your subjects</h2>
           <button onClick={onManageCourses} className="min-h-10 text-sm font-medium text-[color:var(--m-muted)] underline-offset-4 hover:underline">Add or change</button>
         </div>
@@ -199,7 +196,7 @@ export default function StyledHome({
             const go = () => (s?.next ? onOpenTopic(s.next.id, c.id) : onPractise(c.id));
             return (
               <li key={c.id}>
-                <button onClick={go} className="m-subject-row group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-xl px-1 py-3 text-left transition-colors hover:bg-[color:var(--m-surface)] sm:px-2">
+                <button onClick={go} className="m-subject-row group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-lg px-1 py-3.5 text-left transition-colors hover:bg-[color:var(--m-surface)] sm:px-2">
                   <span aria-hidden className="size-2 rounded-full" style={{ background: c.colour }} />
                   <span className="min-w-0">
                     <span className="block text-[15px] font-medium leading-tight text-[color:var(--m-heading)]">{c.name}</span>
@@ -209,8 +206,8 @@ export default function StyledHome({
                     <span className="block text-xl font-semibold leading-none tabular-nums text-[color:var(--m-heading)]">{big}</span>
                     <span className="mt-1 block text-[11px] text-[color:var(--m-muted)]">{s?.target ? `target ${s.target}` : s?.grade ? "estimate" : "from papers"}</span></>}
                   </span>
-                  <span className="m-subject-next col-span-3 min-w-0 text-sm font-normal text-[color:var(--m-muted)] group-hover:text-[color:var(--m-accent-text)]">{s?.next ? `Next: ${s.next.name}` : `Practise ${c.name}`}</span>
-                  <span aria-hidden className="m-subject-arrow hidden text-[color:var(--m-muted)] transition group-hover:translate-x-0.5">→</span>
+                  <span className="m-subject-next col-start-2 col-end-4 min-w-0 text-[13px] font-normal text-[color:var(--m-muted)] group-hover:text-[color:var(--m-accent-text)]">{s?.next ? `Next: ${s.next.name}` : `Practise ${c.name}`}</span>
+                  <span aria-hidden className="m-subject-arrow hidden text-[color:var(--m-muted)] [@media(hover:hover)]:invisible group-hover:!visible group-focus-visible:!visible">→</span>
                 </button>
               </li>
             );
@@ -222,12 +219,12 @@ export default function StyledHome({
         <ul className="flex flex-wrap gap-x-6">
           {quick.map((q) => (
             <li key={q.v}>
-              <button onClick={() => onGo(q.v)} className="min-h-12 text-sm font-semibold text-[color:var(--m-accent-text)] underline underline-offset-4 hover:no-underline">{q.label}</button>
+              <button onClick={() => onGo(q.v)} className="min-h-12 text-sm font-medium text-[color:var(--m-accent-text)] underline-offset-4 hover:underline">{q.label}</button>
             </li>
           ))}
         </ul>
       </section>
-      <footer className="col-span-full order-last flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[color:var(--m-divider)] py-4 text-xs text-[color:var(--m-muted)]">
+      <footer className="col-span-full order-last flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[color:var(--m-divider)] py-3 text-xs text-[color:var(--m-muted)] [&>button]:font-medium [&>button]:text-[color:var(--m-muted)] [&>button>svg:last-child]:hidden">
         <PhoneGuide />
         <p>© {new Date().getFullYear()} Mobic AI · Founded by Omar Hawamda</p>
       </footer>
