@@ -1,23 +1,11 @@
 import { useId } from "react";
 
 export function Trophy() {
-  const gold = useId();
-  const fill = `url(#${gold})`;
   return (
-    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48" fill={fill} stroke="#92400e" strokeWidth="1.3" strokeLinejoin="round">
-      <defs>
-        <linearGradient id={gold}>
-          <stop stopColor="#d97706"/><stop offset=".28" stopColor="#fff7ae"/>
-          <stop offset=".52" stopColor="#fcd34d"/><stop offset=".84" stopColor="#f59e0b"/><stop offset="1" stopColor="#b45309"/>
-        </linearGradient>
-      </defs>
-      <path d="M13 9H3Q3 24 18 24v-3Q7 20 7 12h6zm22 0h10Q45 24 30 24v-3q11-1 11-9h-6z"/>
-      <path d="M21 26q2 9-6 10v3h18v-3q-8-1-6-10z"/>
-      <path d="M11 6h26q-1 23-13 23T11 6Z"/>
-      <rect x="9" y="4" width="30" height="4" rx="2"/>
-      <path d="m24 11 2 4 4.5.6-3.3 3.2.8 4.4-4-2.1-4 2.1.8-4.4-3.3-3.2L22 15z" fill="#fffbda" stroke="#b45309" strokeWidth="1"/>
-      <rect x="12" y="37" width="24" height="8" rx="2" fill="#392524"/>
-      <rect x="17" y="39" width="14" height="4" rx="1" stroke="none"/>
+    <svg aria-hidden="true" className="game-glyph shrink-0" width="26" height="26" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 3h12v6a6 6 0 0 1-12 0V3Z" />
+      <path d="M6 5H2v1a6 6 0 0 0 5 6m11-7h4v1a6 6 0 0 1-5 6M12 15v3a3 3 0 0 1-3 3m3-3a3 3 0 0 0 3 3M7 21h10" />
     </svg>
   );
 }
