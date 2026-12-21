@@ -63,6 +63,6 @@ export function currentRoute() {
   return parseRoute(location.pathname, new URLSearchParams(location.search));
 }
 export function shareOrigin() {
-  return location.hostname === "mobicai.vercel.app" || location.hostname === "www.mobicai.com"
-    ? "https://mobicai.com" : location.origin;
+  return location.hostname === "mobicai.vercel.app" || location.hostname === "mobicai.com"
+    ? "https://www.mobicai.com" : location.origin;
 }

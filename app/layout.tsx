@@ -10,7 +10,7 @@ const atkinson = Atkinson_Hyperlegible({ subsets: ["latin"], variable: "--font-a
 const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend", preload: false });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://mobicai.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.mobicai.com"),
   title: {
     default: "Mobic AI — UK A-Level AI Tutor & Past Paper Generator",
     template: "%s | Mobic AI",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     "A-Level Economics revision",
     "A-Level Further Mathematics",
   ],
-  authors: [{ name: "Omar Hawamda", url: "https://mobicai.com" }],
+  authors: [{ name: "Omar Hawamda", url: "https://www.mobicai.com" }],
   creator: "Omar Hawamda",
   publisher: "Mobic AI",
   robots: {
@@ -123,7 +123,7 @@ export default function RootLayout({
                   jobTitle: "Founder of Mobic AI",
                   description:
                     "Founder of Mobic AI and UK A-Level student studying Biology, Chemistry, and Mathematics.",
-                  url: "https://mobicai.com",
+                  url: "https://www.mobicai.com",
                   sameAs: [
                     "https://linkedin.com[YOUR-LINKEDIN-HANDLE]",
                     "https://github.com",
@@ -132,7 +132,7 @@ export default function RootLayout({
                 {
                   "@type": "WebApplication",
                   name: "Mobic AI",
-                  url: "https://mobicai.com",
+                  url: "https://www.mobicai.com",
                   applicationCategory: "EducationalApplication",
                   founder: {
                     "@type": "Person",

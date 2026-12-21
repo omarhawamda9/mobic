@@ -1,4 +1,5 @@
 "use client";
+import PhoneGuide from "./PhoneGuide";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Subject } from "@/types/mobic";
 import type { CourseSummary } from "./useSummaries";
@@ -226,6 +227,10 @@ export default function StyledHome({
           ))}
         </ul>
       </section>
+      <footer className="col-span-full order-last flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[color:var(--m-divider)] py-4 text-xs text-[color:var(--m-muted)]">
+        <PhoneGuide />
+        <p>© {new Date().getFullYear()} Mobic AI · Founded by Omar Hawamda</p>
+      </footer>
     </div>
   );
 }

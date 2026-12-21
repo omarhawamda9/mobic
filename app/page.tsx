@@ -3485,9 +3485,9 @@ function StudyApp() {
               )}
 
               {(imgs.length > 0 || pending > 0) ? (
-                <p className="text-xs text-[color:var(--m-muted)]">Cover names and candidate numbers. Google Gemini receives these photos when you send. Mobic removes them from the chat after a reply.</p>
+                <p className="text-xs text-[color:var(--m-muted)]">Cover names and candidate numbers before sending. Artificial intelligence receives your photos, text and recent messages. Mobic removes the photos from the chat after replying.</p>
               ) : !msgs.length && (
-                <p className="text-xs text-[color:var(--m-muted)]">Google Gemini receives your question and recent chat. Chat text stays in this browser until you delete it.</p>
+                <p className="text-xs text-[color:var(--m-muted)]">Artificial intelligence receives your text and recent messages to generate a reply. Your chat history is saved in this browser until you delete it.</p>
               )}
               {(imgs.length > 0 || pending > 0) && (
                 <div className="m-attachments flex items-center gap-2 overflow-x-auto p-1.5">
