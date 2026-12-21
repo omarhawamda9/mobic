@@ -692,82 +692,83 @@ function Lobby({
 }) {
   return (
     <div className="blitz-lobby mx-auto flex w-full max-w-3xl flex-col gap-4 py-4">
-      <section>
-        <h2 className={MENU_HEADING}>
-          1. Subject
-        </h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 md:grid-cols-4">
-          {SCENES.map((subj, index) => {
-            const meta = SCENE_META[subj];
-            const best = records[subj][mode];
-            const active = subj === selectedSubject;
-            const count = bankCountFor(subj);
-            const total = count > 0 ? count : questionsFor(subj).length;
-            return (
-              <div key={subj} style={{ "--order": index } as CSSProperties} className="flex min-w-0">
-                <button
-                  type="button"
-                  aria-pressed={active}
-                  onMouseDown={keepFocus}
-                  onClick={() => setSelectedSubject(subj)}
-                  style={active ? SELECTED_STYLE : undefined}
-                  className={`${MENU_CARD} flex flex-col items-center gap-1 p-3.5 text-center max-[420px]:px-1 ${
-                    active ? "" : "border-[color:var(--m-border)] hover:border-[color:var(--m-field)]"
-                  }`}
-                >
-                  <PixelSprite rows={meta.icon} palette={meta.palette} className="h-9 w-9" />
-                  <span className="text-sm font-semibold sm:text-base">
-                    {meta.label}
-                  </span>
-                  <span className="hidden font-sans text-xs font-medium text-[color:var(--m-muted)] sm:block">{meta.blurb}</span>
-                  <span className="text-xs text-[color:var(--m-muted)]">
-                    {total} {count > 0 ? "question" : "starter question"}
-                    {total === 1 ? "" : "s"}
-                  </span>
-                  {(best.score > 0 || best.streak > 0) && (
-                    <span className="pt-1 text-xs tabular-nums text-[color:var(--m-muted)]">
-                      Best {best.score} · Streak {best.streak}
+      <BlitzBoard scene={selectedSubject} mode={mode} label={SCENE_META[selectedSubject].label}>
+        <section>
+          <h2 className={MENU_HEADING}>
+            1. Subject
+          </h2>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 md:grid-cols-4">
+            {SCENES.map((subj, index) => {
+              const meta = SCENE_META[subj];
+              const best = records[subj][mode];
+              const active = subj === selectedSubject;
+              const count = bankCountFor(subj);
+              const total = count > 0 ? count : questionsFor(subj).length;
+              return (
+                <div key={subj} style={{ "--order": index } as CSSProperties} className="flex min-w-0">
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onMouseDown={keepFocus}
+                    onClick={() => setSelectedSubject(subj)}
+                    style={active ? SELECTED_STYLE : undefined}
+                    className={`${MENU_CARD} flex flex-col items-center gap-1 p-3.5 text-center max-[420px]:px-1 ${
+                      active ? "" : "border-[color:var(--m-border)] hover:border-[color:var(--m-field)]"
+                    }`}
+                  >
+                    <PixelSprite rows={meta.icon} palette={meta.palette} className="h-9 w-9" />
+                    <span className="text-sm font-semibold sm:text-base">
+                      {meta.label}
                     </span>
-                  )}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+                    <span className="hidden font-sans text-xs font-medium text-[color:var(--m-muted)] sm:block">{meta.blurb}</span>
+                    <span className="text-xs text-[color:var(--m-muted)]">
+                      {total} {count > 0 ? "question" : "starter question"}
+                      {total === 1 ? "" : "s"}
+                    </span>
+                    {(best.score > 0 || best.streak > 0) && (
+                      <span className="pt-1 text-xs tabular-nums text-[color:var(--m-muted)]">
+                        Best {best.score} · Streak {best.streak}
+                      </span>
+                    )}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
-      <section>
-        <h2 className={MENU_HEADING}>
-          2. Mode · tap to start
-        </h2>
-        <div className="grid grid-cols-2 gap-3">
-          {MODES.map((key) => {
-            const active = key === mode;
-            return (
-              <div key={key} className="flex min-w-0">
-                <button
-                  type="button"
-                  aria-pressed={active}
-                  onMouseDown={keepFocus}
-                  onClick={() => onMode(key)}
-                  style={active ? SELECTED_STYLE : undefined}
-                  className={`${MENU_CARD} flex flex-col items-start justify-start gap-1 p-4 text-left ${
-                    active ? "" : "border-[color:var(--m-border)] hover:border-[color:var(--m-field)]"
-                  }`}
-                >
-                  <span className="text-sm font-semibold sm:text-base">
-                    {MODE_META[key].label}
-                  </span>
-                  <span className="font-sans text-[11px] font-medium text-[color:var(--m-muted)] sm:text-xs">
-                    {MODE_META[key].rule}
-                  </span>
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-      <BlitzBoard scene={selectedSubject} mode={mode} label={SCENE_META[selectedSubject].label} />
+        <section>
+          <h2 className={MENU_HEADING}>
+            2. Mode · tap to start
+          </h2>
+          <div className="grid grid-cols-2 gap-3">
+            {MODES.map((key) => {
+              const active = key === mode;
+              return (
+                <div key={key} className="flex min-w-0">
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onMouseDown={keepFocus}
+                    onClick={() => onMode(key)}
+                    style={active ? SELECTED_STYLE : undefined}
+                    className={`${MENU_CARD} flex flex-col items-start justify-start gap-1 p-4 text-left ${
+                      active ? "" : "border-[color:var(--m-border)] hover:border-[color:var(--m-field)]"
+                    }`}
+                  >
+                    <span className="text-sm font-semibold sm:text-base">
+                      {MODE_META[key].label}
+                    </span>
+                    <span className="font-sans text-[11px] font-medium text-[color:var(--m-muted)] sm:text-xs">
+                      {MODE_META[key].rule}
+                    </span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </BlitzBoard>
     </div>
   );
 }
@@ -1153,7 +1154,7 @@ export default function BlitzGame({ onAskAI, onClose, initialSubject }: BlitzGam
     setRecords(updated);
     writeStorage(RECORDS_KEY, JSON.stringify(updated));
     setSummary({
-      submission: run.score > 0 ? submitRun(run.scene, run.mode, run.attempts, run.score, run.maxStreak) : undefined,
+      submission: run.attempts.length > 0 ? submitRun(run.scene, run.mode, run.attempts, run.score, run.maxStreak) : undefined,
       scene: run.scene,
       mode: run.mode,
       score: run.score,

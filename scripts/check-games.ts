@@ -47,6 +47,29 @@ test("shared boards preserve the best run and isolate players, subjects and mode
   assert.equal((await blitz(post({ action:"submit", key, name:"Ada", scene:"biology", mode:"sprint", attempts:[attempt,attempt] }))).status,400);
 });
 
+test("joining before play keeps unplayed boards separate from a zero score", async () => {
+  const key = randomUUID();
+  const player = { key, name: "Sam", scene: "physics", mode: "sprint" };
+  const request = async (action: string, extra = {}) => {
+    const response = await blitz(post({ ...player, action, ...extra }));
+    assert.equal(response.status, 200);
+    return (await response.json()).rows;
+  };
+  const [entry] = await request("join");
+  assert.equal(entry.score, null);
+  assert.equal(entry.mine, 1);
+  assert.equal((await request("join")).length, 1);
+  const q = questionsFor("physics")[0];
+  const wrong = (q.correctIndex + 1) % q.options.length;
+  assert.equal((await request("submit", { attempts: [[q.id, wrong, 1]] }))[0].score, 0);
+  assert.equal((await request("list", { mode: "sudden" }))[0].score, null);
+  assert.equal((await request("list", { scene: "chemistry" }))[0].score, null);
+  await request("submit", { attempts: [[q.id, q.correctIndex, 1]] });
+  assert.equal((await request("join"))[0].score, 100);
+  await request("remove");
+  assert.deepEqual(await request("list", { scene: "chemistry" }), []);
+});
+
 test("two private seats, atomic turns, resignation and mutually agreed rematch", async () => {
   const white = randomUUID(), black = randomUUID();
   const {room} = await (await chess(post({ action:"create", key:white }))).json();

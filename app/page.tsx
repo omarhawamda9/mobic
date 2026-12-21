@@ -2828,7 +2828,7 @@ function StudyApp() {
     navigate(pageUrl(v, target, selectedYear, { chat: v === "chat" ? activeRef.current : null, ...extra }));
     setNav(false);
     if (nav) requestAnimationFrame(() => document.getElementById("main")?.focus({ preventScroll: true }));
-    if (v === "home" || v === "exam" || v === "practice" || v === "progress" || v === "notes" || v === "topic" || v === "games" || isContentGame(v) || v === "blitz" || v === "chess" || v === "flashcards" || v === "practicals")
+    if (v === "home" || v === "exam" || v === "practice" || v === "progress" || v === "notes" || v === "topic" || v === "games" || v === "leaderboard" || isContentGame(v) || v === "blitz" || v === "chess" || v === "flashcards" || v === "practicals")
       scrollRef.current?.scrollTo({ top: 0 });
   };
 
@@ -3220,11 +3220,8 @@ function StudyApp() {
         <NavItem href={pageUrl("exam",subject,year)} active={view === "exam"} onClick={() => goView("exam")} icon={<PaperIcon size={19} />}>
           Papers
         </NavItem>
-        <NavItem href={pageUrl("games",subject,year)} active={view === "games" || view === "blitz" || view === "chess" || isContentGame(view)} onClick={() => goView("games")} icon={<GamesIcon size={19} />}>
+        <NavItem href={pageUrl("games",subject,year)} active={view === "leaderboard" || view === "games" || view === "blitz" || view === "chess" || isContentGame(view)} onClick={() => goView("games")} icon={<GamesIcon size={19} />}>
           Games
-        </NavItem>
-        <NavItem href={pageUrl("leaderboard",subject,year)} active={view === "leaderboard"} onClick={() => goView("leaderboard")} icon={<span aria-hidden>♛</span>}>
-          Leaderboard
         </NavItem>
         <NavItem href={pageUrl("practicals",subject,year)} active={view === "practicals"} onClick={() => goView("practicals")} icon={<FlaskIcon size={19} />}>
           Required practicals

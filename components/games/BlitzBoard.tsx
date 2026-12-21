@@ -1,5 +1,6 @@
 "use client";
 
+import { Rank, Trophy } from "./Awards";
 import { usePathname, useSearchParams } from "next/navigation";
 import { navigate, updateQuery } from "@/lib/routes";
 import { subjectFromScene } from "@/lib/subjects";
@@ -7,11 +8,11 @@ import { useEffect, useState } from "react";
 import { validName, type Attempt, type Mode, type SceneKey } from "@/lib/blitz";
 
 type Player = { name: string; key: string };
-type Row = { name: string; place: number; score: number; streak: number; mine: number };
+type Row = { name: string; place: number; score: number | null; streak: number; mine: number };
 const STORAGE = "mobic.blitz.player";
 
 const LOCAL = "mobic.blitz.device";
-type LocalScore = Pick<Row, "name" | "score" | "streak"> & { scene: SceneKey; mode: Mode };
+type LocalScore = { name: string; score: number; streak: number } & { scene: SceneKey; mode: Mode };
 
 function localScores(): LocalScore[] {
   try {
@@ -71,8 +72,8 @@ export function submitRun(scene: SceneKey, mode: Mode, attempts: Attempt[], scor
   return boardRequest({ action: "submit", ...player, scene, mode, attempts }).catch(() => null);
 }
 
-export default function BlitzBoard({ scene, mode, label, result, submission }: {
-  scene: SceneKey; mode: Mode; label: string; result?: boolean; submission?: ReturnType<typeof submitRun>;
+export default function BlitzBoard({ scene, mode, label, result, submission, children }: {
+  scene: SceneKey; mode: Mode; label: string; children?: React.ReactNode; result?: boolean; submission?: ReturnType<typeof submitRun>;
 }) {
   const [player, setPlayer] = useState<Player | null>(readPlayer);
   const [name, setName] = useState("");
@@ -87,6 +88,7 @@ export default function BlitzBoard({ scene, mode, label, result, submission }: {
   const setDevice = (on:boolean) => page ? updateQuery({board:on ? "device" : null}) : setLocalTab(on);
   const local = device || shared === null;
   const rows = local ? localBoard(scene,filter) : shared;
+  const myEntry = shared?.find(row => row.mine);
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
   const [confirm, setConfirm] = useState(false);
@@ -99,13 +101,26 @@ export default function BlitzBoard({ scene, mode, label, result, submission }: {
     return () => { live = false; };
   }, [scene, filter, mode, player, submission, retry]);
 
-  const join = () => {
+  const [joining, setJoining] = useState(false);
+  const join = async () => {
+    if (joining) return;
+    setError("");
+    const pending = STORAGE + ".pending";
+    let p: Player;
     try {
-      const p = { name: name.trim(), key: crypto.randomUUID() };
+      // Reuse the key if the server committed a join but its response was lost.
+      p = player ?? { name: name.trim(), key: localStorage.getItem(pending) || crypto.randomUUID() };
+      localStorage.setItem(pending, p.key);
+    } catch { setError("Enable site storage to join the leaderboard."); return; }
+    setJoining(true);
+    try {
+      await boardRequest({ action: "join", ...p, scene, mode: filter });
       localStorage.setItem(STORAGE, JSON.stringify(p));
-      setPlayer(p);
-      setError("");
-    } catch { setError("Enable site storage to join the leaderboard."); }
+      localStorage.removeItem(pending);
+      setPlayer({ ...p });
+    } catch {
+      setError("We couldn’t confirm your entry. Please try again.");
+    } finally { setJoining(false); }
   };
   const remove = async () => {
     if (!confirm) { setConfirm(true); return; }
@@ -119,58 +134,74 @@ export default function BlitzBoard({ scene, mode, label, result, submission }: {
   };
 
   return (
-    <section className="rounded-xl border border-[color:var(--m-border)] bg-[color:var(--m-surface)] p-4 shadow-md">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 className="text-lg font-bold">{page ? "All-time scores" :
-            <button className="min-h-11 hover:underline" onClick={() => navigate("/leaderboard?subject=" + subjectFromScene(scene) + "&mode=" + filter)}>All-time leaderboard ↗</button>}</h2>
-          <p className="text-sm text-[color:var(--m-muted)]">{label} · {local ? "This device" : "Public"} · Top 10</p>
-        </div>
-        <div className="flex rounded-xl bg-[color:var(--m-canvas)] p-1">
-          {(["sprint", "sudden"] as const).map(m => (
-            <button key={m} aria-pressed={m === filter} onClick={() => setFilter(m)}
-              className="min-h-11 rounded-lg px-3 text-sm font-semibold aria-pressed:bg-primary aria-pressed:text-white">
-              {m === "sprint" ? "Sprint" : "Sudden Death"}
-            </button>
-          ))}
-        </div>
-      </div>
-      {shared === null ? (
-        <p className="text-xs text-[color:var(--m-muted)]">Shared scores unavailable. Showing local bests. <button className="min-h-11 underline" onClick={() => setRetry(r => r+1)}>Refresh</button></p>
-      ) : <button className="min-h-11 text-sm underline" onClick={() => setDevice(!device)}>{device ? "View public scores" : "View scores on this device"}</button>}
-      <div aria-live="polite" className="my-3 text-sm">
-        {rows === undefined ? "Loading scores…" : rows.length === 0 ? <p>No scores yet. Be the first to finish a round.</p> : (
-          <table className="w-full text-right tabular-nums">
-            <thead className="text-xs text-[color:var(--m-muted)]"><tr><th className="text-left">Rank</th><th className="text-left">Player</th><th>Streak</th><th>Score</th></tr></thead>
-            <tbody>{rows.map(r => (
-              <tr key={r.place} className={r.mine ? "bg-[color:var(--m-track)]" : ""}>
-                <td className="py-2 text-left">#{r.place}</td>
-                <th scope="row" className="break-all px-1 text-left">{r.name}{!!r.mine && " (you)"}</th>
-                <td>{r.streak}</td><td className="pl-2 font-bold">{r.score.toLocaleString()}</td>
-              </tr>
-            ))}</tbody>
-          </table>
-        )}
-      </div>
-      {local && <p className="text-xs text-[color:var(--m-muted)]">Local scores use your Mobic name. Reset local bests in the Blitz menu to clear them.</p>}
+    <>
       {!result && !device && (player ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[color:var(--m-border)] pt-2 text-sm">
-          <span>Playing as <strong>{player.name}</strong></span>
-          <button className="min-h-11 underline" onClick={remove}>{confirm ? "Delete all my shared scores?" : "Leave leaderboard"}</button>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--m-border)] pb-2 text-sm">
+          <span aria-live="polite">
+            Playing as <strong>{player.name}</strong>
+            {myEntry?.score === null && <span className="block text-xs text-[color:var(--m-muted)]">{label} · {filter === "sprint" ? "Sprint" : "Sudden Death"} · 0 points · No rounds yet</span>}
+          </span>
+          {shared && !myEntry && !confirm && (
+            <button className="btn-chunk" disabled={joining} onClick={join}>{joining ? "Joining…" : "Join leaderboard"}</button>
+          )}
+          <button className="min-h-11 underline" disabled={joining} onClick={remove}>{confirm ? "Delete all my shared scores?" : "Leave leaderboard"}</button>
           {confirm && <button className="min-h-11" onClick={() => setConfirm(false)}>Cancel</button>}
         </div>
-      ) : shared === null ? null : (
-        <form onSubmit={e => { e.preventDefault(); if (validName(name.trim())) join(); }}>
-          <p className="text-xs leading-relaxed text-[color:var(--m-muted)]">Join to publish your nickname, best score and streak in each mode and subject. Answers and timings verify scores. Leave from this browser to delete your entries.</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <input aria-label="Leaderboard nickname" placeholder="Nickname" maxLength={20} autoComplete="off" value={name}
-              onChange={e => setName(e.target.value)} className="min-h-11 min-w-0 flex-1 rounded-lg bg-[color:var(--m-canvas)] px-3" />
-            <button type="submit" disabled={!validName(name.trim())} className="btn-chunk disabled:opacity-50">Join leaderboard</button>
+      ) : (
+        <form className="rounded-xl border border-[color:var(--m-border)] bg-[color:var(--m-surface)] p-4 shadow-sm" onSubmit={e => { e.preventDefault(); if (validName(name.trim())) join(); }}>
+          <div className="flex items-center gap-3">
+            <Trophy />
+            <div>
+              <h2 className="text-lg font-bold">Join the Blitz leaderboard</h2>
+              <p className="text-sm text-[color:var(--m-muted)]">Start at 0. Your first round earns you a rank.</p>
+            </div>
           </div>
+          <div className="my-3 flex flex-col gap-2 sm:flex-row">
+            <input aria-label="Leaderboard nickname" disabled={joining} placeholder="Public nickname" required minLength={2} maxLength={20} autoComplete="off" value={name}
+              onChange={e => setName(e.target.value)} className="min-h-11 min-w-0 flex-1 rounded-lg bg-[color:var(--m-canvas)] px-3" />
+            <button type="submit" disabled={joining} className="btn-chunk disabled:opacity-50">{joining ? "Joining…" : "Join leaderboard"}</button>
+          </div>
+          <p className="text-xs leading-relaxed text-[color:var(--m-muted)]">Join all subjects and modes with one public nickname. Your best score and streak appear on each board. We check answers and timings to verify scores. Leave from this browser to remove your entries.</p>
           {name && !validName(name.trim()) && <p className="mt-1 text-xs">Use 2–20 letters, numbers, spaces, hyphens or underscores. Start with a letter or number.</p>}
         </form>
       ))}
       {error && <p role="alert">{error}</p>}
-    </section>
+      {children}
+      <section className="rounded-xl border border-[color:var(--m-border)] bg-[color:var(--m-surface)] p-4 shadow-md">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold">{page ? "All-time scores" :
+              <button className="min-h-11 hover:underline" onClick={() => navigate("/leaderboard?subject=" + subjectFromScene(scene) + "&mode=" + filter)}>All-time leaderboard ↗</button>}</h2>
+            <p className="text-sm text-[color:var(--m-muted)]">{label} · {local ? "This device" : "Public"} · Top 10</p>
+          </div>
+          <div className="flex rounded-xl bg-[color:var(--m-canvas)] p-1">
+            {(["sprint", "sudden"] as const).map(m => (
+              <button key={m} aria-pressed={m === filter} onClick={() => setFilter(m)}
+                className="min-h-11 rounded-lg px-3 text-sm font-semibold aria-pressed:bg-primary aria-pressed:text-white">
+                {m === "sprint" ? "Sprint" : "Sudden Death"}
+              </button>
+            ))}
+          </div>
+        </div>
+        {shared === null ? (
+          <p className="text-xs text-[color:var(--m-muted)]">Shared scores unavailable. Showing local bests. <button className="min-h-11 underline" onClick={() => setRetry(r => r+1)}>Refresh</button></p>
+        ) : <button className="min-h-11 text-sm underline" onClick={() => setDevice(!device)}>{device ? "View public scores" : "View scores on this device"}</button>}
+        <div aria-live="polite" className="my-3 text-sm">
+          {rows === undefined ? "Loading scores…" : rows.length === 0 ? <p>No scores yet. Be the first to finish a round.</p> : (
+            <table className="w-full text-right tabular-nums">
+              <thead className="text-xs text-[color:var(--m-muted)]"><tr><th className="text-left">Rank</th><th className="text-left">Player</th><th>Streak</th><th>Score</th></tr></thead>
+              <tbody>{rows.map(r => (
+                <tr key={r.place} className={r.mine ? "bg-[color:var(--m-track)]" : ""}>
+                  <td className="py-2 text-left">{r.score === null ? "—" : <Rank place={r.place} />}</td>
+                  <th scope="row" className="break-all px-1 text-left">{r.name}{!!r.mine && " (you)"}{r.score === null && <span className="block break-normal text-xs font-normal text-[color:var(--m-muted)]">No rounds yet</span>}</th>
+                  <td>{r.score === null ? "—" : r.streak}</td><td className="pl-2 font-bold">{(r.score ?? 0).toLocaleString()}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          )}
+        </div>
+        {local && <p className="text-xs text-[color:var(--m-muted)]">Local scores use your Mobic name. Reset local bests in the Blitz menu to clear them.</p>}
+      </section>
+    </>
   );
 }

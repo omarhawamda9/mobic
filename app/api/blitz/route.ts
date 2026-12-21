@@ -18,7 +18,17 @@ export async function POST(req: Request) {
     }
     if (!SCENES.includes(scene) || !MODES.includes(mode)) return gameReply({}, 400);
     const db = await gameDB();
-    if (action === "submit") {
+    if (action === "join") {
+      if (!validName(name)) return gameReply({}, 400);
+      // Membership spans all boards. NULL distinguishes an unplayed round from a real zero.
+      const entries = SCENES.flatMap(subject => MODES.map(kind => [player, subject, kind, name]));
+      await db.execute({
+        sql: `INSERT INTO blitz(player,scene,mode,name,score,streak)
+              VALUES ${entries.map(() => "(?,?,?,?,NULL,0)").join(",")}
+              ON CONFLICT(player,scene,mode) DO NOTHING`,
+        args: entries.flat(),
+      });
+    } else if (action === "submit") {
       if (!validName(name) || !Array.isArray(attempts) || attempts.length > 5000) return gameReply({}, 400);
       const run = scoreRun(scene, mode, attempts);
       if (!run) return gameReply({}, 400);
@@ -26,7 +36,7 @@ export async function POST(req: Request) {
         sql: `INSERT INTO blitz(player,scene,mode,name,score,streak) VALUES(?,?,?,?,?,?)
               ON CONFLICT(player,scene,mode) DO UPDATE SET
                 name=excluded.name, score=excluded.score, streak=excluded.streak
-              WHERE excluded.score > blitz.score`,
+              WHERE blitz.score IS NULL OR excluded.score > blitz.score`,
         args: [player, scene, mode, name, run.score, run.streak],
       });
     } else if (action !== "list") return gameReply({}, 400);

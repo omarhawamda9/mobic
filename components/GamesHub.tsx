@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { GAMES, GAME_GROUPS, gameSupports, type GameInfo } from "@/lib/games";
 import { dailyStreak, getBest, getDaily } from "@/lib/gameStats";
 import { getSubject } from "@/lib/subjects";
+import { Trophy } from "./games/Awards";
 import { GameArt, GameGlyph, gameStyle } from "./games/GameArt";
 import type { Subject } from "@/types/mobic";
 
@@ -42,9 +43,17 @@ export default function GamesHub({
   const rule = "border-[color:var(--m-border)]";
   return (
     <div className="m-page m-games game-stage relative" style={gameStyle(subject)}>
-      <header>
-        <h1 className="m-title">Games</h1>
-        <p className="mt-1 text-[15px] text-[color:var(--m-muted)]">Revise by playing. Every game uses questions from {info.name}.</p>
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="m-title">Games</h1>
+          <p className="mt-1 text-[15px] text-[color:var(--m-muted)]">Revise by playing. Every game uses questions from {info.name}.</p>
+        </div>
+        <button onClick={() => onPlay("leaderboard", subject)}
+          className="inline-flex min-h-14 items-center gap-3 rounded-xl border border-amber-400 bg-gradient-to-br from-amber-50 to-amber-200 px-4 py-2 text-left text-amber-950 shadow-sm transition hover:brightness-95">
+          <Trophy />
+          <span className="font-bold">Blitz leaderboard<span className="block text-xs font-medium">{info.name}</span></span>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2"><path d="m7 4 5 5-5 5"/></svg>
+        </button>
       </header>
 
       {GAME_GROUPS.map((group, gi) => (

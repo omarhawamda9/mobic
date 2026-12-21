@@ -242,5 +242,5 @@ export function scoreRun(scene: SceneKey, mode: Mode, attempts: Attempt[]) {
     }
     if (mode === "sprint") time = Math.min(SPRINT_SECONDS, time - seconds + (hit ? 2 : -3));
   }
-  return score > 0 && (mode === "sprint" || !lives) ? { score, streak: best } : null;
+  return attempts.length > 0 && (mode === "sprint" || !lives) ? { score, streak: best } : null;
 }
