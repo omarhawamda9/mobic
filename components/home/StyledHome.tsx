@@ -123,7 +123,7 @@ export default function StyledHome({
     ? { title: focus.name, body: focus.why, cta: "See steps", run: () => onOpenTopic(focus.id) }
     : lastChat
       ? { title: lastChat.title, body: "", cta: "Continue chat", run: onOpenChat }
-      : { title: lead?.name ?? "Practice", body: "", cta: "Start practising", run: () => onPractise(subject) };
+      : { title: null, body: "", cta: lead ? `Start practicing ${lead.name}` : "Start practicing", run: () => onPractise(subject) };
 
   return (
     <div className="m-dashboard grid min-w-0 grid-cols-1 items-start gap-6 lg:pt-2">
@@ -132,14 +132,18 @@ export default function StyledHome({
       </header>
 
       {/* One thing to do now */}
-      <section aria-labelledby="today-h" className="min-w-0 border-b border-[color:var(--m-divider)] pb-5">
-        <p id="today-h" className="flex items-center gap-2 text-sm font-medium text-[color:var(--m-muted)]">
-          {lead && focus && <span aria-hidden className="size-2.5 rounded-full" style={{ background: lead.colour }} />}
-          {focus ? "Today" : lastChat ? "Pick up where you left off" : "Get started"}{lead && focus ? ` · ${lead.name}` : ""}
-        </p>
-        <p className="mt-2 max-w-2xl [overflow-wrap:anywhere] text-xl font-semibold leading-snug text-[color:var(--m-heading)] sm:text-xl">{first.title}</p>
-        {first.body && <p className="mt-1 max-w-xl text-sm text-[color:var(--m-text)]">{first.body}</p>}
-        <button onClick={first.run} className="btn-chunk mt-4 !px-4 !py-2 !text-sm">{first.cta}</button>
+      <section aria-labelledby={first.title !== null ? "today-h" : undefined} aria-label={first.title === null ? "Practice" : undefined} className="min-w-0 border-b border-[color:var(--m-divider)] pb-5">
+        {first.title !== null && (
+          <>
+            <p id="today-h" className="flex items-center gap-2 text-sm font-medium text-[color:var(--m-muted)]">
+              {lead && focus && <span aria-hidden className="size-2.5 rounded-full" style={{ background: lead.colour }} />}
+              {focus ? "Today" : "Pick up where you left off"}{lead && focus ? ` · ${lead.name}` : ""}
+            </p>
+            <p className="mt-2 max-w-2xl [overflow-wrap:anywhere] text-xl font-semibold leading-snug text-[color:var(--m-heading)] sm:text-xl">{first.title}</p>
+            {first.body && <p className="mt-1 max-w-xl text-sm text-[color:var(--m-text)]">{first.body}</p>}
+          </>
+        )}
+        <button onClick={first.run} className={`btn-chunk max-w-full !whitespace-normal !px-4 !py-2 !text-sm ${first.title !== null ? "mt-4" : "!mt-0"}`}>{first.cta}</button>
       </section>
 
       <div className="min-w-0">
