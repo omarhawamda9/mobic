@@ -1,3 +1,4 @@
+import StudyMusic from "@/components/StudyMusic";
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Instrument_Sans, Lexend } from "next/font/google";
 import PwaRegister from "@/components/PwaRegister";
@@ -146,6 +147,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <StudyMusic />
       </body>
     </html>
   );

@@ -1,0 +1,62 @@
+.study-ui {
+  --paper: #fff;
+  --ink: #202b42;
+  --wash: #edf3fc;
+  --blue: #2551aa;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  box-shadow: 0 6px 28px #0c1c391c;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+html[data-theme="dark"] .study-ui, body:has([data-theme="dark"]) .study-ui {
+  --paper: #172035;
+  --ink: #edf2ff;
+  --wash: #263450;
+  --blue: #afcbff;
+}
+#study-bank {
+  margin: auto;
+  width: min(370px,94vw);
+  max-height: 85dvh;
+  border-radius: 20px;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+#study-bank::backdrop { background: #08163452; }
+.study-inner { padding: 12px; }
+.study-row, .study-mini { display: flex; align-items: center; }
+.study-row { width: 100%; padding: 7px 10px; gap: 12px; text-align: left; }
+.study-row h2 { font-size: 19px; font-weight: 650; margin-right: auto; }
+.study-row > svg { margin-left: auto; margin-right: 5px; }
+.study-row input { accent-color: var(--blue); width: 65%; margin-left: auto; }
+label.study-row { margin-bottom: 8px; font-size: 12px; }
+.study-ui button { color: inherit; border-radius: 10px; cursor: pointer; }
+.study-ui button:not(.study-row) { display: grid; place-items: center; min-width: 33px; height: 38px; }
+.study-ui button:hover, .study-ui button[aria-current] { background: var(--wash); color: var(--blue); }
+.study-ui small { display: block; font-size: 11px; font-weight: 450; opacity: .75; margin-top: 2px; }
+.study-cover {
+  display: block;
+  width: 38px;
+  height: 38px;
+  background: url('/study-covers.webp') 0 0 / 300% 300%;
+  border-radius: 8px;
+}
+.study-mini {
+  position: fixed;
+  right: max(14px,env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 190;
+  width: min(266px,calc(100vw - 16px));
+  padding: 8px 5px 8px 8px;
+  border-radius: 15px;
+  overflow: hidden;
+  font-size: 12px;
+}
+.study-grip { cursor: grab; user-select: none; touch-action: none; padding: 2px 0 2px 9px; flex: 1; }
+.study-grip:active { cursor: grabbing; }
+.study-line { position: absolute; inset: auto 0 0; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+@media (max-width: 640px) { .study-mini { bottom: calc(84px + env(safe-area-inset-bottom)); } }
+@media print { .study-ui { display: none !important; } }
