@@ -58,10 +58,9 @@ export default function PhoneGuide() {
   return (
     <>
       <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}
-        className="flex min-h-11 items-center gap-2 text-sm font-semibold text-[color:var(--m-accent-text)] hover:underline">
-        <Icon path="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM11 18h2" />
-        Add Mobic AI to your phone
-        <Icon path="m9 6 6 6-6 6" />
+        className="ml-auto inline-flex min-h-11 items-center gap-1 text-xs font-normal text-[color:var(--m-muted)] underline-offset-4 hover:text-[color:var(--m-heading)] hover:underline focus-visible:underline">
+        Add Mobic to your phone
+        <span aria-hidden="true">+</span>
       </button>
       <dialog ref={dialog} aria-labelledby="phone-title"
         className="m-auto max-h-[88dvh] w-[min(27rem,92vw)] overflow-y-auto overscroll-contain rounded-3xl bg-[color:var(--m-surface)] p-5 text-sm text-[color:var(--m-text)] shadow-2xl backdrop:bg-black/50">

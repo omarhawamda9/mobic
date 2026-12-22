@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import VideoWalkthrough from "../VideoWalkthrough";
-import PhoneGuide from "./PhoneGuide";
 
 const sections = [
   ["Home", "Pick up your latest task or choose a subject. Use Add or change to update your courses."],
@@ -61,7 +60,6 @@ export default function HomeHelp() {
                 </div>
               ))}
             </dl>
-            <PhoneGuide />
           </div>
         </div>
       </dialog>
