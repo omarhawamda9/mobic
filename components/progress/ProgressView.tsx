@@ -11,7 +11,7 @@ import type { Subject } from "@/types/mobic";
 import { useProgress } from "./useProgress";
 import { SUBJECT_LIST } from "@/lib/subjects";
 import StyledProgressTop from "./StyledProgressTop";
-import { WeekStrip } from "@/components/home/StyledHome";
+import { Streak, WeekStrip } from "@/components/home/StyledHome";
 
 export interface ProgressActions {
   onOpenTopic: (topicId: string) => void;
@@ -92,10 +92,12 @@ function TopicRow({ s, actions, showUnit = false }: { s: TopicStrength; actions:
 export default function ProgressView({
   subject,
   year,
+  streak,
   actions,
 }: {
   subject: Subject;
   year: 12 | 13;
+  streak: number;
   actions: ProgressActions;
 }) {
   const { evidence, strengths, ranked, units, grade, content, refresh } = useProgress(subject, year);
@@ -146,6 +148,7 @@ export default function ProgressView({
       <div className="min-w-0">
           <StyledProgressTop colour={sj?.colour ?? "#6366F1"} courseName={sj?.name ?? ""} grade={grade} target={target} results={total} touched={touched} total={strengths.length} pct={avg} />
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Streak n={streak} size={22} />
             <WeekStrip week={week} />
             <p className="text-sm text-[color:var(--m-muted)]">
               <strong className="text-lg tabular-nums text-[color:var(--m-heading)]">{week.reduce((a, b) => a + b, 0)}</strong> answered in the last 7 days

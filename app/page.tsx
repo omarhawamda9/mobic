@@ -44,7 +44,8 @@ import TopicPage from "@/components/progress/TopicPage";
 import { allTopics as allTopicsOf, getTopic } from "@/lib/topics";
 import { computeStrengths, rank, why as whyTopic } from "@/lib/strengths";
 import { readEvidence, readRatings } from "@/lib/evidence";
-import StyledHome, { Streak } from "@/components/home/StyledHome";
+import StyledHome from "@/components/home/StyledHome";
+import HomeHelp from "@/components/home/HomeHelp";
 import { useSummaries } from "@/components/home/useSummaries";
 import { isContentGame } from "@/lib/games";
 import ChessRevisionGame from "@/components/ChessRevisionGame";
@@ -591,24 +592,19 @@ const FlameIcon = ({ size = 20 }: { size?: number }) => (
 );
 
 function Dashboard({
-  subject, name, greeting, stats, courses, streak, papersDone, lastChat, onAsk, onPractise, onOpenChat, onGo, onManageCourses, focus, onOpenTopic, askSlot,
+  subject, name, greeting, stats, courses, lastChat, onPractise, onOpenChat, onManageCourses, focus, onOpenTopic,
 }: {
   subject: Subject;
   focus: { id: string; name: string; why: string } | null;
   onOpenTopic: (id: string, subject?: Subject) => void;
-  askSlot?: ReactNode;
   name: string;
   greeting: string;
   stats: { id: Subject; label: string; n: number; avg: number; grade: string }[];
   courses: Course[];
   onManageCourses: () => void;
-  streak: number;
-  papersDone: number;
   lastChat: SavedChat | null;
-  onAsk: () => void;
   onPractise: (s: Subject) => void;
   onOpenChat: (c: SavedChat) => void;
-  onGo: (v: View) => void;
 }) {
   const { summaries, week } = useSummaries(courses, stats);
   return (
@@ -623,17 +619,12 @@ function Dashboard({
         })}
         summaries={summaries}
         week={week}
-        streak={streak}
-        papersDone={papersDone}
         focus={focus}
         lastChat={lastChat}
-        onAsk={onAsk}
         onOpenChat={() => lastChat && onOpenChat(lastChat)}
         onOpenTopic={onOpenTopic}
         onPractise={onPractise}
         onManageCourses={onManageCourses}
-        onGo={onGo}
-        askSlot={askSlot}
       />
     );
 }
@@ -2868,12 +2859,7 @@ function StudyApp() {
   };
   /** Focus the composer once the chat view has rendered. */
   const focusComposer = () => window.setTimeout(() => document.querySelector<HTMLTextAreaElement>("#composer")?.focus(), 60);
-  /** "Ask a question" on Home: a fresh chat with the cursor in the box. */
-  const askNew = () => {
-    newChat();
-    focusComposer();
-  };
-  /** A suggested question from Home or the empty chat: always starts a new conversation. */
+  /** A suggested question in an empty chat starts a new conversation. */
   const startWith = (q: string) => {
     reset();
     goView("chat");
@@ -3157,17 +3143,17 @@ function StudyApp() {
     />
   );
 
-  const askSection = (chat: boolean) => (
-    <section aria-labelledby={chat ? "ask-h-chat" : "ask-h"}>
+  const chatSuggestions = (
+    <section aria-labelledby="ask-h-chat">
       <div className="mb-1 flex items-center justify-between">
-        <h2 id={chat ? "ask-h-chat" : "ask-h"} className={chat ? "text-sm font-medium text-[color:var(--m-muted)]" : "m-section-title"}>Try asking</h2>
+        <h2 id="ask-h-chat" className="text-sm font-medium text-[color:var(--m-muted)]">Try asking</h2>
         <button onClick={() => setShuffle((n) => n + 1)} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-[color:var(--m-muted)] transition hover:bg-[color:var(--m-track)]">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg>
           Shuffle
         </button>
       </div>
       <ul className="divide-y divide-[color:var(--m-divider)]">
-        {starters.slice(0, chat ? 4 : 3).map((q) => (
+        {starters.slice(0, 4).map((q) => (
           <li key={q}>
             <button disabled={loading} onClick={() => startWith(q)} className="group flex w-full items-center gap-4 py-3 text-left text-sm leading-relaxed text-[color:var(--m-text)] transition hover:text-[color:var(--m-accent-text)] disabled:opacity-40">
               <span className="min-w-0 flex-1">{q}</span>
@@ -3290,8 +3276,7 @@ function StudyApp() {
                   New chat
                 </button>
               )}
-              {view === "home" && <VideoWalkthrough toolbar />}
-              {view !== "chat" && <span className="sm:hidden"><Streak n={streak} size={22} /></span>}
+              {view === "home" && <HomeHelp />}
             </div>
           </div>
         </header>
@@ -3378,7 +3363,7 @@ function StudyApp() {
           )}
           {view === "progress" && (
             <div className="m-fade m-container">
-              <ProgressView subject={subject} year={year} actions={progressActions} />
+              <ProgressView streak={streak} subject={subject} year={year} actions={progressActions} />
             </div>
           )}
           {view === "notes" && (
@@ -3401,26 +3386,21 @@ function StudyApp() {
                   stats={courseStats}
                   courses={courses}
                   onManageCourses={() => setCoursesOpen(true)}
-                  streak={streak}
-                  papersDone={papers.length}
                   lastChat={chats[0] ?? null}
-                  onAsk={askNew}
-                  onPractise={(sj) => goView("exam", {}, sj)}
+                  onPractise={(sj) => goView("practice", {}, sj)}
                   onOpenChat={openChat}
-                  onGo={goView}
                   focus={focus}
                   onOpenTopic={(id, sj) => {
                     // a course row that is not the active one: switch to it first, or its topic id points at the wrong subject
                     openTopic(id, "progress", sj);
                   }}
-                  askSlot={askSection(false)}
                 />
               </div>
             </div>
           )}
 
           {view === "chat" && !msgs.length && (
-            <ChatWelcome name={studentName} prompts={starters}>{askSection(true)}</ChatWelcome>
+            <ChatWelcome name={studentName} prompts={starters}>{chatSuggestions}</ChatWelcome>
           )}
           {view === "chat" && msgs.length > 0 && (
             <div className="m-conversation m-fade mx-auto flex w-full max-w-3xl flex-col gap-7">

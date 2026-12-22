@@ -288,8 +288,7 @@ body:has([data-mobic]) { overflow: hidden; }
 /* Base the dashboard columns on the space left after the sidebar and text zoom. */
 .m-container { container-type: inline-size; }
 .m-subjects { container-type: inline-size; }
-.m-dashboard { max-width: 72rem; margin: 0 auto; }
-.m-home-side { order: 2; }
+.m-dashboard { max-width: 54rem; margin: 0 auto; }
 @media screen {
   .m-scroll:has(.m-dashboard) { padding-bottom: .5rem; }
   /* Fill the space below the toolbar, leaving long dashboards free to scroll. */
@@ -297,33 +296,12 @@ body:has([data-mobic]) { overflow: hidden; }
     min-height: calc(100cqh - clamp(.625rem, 3cqh, 2rem) - .5rem);
     grid-template-rows: auto auto auto 1fr;
   }
-  .m-dashboard > footer {
-    align-self: end;
-    border: 0;
-    padding-block: 0;
-    row-gap: 0;
-    font-size: .75rem;
-    line-height: 1.5;
-  }
-  .m-dashboard > footer > button {
-    font: inherit;
-    gap: .375rem;
-  }
-  .m-dashboard > footer > button svg { width: 1rem; height: 1rem; }
-  .m-dashboard > footer > button:hover { color: var(--m-heading); }
-  .m-dashboard > footer > p { font-size: .6875rem; }
-  @media (max-width: 767px) {
-    .m-dashboard { grid-template-rows: auto auto auto auto 1fr; }
-  }
 }
 @container (min-width: 44rem) {
   .m-detail { grid-template-columns: minmax(0,1fr) clamp(17rem, 30cqw, 20rem); column-gap: 2rem; }
   .m-detail > :first-child { grid-column: 1 / -1; }
   .m-detail > .m-detail-side { grid-column: 2; grid-row: 2; align-self: start; }
   .m-detail > .m-detail-content { grid-column: 1; grid-row: 2; }
-  .m-dashboard { grid-template-columns: minmax(0, 1fr) minmax(17rem, 31%); column-gap: clamp(2rem, 5cqw, 4.5rem); }
-  .m-dashboard > header { grid-column: 1 / -1; }
-  .m-home-side { grid-column: 2; grid-row: 2 / span 2; order: initial; }
 }
 @container (min-width: 35rem) {
   .m-subject-row { grid-template-columns: auto minmax(8rem,1fr) auto minmax(0,1.3fr) auto; column-gap: 1rem; }
