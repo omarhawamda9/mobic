@@ -290,12 +290,33 @@ body:has([data-mobic]) { overflow: hidden; }
 .m-subjects { container-type: inline-size; }
 .m-dashboard { max-width: 54rem; margin: 0 auto; }
 @media screen {
-  .m-scroll:has(.m-dashboard) { padding-bottom: .5rem; }
-  /* Fill the space below the toolbar, leaving long dashboards free to scroll. */
-  .m-dashboard {
-    min-height: calc(100cqh - clamp(.625rem, 3cqh, 2rem) - .5rem);
-    grid-template-rows: auto auto auto 1fr;
+  /* Stretch Home to the available space. Let longer course lists grow naturally. */
+  .m-scroll:has(.m-dashboard) { padding-block: .5rem; }
+  .m-scroll:has(.m-dashboard),
+  .m-page:has(.m-dashboard),
+  .m-page > div:has(> .m-dashboard) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
+  .m-dashboard {
+    width: 100%;
+    grid-template-rows: auto auto auto 1fr;
+    row-gap: clamp(.75rem, 2cqh, 1.5rem);
+  }
+}
+@container workspace (height < 46rem) {
+  .m-dashboard { padding-top: 0; }
+  .m-dashboard > section { padding-bottom: .75rem; }
+  .m-dashboard .btn-chunk, .m-dashboard .m-subjects + p { margin-top: .5rem; }
+  .m-dashboard .m-subject-row { padding-block: .5rem; }
+}
+@container workspace (height < 38rem) {
+  .m-dashboard { row-gap: .5rem; }
+  .m-dashboard > section { padding-bottom: .5rem; }
+  .m-dashboard .m-subject-row { padding-block: .375rem; }
+  .m-dashboard > footer { flex-wrap: nowrap; }
+  .m-dashboard > footer > button { flex-shrink: 0; max-width: 50%; text-align: right; }
+  .m-dashboard > section > p { margin-top: 0; }
 }
 @container (min-width: 44rem) {
   .m-detail { grid-template-columns: minmax(0,1fr) clamp(17rem, 30cqw, 20rem); column-gap: 2rem; }
@@ -362,7 +383,6 @@ body:has([data-mobic]) { overflow: hidden; }
 @container workspace (height < 32rem) {
   .m-paper-options, .m-topics { position: static; }
   .m-paper-options > * + * { margin-top: .625rem; }
-  .m-dashboard { row-gap: 1rem; padding-top: 0; }
 }
 
 /* Group games using usable width, including when the sidebar is collapsed. */
