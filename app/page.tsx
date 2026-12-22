@@ -3276,6 +3276,16 @@ function StudyApp() {
                   New chat
                 </button>
               )}
+              {view === "home" && (
+                <button type="button" aria-label="Study Music" aria-haspopup="dialog" aria-controls="study-bank" title="Study Music"
+                  onClick={() => document.querySelector<HTMLDialogElement>("#study-bank")?.showModal()}
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-[color:var(--m-muted)] hover:bg-[color:var(--m-track)] hover:text-[color:var(--m-heading)]">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M9 18V6l12-3v12M9 10l12-3" /><ellipse cx="6" cy="18" rx="3" ry="2.5" /><ellipse cx="18" cy="15" rx="3" ry="2.5" />
+                  </svg>
+                  <span className="hidden sm:inline">Study Music</span>
+                </button>
+              )}
               {view === "home" && <HomeHelp />}
             </div>
           </div>
