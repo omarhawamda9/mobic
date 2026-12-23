@@ -1576,8 +1576,7 @@ function HistoryModal({
 
 const sheetBtn =
   "rounded border border-neutral-300 bg-white px-3 py-1 font-sans text-[13px] text-neutral-700 transition hover:bg-neutral-100 print:hidden";
-const explainBtn =
-  "rounded border border-primary/40 bg-primary/10 px-3 py-1 font-sans text-[13px] font-medium text-[#1D4ED8] transition hover:bg-primary/20 print:hidden";
+const questionBtn = sheetBtn + " max-sm:px-1 max-sm:leading-tight";
 
 const markLabel = (n: number) => `[${n} mark${n === 1 ? "" : "s"}]`;
 
@@ -1829,7 +1828,7 @@ function ExamView({
       total: questions.reduce((sum,q) => sum + q.marks,0)});
     const local = readRound<{showModel: typeof showModel; showMS: typeof showMS; scores: typeof scores; saved: boolean}>(stateKey);
     if (local) {
-      setShowModel(local.showModel);
+      setShowModel(Object.fromEntries(Object.entries(local.showModel).filter(([key]) => local.showMS[key])));
       setShowMS(local.showMS);
       setScores(local.scores);
       setSaved(local.saved);
@@ -2225,7 +2224,24 @@ function ExamView({
               const t = tutor[q.id];
               return (
                 <li key={paperUid.current + q.key} className="m-q">
-                  <div className="mb-1.5 font-sans text-[15.5px] font-bold text-neutral-950">Q{i + 1}.</div>
+                  <div className="mb-1.5 font-sans text-[15.5px] font-bold text-neutral-950 flex items-center gap-1">
+                    Q{i + 1}.
+                    <ListenButton
+                      microphone
+                      className="inline-flex h-8 w-8 !min-h-8 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-950 print:hidden"
+                      subject={`question ${i + 1}`}
+                      getText={() =>
+                        [
+                          `Question ${i + 1}. ${q.stem}`,
+                          ...q.parts.map((p) => `${p.label ? `Part ${p.label}. ` : ""}${p.text}`),
+                          showModel[q.key] ? `Model answer. ${q.model}` : "",
+                          showMS[q.key] ? `Mark scheme. ${q.ms.join(" ")}` : "",
+                        ]
+                          .filter(Boolean)
+                          .join("\n\n")
+                      }
+                    />
+                  </div>
                   <div className="min-w-0">
                     {stem ? (
                       <PaperMd className="mb-3 pl-6" leading="!leading-relaxed">
@@ -2258,75 +2274,65 @@ function ExamView({
                   </div>
 
                   <PaperAnswer sheet={stateKey} subject={subject} id={q.id} number={i+1} topic={q.topic}
-                    onMark={value => setMark(q.key, value)} />
+                    onMark={value => setMark(q.key, value)} buttonClassName={questionBtn}>
+                    <button
+                      className={questionBtn}
+                      aria-expanded={!!showMS[q.key]}
+                      onClick={() => {
+                        setShowMS((s) => ({ ...s, [q.key]: !s[q.key] }));
+                        setShowModel((s) => ({ ...s, [q.key]: false }));
+                      }}
+                    >
+                      {showMS[q.key] ? "Hide Mark Scheme" : "Show Mark Scheme"}
+                    </button>
+                    <button className={questionBtn} aria-expanded={!!t?.open} onClick={() => toggleTutor(q, i + 1)}>
+                      Explain with AI
+                    </button>
+                    {q.marks > 0 && (
+                      <label className="col-span-3 ml-auto flex items-center gap-1.5 font-sans text-[13px] text-neutral-700 print:hidden">
+                        Mark:
+                        <select
+                          value={scores[q.key] ?? ""}
+                          onChange={(e) => setMark(q.key, e.target.value)}
+                          aria-label={`Your mark for question ${i + 1}`}
+                          className="rounded border border-neutral-300 bg-white px-1.5 py-1 text-[13px] text-neutral-950 outline-none focus:border-primary"
+                        >
+                          <option value="">–</option>
+                          {Array.from({ length: q.marks + 1 }, (_, k) => (
+                            <option key={k} value={k}>
+                              {k}
+                            </option>
+                          ))}
+                        </select>
+                        / {q.marks}
+                      </label>
+                    )}
+                  </PaperAnswer>
                   <div className="mt-3 space-y-3 sm:pl-6">
-                    <div className="flex flex-wrap items-center gap-2 pt-1 print:hidden">
-                      <button
-                        className={sheetBtn}
-                        aria-expanded={!!showModel[q.key]}
-                        onClick={() => setShowModel((s) => ({ ...s, [q.key]: !s[q.key] }))}
-                      >
-                        {showModel[q.key] ? "Hide Model Answer" : "Show Model Answer"}
-                      </button>
-                      <button
-                        className={sheetBtn}
-                        aria-expanded={!!showMS[q.key]}
-                        onClick={() => setShowMS((s) => ({ ...s, [q.key]: !s[q.key] }))}
-                      >
-                        {showMS[q.key] ? "Hide Mark Scheme" : "Show Mark Scheme"}
-                      </button>
-                      <button className={explainBtn} aria-expanded={!!t?.open} onClick={() => toggleTutor(q, i + 1)}>
-                        Explain with AI
-                      </button>
-                      <ListenButton
-                        className={sheetBtn + " inline-flex items-center gap-1.5"}
-                        subject={`question ${i + 1}`}
-                        getText={() =>
-                          [
-                            `Question ${i + 1}. ${q.stem}`,
-                            ...q.parts.map((p) => `${p.label ? `Part ${p.label}. ` : ""}${p.text}`),
-                            showModel[q.key] ? `Model answer. ${q.model}` : "",
-                            showMS[q.key] ? `Mark scheme. ${q.ms.join(" ")}` : "",
-                          ]
-                            .filter(Boolean)
-                            .join("\n\n")
-                        }
-                      />
-                      {q.marks > 0 && (
-                        <label className="ml-auto flex items-center gap-1.5 font-sans text-[13px] text-neutral-700 print:hidden">
-                          Mark:
-                          <select
-                            value={scores[q.key] ?? ""}
-                            onChange={(e) => setMark(q.key, e.target.value)}
-                            aria-label={`Your mark for question ${i + 1}`}
-                            className="rounded border border-neutral-300 bg-white px-1.5 py-1 text-[13px] text-neutral-950 outline-none focus:border-primary"
-                          >
-                            <option value="">–</option>
-                            {Array.from({ length: q.marks + 1 }, (_, k) => (
-                              <option key={k} value={k}>
-                                {k}
-                              </option>
-                            ))}
-                          </select>
-                          / {q.marks}
-                        </label>
-                      )}
-                    </div>
-
-                    {showModel[q.key] && (
-                      <div className="rounded border border-neutral-300 bg-neutral-50 px-4 py-3">
-                        <div className="mb-1 font-sans text-[11px] font-semibold uppercase tracking-wider text-neutral-600">
-                          Model answer
-                        </div>
-                        {q.model ? (
-                          <>{q.diagram === "sketch" && <ExamDiagram id="modulus" />}<ModelAnswer text={q.model} /></>
-                        ) : (
-                          <p className="font-sans text-[15px] italic text-neutral-600">No model answer available.</p>
+                    {showMS[q.key] && (
+                      <div>
+                        <MarkSchemeTable number={i + 1} q={q} />
+                        <button
+                          className="font-sans text-[13px] text-neutral-700 underline underline-offset-4 hover:text-black print:hidden"
+                          aria-expanded={!!showModel[q.key]}
+                          onClick={() => setShowModel((s) => ({ ...s, [q.key]: !s[q.key] }))}
+                        >
+                          {showModel[q.key] ? "Hide Model Answer" : "Show Model Answer"}
+                        </button>
+                        {showModel[q.key] && (
+                          <div className="rounded border border-neutral-300 bg-neutral-50 px-4 py-3">
+                            <div className="mb-1 font-sans text-[11px] font-semibold uppercase tracking-wider text-neutral-600">
+                              Model answer
+                            </div>
+                            {q.model ? (
+                              <>{q.diagram === "sketch" && <ExamDiagram id="modulus" />}<ModelAnswer text={q.model} /></>
+                            ) : (
+                              <p className="font-sans text-[15px] italic text-neutral-600">No model answer available.</p>
+                            )}
+                          </div>
                         )}
                       </div>
                     )}
-
-                    {showMS[q.key] && <MarkSchemeTable number={i + 1} q={q} />}
 
                     {t?.open && (
                       <TutorDrawer
