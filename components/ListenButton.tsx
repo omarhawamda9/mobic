@@ -9,6 +9,7 @@ const Icon = ({ d }: { d: string }) => (
   </svg>
 );
 const SPEAKER = "M11 5 6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13";
+const MIC = "M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0V5zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3";
 const PAUSE = "M8 5v14M16 5v14";
 const STOP = "M6 6h12v12H6z";
 const PLAY = "M7 4l13 8-13 8V4z";
@@ -21,12 +22,14 @@ export default function ListenButton({
   getText,
   label = "Listen",
   compact = false,
+  microphone = false,
   className = "",
   subject,
 }: {
   getText: () => string;
   label?: string;
   compact?: boolean;
+  microphone?: boolean;
   className?: string;
   /** What is being read, for the accessible name, e.g. "question 3". */
   subject?: string;
@@ -38,6 +41,17 @@ export default function ListenButton({
   const base =
     className ||
     "inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[color:var(--m-field)] bg-[color:var(--m-surface)] px-3 py-1 text-[13px] font-medium text-[color:var(--m-text)] transition hover:border-primary-light";
+
+  if (microphone) {
+    const idle = state === "idle";
+    const title = idle ? `Listen to${what} aloud` : `Stop reading${what}`;
+    return (
+      <button type="button" className={base} title={title} aria-label={title}
+        onClick={idle ? () => speak(toSpeakable(getText())) : stop}>
+        <Icon d={idle ? MIC : STOP} />
+      </button>
+    );
+  }
 
   if (state === "idle") {
     return (

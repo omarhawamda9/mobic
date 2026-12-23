@@ -7,7 +7,8 @@ import { compressImage, MAX_IMAGES } from "@/lib/photos";
 import { needsSupport, supportMessage } from "@/lib/studentSupport";
 import Md from "./games/Md";
 
-export default function PaperAnswer({ sheet, id, number, subject, topic, onMark }: {
+export default function PaperAnswer({ sheet, id, number, subject, topic, onMark, buttonClassName, children }: {
+  buttonClassName: string; children: React.ReactNode;
   sheet: string; id: string; number: number; subject: Subject; topic: string; onMark: (value: string) => void;
 }) {
   const key = "answer." + sheet + "." + id;
@@ -66,10 +67,12 @@ export default function PaperAnswer({ sheet, id, number, subject, topic, onMark 
   const action = "min-h-11 rounded-lg px-3 font-semibold focus-visible:outline-2 disabled:opacity-50";
   return (
     <section className="mt-3 text-sm text-slate-900 print:hidden sm:ml-6">
-      <button aria-expanded={open} onClick={() => setOpen(!open)}
-        className={action + " border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100"}>
-        {open ? "Hide my work" : result ? "Review feedback" : "Answer & get feedback"}
-      </button>
+      <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+        <button aria-expanded={open} onClick={() => setOpen(!open)} className={buttonClassName}>
+          {open ? "Hide my work" : result ? "Review feedback" : "Answer & get feedback"}
+        </button>
+        {children}
+      </div>
       {open && <div className="mt-2 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3"
         onPaste={e => { if (!result && e.clipboardData.files.length) { e.preventDefault(); void add(Array.from(e.clipboardData.files)); } }}
         onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); if (!result) void add(Array.from(e.dataTransfer.files)); }}>
