@@ -1,4 +1,5 @@
 "use client";
+import More from "@/components/site/More";
 import { readRound, saveRound } from "@/lib/roundStorage";
 
 import { usePathname, useSearchParams } from "next/navigation";
@@ -44,6 +45,7 @@ import TopicPage from "@/components/progress/TopicPage";
 import { allTopics as allTopicsOf, getTopic } from "@/lib/topics";
 import { computeStrengths, rank, why as whyTopic } from "@/lib/strengths";
 import { readEvidence, readRatings } from "@/lib/evidence";
+import Footer from "@/components/site/Footer";
 import StyledHome from "@/components/home/StyledHome";
 import HomeHelp from "@/components/home/HomeHelp";
 import { useSummaries } from "@/components/home/useSummaries";
@@ -1344,6 +1346,7 @@ function SettingsModal({
           <h2 id="settings-title" className="text-lg font-semibold text-[color:var(--m-heading)]">
             Settings
           </h2>
+          <div className="ml-auto mr-2"><More /></div>
           <button
             ref={closeRef}
             onClick={onClose}
@@ -1507,6 +1510,7 @@ function HistoryModal({
           <h2 id="history-title" className="text-base font-semibold text-[color:var(--m-heading)]">
             Paper history
           </h2>
+          <div className="ml-auto mr-2"><More /></div>
           <button
             ref={closeRef}
             onClick={onClose}
@@ -3295,7 +3299,7 @@ function StudyApp() {
                   <span className="hidden sm:inline">Study Music</span>
                 </button>
               )}
-              {view === "home" && <HomeHelp />}
+              {view === "home" ? <HomeHelp /> : !covered && <More />}
             </div>
           </div>
         </header>
@@ -3397,7 +3401,7 @@ function StudyApp() {
           )}
           {view === "home" && (
             <div className="m-fade m-page m-container">
-              <div className="space-y-8">
+              <div className="home-first">
                 <Dashboard
                   subject={subject}
                   name={studentName}
@@ -3415,6 +3419,7 @@ function StudyApp() {
                   }}
                 />
               </div>
+              <div className="home-directory print:hidden"><Footer /></div>
             </div>
           )}
 
@@ -3568,7 +3573,7 @@ function StudyApp() {
         })}
         <button ref={moreButton} onClick={() => setNav(true)} aria-controls="main-sidebar" aria-expanded={nav} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${["notes", "games", "flashcards", "practicals"].includes(view) || (view === "topic" && topicFrom === "notes") ? "text-[color:var(--m-accent-text)]" : "text-[color:var(--m-faint)]"}`}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-          More
+          Menu
         </button>
       </nav>
       </main>

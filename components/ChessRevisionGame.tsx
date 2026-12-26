@@ -1,4 +1,5 @@
 "use client";
+import More from "@/components/site/More";
 
 import { currentRoute, navigate, shareOrigin, updateQuery } from "@/lib/routes";
 import { saveRound, readRound } from "@/lib/roundStorage";
@@ -2711,6 +2712,7 @@ function FriendMatch({ invite, theme, back, revise, play }: {
     <header className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-3 py-2">
       <button className={control} onClick={back} disabled={busy}>← Back</button>
       <h1 className="text-lg font-semibold">Play with a Friend</h1>
+      <More />
     </header>
   );
   if (!session || !state) return <>{header}
@@ -3618,6 +3620,7 @@ export default function ChessRevisionGame({ onClose, onAskAI, initialSubject }: 
           </button>
         )}
         <ModeSwitch mode={mode} onChange={changeMode} />
+        <More />
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
           {friendBoard && (
             <>

@@ -1,4 +1,5 @@
 "use client";
+import More from "@/components/site/More";
 
 /*
  * Mount: {show && <BlitzGame onAskAI={(p) => { setShow(false); send(p); }} onClose={() => setShow(false)} />}
@@ -1518,6 +1519,7 @@ export default function BlitzGame({ onAskAI, onClose, initialSubject }: BlitzGam
             </h1>
           </div>
           <nav className="flex flex-wrap items-center gap-2" aria-label="Blitz menu">
+            <More />
             <button
               type="button"
               onMouseDown={keepFocus}

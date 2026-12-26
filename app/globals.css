@@ -291,11 +291,20 @@ body:has([data-mobic]) { overflow: hidden; }
 @media screen {
   /* Stretch Home to the available space. Let longer course lists grow naturally. */
   .m-scroll:has(.m-dashboard) { padding-block: .5rem; }
-  .m-scroll:has(.m-dashboard),
-  .m-page:has(.m-dashboard),
-  .m-page > div:has(> .m-dashboard) {
+  /* The workspace already excludes the toolbar and mobile navigation.
+     Keep the dashboard at least one scrollport tall, even with one course. */
+  .home-first {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    min-height: calc(100cqh - 1rem);
+  }
+  .home-directory {
+    --rule: var(--m-divider);
+    --secondary: var(--m-muted);
+    --copy: var(--m-heading);
+    max-width: 54rem;
+    margin: 1rem auto 0;
+    padding-bottom: 2rem;
   }
   .m-dashboard {
     width: 100%;
@@ -528,7 +537,7 @@ html[data-motion="reduce"] :is(.match-deal, .blitz-lobby section > div > div) { 
 
 /* The public directory also works before hydration and without scripts. */
 @media (scripting: none) {
-  .opening {
+  .site-page > header button, .opening {
     display: none;
   }
 }
@@ -583,7 +592,7 @@ html[data-theme="contrast"] :is(.site-page, .directory) {
   border-bottom: 1px solid var(--rule);
   font-size: 0.95rem;
 }
-.site-page > header a:first-child {
+.site-page > header > a:first-child {
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.04em;

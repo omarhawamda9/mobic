@@ -1,4 +1,5 @@
 "use client";
+import More from "@/components/site/More";
 
 import { useEffect, useRef, useState } from "react";
 import type { Subject } from "@/types/mobic";
@@ -91,6 +92,7 @@ export default function CoursesModal({
       >
         <div className="shrink-0 border-b border-[color:var(--m-divider)] px-5 py-4">
           {firstRun && <p className="mb-1 text-xs font-semibold text-[color:var(--m-accent-text)]">Step 2 of 2</p>}
+          <div className="float-right"><More /></div>
           <h2 id="courses-title" className="text-lg font-bold text-[color:var(--m-heading)]">
             {firstRun ? "Choose your courses" : "Your courses"}
           </h2>

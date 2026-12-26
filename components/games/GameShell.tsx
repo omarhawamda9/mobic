@@ -1,4 +1,5 @@
 "use client";
+import More from "@/components/site/More";
 
 import { PixelSubjectBackdrop } from "./PixelSubjectBackdrop";
 import { getSubject } from "@/lib/subjects";
@@ -85,7 +86,8 @@ export default function GameShell({
           <button onClick={onClose} className="-ml-2 min-h-11 shrink-0 px-2 text-sm font-medium text-[color:var(--m-muted)] hover:text-[color:var(--m-heading)]">
             &larr; {backLabel}
           </button>
-          <span className="truncate text-sm text-[color:var(--m-muted)]">{game === "match" || game === "daily" ? getSubject(subject).name : course}</span>
+          <span className="ml-auto truncate text-sm text-[color:var(--m-muted)]">{game === "match" || game === "daily" ? getSubject(subject).name : course}</span>
+          <More />
         </div>
         <h1 ref={heading} tabIndex={-1} className="mt-3 flex items-center gap-3 m-title outline-none">
           <GameGlyph id={game} />

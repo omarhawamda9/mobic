@@ -1,5 +1,4 @@
 "use client";
-import More from "@/components/site/More";
 import PhoneGuide from "./PhoneGuide";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Subject } from "@/types/mobic";
@@ -186,7 +185,7 @@ export default function StyledHome({
         )}
       </div>
       <footer className="flex flex-wrap items-center justify-between gap-x-2 self-end text-[11px] leading-relaxed text-[color:var(--m-faint)]">
-        <div className="flex items-center gap-2"><span>© {new Date().getFullYear()} <span className="max-[360px]:hidden">Mobic AI</span></span><More /></div>
+        <span>© {new Date().getFullYear()} Mobic AI</span>
         <PhoneGuide />
       </footer>
     </div>
