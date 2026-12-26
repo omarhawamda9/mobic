@@ -458,5 +458,408 @@
    "1–3 marks for isolated relevant knowledge. Zero for no creditworthy response.",
    "Indicative considerations include requirements stability, user feedback, regression testing, traceability and release risk."
   ]
+ },
+ {
+  "id": "cs-spec-1-1-2-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.1.2 Types of processor",
+  "marks": 2,
+  "question": "A graphics processor applies the same colour adjustment to millions of pixels. Explain why it may outperform a general-purpose CPU. [2 marks]",
+  "modelAnswer": "A GPU contains many processing cores capable of running the same instruction on different data. Independent pixels can be processed in parallel, reducing total processing time.",
+  "markScheme": [
+   "A GPU contains many processing cores capable of running the same instruction on different data. (1)",
+   "Independent pixels can be processed in parallel, reducing total processing time. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-1-1-3-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.1.3 Input, output and storage",
+  "marks": 2,
+  "question": "A wildlife camera must retain recordings when switched off and withstand vibration. Justify the choice of flash storage. [2 marks]",
+  "modelAnswer": "Flash memory is non-volatile, so recordings persist without power. It has no moving parts, reducing susceptibility to mechanical damage from vibration.",
+  "markScheme": [
+   "Flash memory is non-volatile, so recordings persist without power. (1)",
+   "It has no moving parts, reducing susceptibility to mechanical damage from vibration. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-1-3-4-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.3.4 Web technologies",
+  "marks": 3,
+  "question": "Explain how a search engine uses a crawler and an index to return web pages quickly. [3 marks]",
+  "modelAnswer": "A crawler retrieves pages and follows hyperlinks to discover further pages. An inverted index maps terms to pages containing them. A query can look up matching pages without reading every page again.",
+  "markScheme": [
+   "A crawler retrieves pages and follows hyperlinks to discover further pages. (1)",
+   "An inverted index maps terms to pages containing them. (1)",
+   "A query can look up matching pages without reading every page again. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-1-5-2-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.5.2 Moral and ethical issues",
+  "marks": 3,
+  "question": "A school uses historical admissions data to train a selection system. Explain one ethical risk and suggest a way to investigate it. [3 marks]",
+  "modelAnswer": "Past decisions may reflect bias against a group. A model trained on those decisions could repeat the disadvantage. Compare acceptance rates for similarly qualified applicants from different groups.",
+  "markScheme": [
+   "Past decisions may reflect bias against a group. (1)",
+   "A model trained on those decisions could repeat the disadvantage. (1)",
+   "Compare acceptance rates for similarly qualified applicants from different groups. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-2-1-2-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "2.1.2 Thinking ahead",
+  "marks": 3,
+  "question": "A school plans a room-booking function. Identify two inputs and a precondition that should hold before a booking is accepted. [3 marks]",
+  "modelAnswer": "One input is the room identifier. Another is the requested time interval. The room must have no existing booking overlapping that interval.",
+  "markScheme": [
+   "One input is the room identifier. (1)",
+   "Another is the requested time interval. (1)",
+   "The room must have no existing booking overlapping that interval. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-2-1-3-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "2.1.3 Thinking procedurally",
+  "marks": 2,
+  "question": "Suggest a procedural decomposition for a program that imports marks and prints a ranked report. Explain one benefit. [2 marks]",
+  "modelAnswer": "Separate the task into procedures to read and validate marks, rank records and output the report. Each procedure can be tested independently, making faults easier to isolate.",
+  "markScheme": [
+   "Separate the task into procedures to read and validate marks, rank records and output the report. (1)",
+   "Each procedure can be tested independently, making faults easier to isolate. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-2-1-4-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "2.1.4 Thinking logically",
+  "marks": 2,
+  "question": "A parcel qualifies for free delivery when its mass is at most 2 kg and either the customer is a member or the order costs at least £40. Write a Boolean expression and evaluate it for a member ordering a 3 kg parcel worth £50. [2 marks]",
+  "modelAnswer": "The expression is `mass <= 2 AND (member OR cost >= 40)`. It evaluates to false because the mass condition fails.",
+  "markScheme": [
+   "The expression is `mass <= 2 AND (member OR cost >= 40)`. (1)",
+   "It evaluates to false because the mass condition fails. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-2-1-5-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "2.1.5 Thinking concurrently",
+  "marks": 3,
+  "question": "Two clerks each read a stock count of 10 and both record one sale by writing 9. Explain the error and how to prevent it. [3 marks]",
+  "modelAnswer": "Both clerks read the same value before either update completed, causing a lost update. Use a lock around the complete read, subtract and write operation. The second clerk then reads 9 and writes 8.",
+  "markScheme": [
+   "Both clerks read the same value before either update completed, causing a lost update. (1)",
+   "Use a lock around the complete read, subtract and write operation. (1)",
+   "The second clerk then reads 9 and writes 8. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-2-2-2-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "2.2.2 Computational methods",
+  "marks": 3,
+  "question": "Explain how memoisation can improve a recursive Fibonacci algorithm and give one cost. [3 marks]",
+  "modelAnswer": "Store the result for each input after computing it. Later calls for the same input reuse that value instead of repeating recursive calls. The stored results require additional memory.",
+  "markScheme": [
+   "Store the result for each input after computing it. (1)",
+   "Later calls for the same input reuse that value instead of repeating recursive calls. (1)",
+   "The stored results require additional memory. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-1-2-4-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.2.4 Types of programming language",
+  "marks": 2,
+  "question": "Explain why an assembly language program for one processor architecture may need rewriting for another. [2 marks]",
+  "modelAnswer": "Assembly mnemonics represent instructions from a particular instruction set. Another architecture may offer different instructions or registers, so assembling the original code unchanged may fail.",
+  "markScheme": [
+   "Assembly mnemonics represent instructions from a particular instruction set. (1)",
+   "Another architecture may offer different instructions or registers, so assembling the original code unchanged may fail. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-1-5-1-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.5.1 Computing related legislation",
+  "marks": 2,
+  "question": "A school buys a single-user software licence and copies the program to 50 computers without permission. Identify the relevant UK copyright legislation and explain the issue. [2 marks]",
+  "modelAnswer": "The relevant legislation is the Copyright, Designs and Patents Act 1988. Installing extra copies beyond the licence involves unauthorised copying of the software.",
+  "markScheme": [
+   "The relevant legislation is the Copyright, Designs and Patents Act 1988. (1)",
+   "Installing extra copies beyond the licence involves unauthorised copying of the software. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-2-1-1-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "2.1.1 Thinking abstractly",
+  "marks": 2,
+  "question": "A route planner models a rail network as a graph. Explain how abstraction is used in this model. [2 marks]",
+  "modelAnswer": "Stations can be represented as vertices and direct connections as edges weighted by journey time. Irrelevant details such as platform colours are omitted to simplify route calculations.",
+  "markScheme": [
+   "Stations can be represented as vertices and direct connections as edges weighted by journey time. (1)",
+   "Irrelevant details such as platform colours are omitted to simplify route calculations. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-3-1-1-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.1.1 Problem identification",
+  "marks": 2,
+  "question": "A club manually checks hundreds of event bookings for clashes. Explain why this problem lends itself to a computational solution. [2 marks]",
+  "modelAnswer": "Each record has structured fields such as venue, start and finish. A repeatable overlap test can compare records consistently and flag conflicts.",
+  "markScheme": [
+   "Each record has structured fields such as venue, start and finish. (1)",
+   "A repeatable overlap test can compare records consistently and flag conflicts. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-3-1-2-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.1.2 Stakeholders",
+  "marks": 2,
+  "question": "A library plans a reservation system. Identify two stakeholders and a different requirement for each. [2 marks]",
+  "modelAnswer": "A reader needs to reserve a particular title and see its availability. A librarian needs to process returns and identify the next reservation.",
+  "markScheme": [
+   "A reader needs to reserve a particular title and see its availability. (1)",
+   "A librarian needs to process returns and identify the next reservation. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-3-1-3-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.1.3 Researching the problem",
+  "marks": 3,
+  "question": "Explain how observing a receptionist and evaluating an existing booking system could inform project requirements. [3 marks]",
+  "modelAnswer": "Observation can reveal frequent tasks and workarounds that interviews miss. Reviewing the existing system can expose limitations such as a failure to detect overlapping appointments. These findings can be converted into specific requirements for the new system.",
+  "markScheme": [
+   "Observation can reveal frequent tasks and workarounds that interviews miss. (1)",
+   "Reviewing the existing system can expose limitations such as a failure to detect overlapping appointments. (1)",
+   "These findings can be converted into specific requirements for the new system. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-3-1-4-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.1.4 Specifying the proposed solution",
+  "marks": 2,
+  "question": "Replace the vague aim “searches should be fast” with a measurable success criterion and explain how it could be checked. [2 marks]",
+  "modelAnswer": "For example, require at least 95 of 100 representative searches on 10,000 records to finish within two seconds on the target device. Time the 100 searches under those conditions and count how many meet the limit.",
+  "markScheme": [
+   "For example, require at least 95 of 100 representative searches on 10,000 records to finish within two seconds on the target device. (1)",
+   "Time the 100 searches under those conditions and count how many meet the limit. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-3-2-1-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.2.1 Decomposing the problem",
+  "marks": 3,
+  "question": "Decompose a quiz application into three modules and identify one item of data passed between modules. [3 marks]",
+  "modelAnswer": "A question module selects and displays prompts. A marking module compares responses with stored answers. A results module receives the score from the marking module and displays it.",
+  "markScheme": [
+   "A question module selects and displays prompts. (1)",
+   "A marking module compares responses with stored answers. (1)",
+   "A results module receives the score from the marking module and displays it. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-3-2-2-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.2.2 Describing the solution",
+  "marks": 3,
+  "question": "A queue of print jobs must preserve submission order. Justify a data structure and describe the two main operations. [3 marks]",
+  "modelAnswer": "A first-in, first-out queue preserves submission order. Enqueue adds a new job at the rear. Dequeue removes the job at the front for printing.",
+  "markScheme": [
+   "A first-in, first-out queue preserves submission order. (1)",
+   "Enqueue adds a new job at the rear. (1)",
+   "Dequeue removes the job at the front for printing. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-3-2-3-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.2.3 Planning the testing approach",
+  "marks": 3,
+  "question": "A form accepts whole numbers from 1 to 20 inclusive. Give a normal test, a valid boundary test and an invalid test, each with an expected result. [3 marks]",
+  "modelAnswer": "A normal value such as 10 should be accepted. The boundary value 20 should be accepted. The out-of-range value 21 should be rejected.",
+  "markScheme": [
+   "A normal value such as 10 should be accepted. (1)",
+   "The boundary value 20 should be accepted. (1)",
+   "The out-of-range value 21 should be rejected. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-3-3-1-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.3.1 Iterative development",
+  "marks": 2,
+  "question": "Explain why a developer might implement a working booking prototype before adding reports. [2 marks]",
+  "modelAnswer": "The prototype lets stakeholders test the essential booking process early. Their feedback can guide revisions before other modules depend on the design.",
+  "markScheme": [
+   "The prototype lets stakeholders test the essential booking process early. (1)",
+   "Their feedback can guide revisions before other modules depend on the design. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-3-3-2-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.3.2 Testing during development",
+  "marks": 3,
+  "question": "A search function incorrectly rejects a match in the last record. Describe how to use testing to verify a fix. [3 marks]",
+  "modelAnswer": "Create a test where only the last record matches and record the failure. Run the same test after correcting the loop and check the last record is returned. Repeat earlier tests, including a missing item, to check for regressions.",
+  "markScheme": [
+   "Create a test where only the last record matches and record the failure. (1)",
+   "Run the same test after correcting the loop and check the last record is returned. (1)",
+   "Repeat earlier tests, including a missing item, to check for regressions. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-3-4-1-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.4.1 Testing for evaluation",
+  "marks": 2,
+  "question": "A system must prevent two appointments occupying the same room at the same time. Give two contrasting tests and expected outcomes. [2 marks]",
+  "modelAnswer": "With a booking from 10 am to 11 am, a request in the same room from 10.30 am to 11.30 am should be rejected. An otherwise identical request in a different available room should be accepted.",
+  "markScheme": [
+   "With a booking from 10 am to 11 am, a request in the same room from 10.30 am to 11.30 am should be rejected. (1)",
+   "An otherwise identical request in a different available room should be accepted. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-3-4-2-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.4.2 Evaluating success",
+  "marks": 2,
+  "question": "A search must return the correct result within two seconds on every trial. All 30 results were correct but two took three seconds. Evaluate the outcome. [2 marks]",
+  "modelAnswer": "The accuracy requirement was met on all trials. The time limit was exceeded twice, so the combined success criterion was not met.",
+  "markScheme": [
+   "The accuracy requirement was met on all trials. (1)",
+   "The time limit was exceeded twice, so the combined success criterion was not met. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-3-4-3-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.4.3 Describing the final product",
+  "marks": 2,
+  "question": "A developer claims a completed interface is accessible by keyboard. Describe evidence that would support this claim. [2 marks]",
+  "modelAnswer": "Demonstrate completion of each main task using the keyboard alone. Record the focus sequence and show that each focused control is visibly indicated and operable.",
+  "markScheme": [
+   "Demonstrate completion of each main task using the keyboard alone. (1)",
+   "Record the focus sequence and show that each focused control is visibly indicated and operable. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-3-4-4-1",
+  "subject": "computerscience",
+  "year": 13,
+  "topic": "3.4.4 Maintenance and development",
+  "marks": 3,
+  "question": "A program repeats the same validation logic in five places. Explain a maintenance risk and a suitable improvement. [3 marks]",
+  "modelAnswer": "A rule change might be applied inconsistently across the five copies. Move the logic into one named validation function and call it wherever required. A later change can then be made and tested in one place.",
+  "markScheme": [
+   "A rule change might be applied inconsistently across the five copies. (1)",
+   "Move the logic into one named validation function and call it wherever required. (1)",
+   "A later change can then be made and tested in one place. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "cs-spec-1-4-3-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.4.3 Boolean algebra",
+  "marks": 2,
+  "question": "Use Boolean algebra to simplify $A B + A \\overline{B}$ and identify the input on which the result depends. [2 marks]",
+  "modelAnswer": "Factorising gives $A(B+\\overline B)$. The bracket is always 1, so the output depends on A alone and equals A.",
+  "markScheme": [
+   "Factorising gives $A(B+\\overline B)$. (1)",
+   "The bracket is always 1, so the output depends on A alone and equals A. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-1-3-2-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.3.2 Databases",
+  "marks": 3,
+  "question": "A table called Books has fields Title, Author and Copies. Write an SQL query returning the titles of books with at least three copies, in alphabetical order. [3 marks]",
+  "modelAnswer": "Select the required field using `SELECT Title FROM Books`. Filter rows with `WHERE Copies >= 3`. Finish with `ORDER BY Title ASC`.",
+  "markScheme": [
+   "Select the required field using `SELECT Title FROM Books`. (1)",
+   "Filter rows with `WHERE Copies >= 3`. (1)",
+   "Finish with `ORDER BY Title ASC`. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-1-4-1-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "1.4.1 Data types",
+  "marks": 3,
+  "question": "A normalised floating-point number has an eight-bit two’s complement mantissa 01010000 with the binary point after the sign bit, and a four-bit two’s complement exponent 0011. Convert it to denary. [3 marks]",
+  "modelAnswer": "The mantissa is $0.101_2=0.625$. The exponent is 3. The value is $0.625\\times 2^3=5$.",
+  "markScheme": [
+   "The mantissa is $0.101_2=0.625$. (1)",
+   "The exponent is 3. (1)",
+   "The value is $0.625\\times 2^3=5$. (1)"
+  ]
+ },
+ {
+  "id": "cs-spec-2-3-1-1",
+  "subject": "computerscience",
+  "year": 12,
+  "topic": "2.3.1 Algorithms",
+  "marks": 2,
+  "question": "An algorithm repeatedly halves the number of remaining items, starting at 1024 and stopping at one. Calculate the number of halvings and state the time complexity if each step takes constant time. [2 marks]",
+  "modelAnswer": "As $1024=2^{10}$, ten halvings are needed. The running time is $O(\\log n)$.",
+  "markScheme": [
+   "As $1024=2^{10}$, ten halvings are needed. (1)",
+   "The running time is $O(\\log n)$. (1)"
+  ]
  }
 ]

@@ -583,5 +583,854 @@
    "Show a binding floor, the original equilibrium and the horizontal gap.",
    "Connect willingness to work and firms’ derived demand to the cleaning market."
   ]
+ },
+ {
+  "id": "econ-spec-4-1-1-1-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.1.1 Economic methodology",
+  "marks": 2,
+  "question": "Classify the claims “a bus subsidy will increase ridership” and “the government ought to subsidise buses”. Explain your classifications. [2 marks]",
+  "modelAnswer": "The first is positive because evidence could test the predicted effect on passenger numbers. The second is normative because it expresses a value judgement about government priorities.",
+  "markScheme": [
+   "The first is positive because evidence could test the predicted effect on passenger numbers. (1)",
+   "The second is normative because it expresses a value judgement about government priorities. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-1-2-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.1.2 The nature and purpose of economic activity",
+  "marks": 3,
+  "question": "A council can build either a sports centre or a library on its only available plot. Explain the economic problem it faces. [3 marks]",
+  "modelAnswer": "Land is scarce relative to the competing uses residents want. The council must decide which service to provide. If it chooses the library, the opportunity cost is the benefit of the forgone sports centre.",
+  "markScheme": [
+   "Land is scarce relative to the competing uses residents want. (1)",
+   "The council must decide which service to provide. (1)",
+   "If it chooses the library, the opportunity cost is the benefit of the forgone sports centre. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-1-3-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.1.3 Economic resources",
+  "marks": 4,
+  "question": "Identify the four factors of production used by a bakery, giving a distinct example of each. [4 marks]",
+  "modelAnswer": "Land includes the site on which the bakery stands. Labour includes the work of bakers. Capital includes the ovens used to produce bread. Enterprise is supplied by the owner organising resources and bearing risk.",
+  "markScheme": [
+   "Land includes the site on which the bakery stands. (1)",
+   "Labour includes the work of bakers. (1)",
+   "Capital includes the ovens used to produce bread. (1)",
+   "Enterprise is supplied by the owner organising resources and bearing risk. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-1-5-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.1.5 Production possibility diagrams",
+  "marks": 3,
+  "question": "On a production possibility frontier an economy can produce either 50 machines and 120 bicycles or 60 machines and 80 bicycles. Calculate the average opportunity cost of one additional machine and explain why it might rise. [3 marks]",
+  "modelAnswer": "Ten additional machines cost 40 bicycles. The average opportunity cost is four bicycles per machine. Further expansion may require resources better suited to bicycle production, increasing the sacrifice.",
+  "markScheme": [
+   "Ten additional machines cost 40 bicycles. (1)",
+   "The average opportunity cost is four bicycles per machine. (1)",
+   "Further expansion may require resources better suited to bicycle production, increasing the sacrifice. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-2-1-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.2.1 Consumer behaviour",
+  "marks": 3,
+  "question": "A film ticket costs £8 and yields 32 units of marginal utility. A meal costs £6 and yields 30. Explain how a utility maximiser could reallocate divisible spending at the margin. [3 marks]",
+  "modelAnswer": "The film gives 4 units of marginal utility per pound. The meal gives 5 units per pound. Shifting spending towards meals increases total utility until marginal utility per pound is equal, assuming an interior optimum.",
+  "markScheme": [
+   "The film gives 4 units of marginal utility per pound. (1)",
+   "The meal gives 5 units per pound. (1)",
+   "Shifting spending towards meals increases total utility until marginal utility per pound is equal, assuming an interior optimum. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-2-2-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.2.2 Imperfect information",
+  "marks": 3,
+  "question": "Explain how sellers knowing more about used cars than buyers can reduce trade in reliable cars. [3 marks]",
+  "modelAnswer": "Buyers cannot easily distinguish reliable cars from poor ones. They offer a price reflecting average expected quality. Owners of reliable cars may reject that price and leave the market, causing adverse selection.",
+  "markScheme": [
+   "Buyers cannot easily distinguish reliable cars from poor ones. (1)",
+   "They offer a price reflecting average expected quality. (1)",
+   "Owners of reliable cars may reject that price and leave the market, causing adverse selection. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-2-3-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.2.3 Aspects of behavioural economic theory",
+  "marks": 3,
+  "question": "A shop shows a £200 crossed-out price next to a £120 jacket. Explain why this might affect willingness to pay even if the jacket has never sold for £200. [3 marks]",
+  "modelAnswer": "The displayed £200 can act as an anchor. Customers may judge £120 against this reference point instead of comparing similar jackets. The apparent saving can raise perceived value and increase purchases.",
+  "markScheme": [
+   "The displayed £200 can act as an anchor. (1)",
+   "Customers may judge £120 against this reference point instead of comparing similar jackets. (1)",
+   "The apparent saving can raise perceived value and increase purchases. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-2-4-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.2.4 Behavioural economics and economic policy",
+  "marks": 3,
+  "question": "Explain why automatic enrolment could increase pension saving and identify one limitation. [3 marks]",
+  "modelAnswer": "Enrolment changes the default while preserving the option to leave. Inertia or status quo bias means some employees remain enrolled who would never actively sign up. Employees facing tight budgets may opt out despite the default.",
+  "markScheme": [
+   "Enrolment changes the default while preserving the option to leave. (1)",
+   "Inertia or status quo bias means some employees remain enrolled who would never actively sign up. (1)",
+   "Employees facing tight budgets may opt out despite the default. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-3-1-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.3.1 The determinants of the demand for goods and services",
+  "marks": 3,
+  "question": "Rail fares rise while coach fares remain unchanged. Explain the effect on demand for coach travel if the services are substitutes. [3 marks]",
+  "modelAnswer": "Rail becomes relatively more expensive. Some passengers switch to coaches at each coach fare. The coach demand curve shifts right.",
+  "markScheme": [
+   "Rail becomes relatively more expensive. (1)",
+   "Some passengers switch to coaches at each coach fare. (1)",
+   "The coach demand curve shifts right. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-3-3-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.3.3 The determinants of the supply of goods and services",
+  "marks": 3,
+  "question": "Explain how a rise in the price of flour affects the supply curve for bread. [3 marks]",
+  "modelAnswer": "Flour is a variable input, so the marginal cost of producing bread rises. At any given bread price fewer loaves are profitable to produce. Supply shifts left.",
+  "markScheme": [
+   "Flour is a variable input, so the marginal cost of producing bread rises. (1)",
+   "At any given bread price fewer loaves are profitable to produce. (1)",
+   "Supply shifts left. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-3-4-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.3.4 Price elasticity of supply",
+  "marks": 3,
+  "question": "The price of berries rises from £2 to £2.50 and quantity supplied rises from 800 to 880 boxes. Calculate and interpret price elasticity of supply using initial values. [3 marks]",
+  "modelAnswer": "Quantity supplied rises by 10% while price rises by 25%. PES is $10/25=0.4$. Supply is price inelastic over this range.",
+  "markScheme": [
+   "Quantity supplied rises by 10% while price rises by 25%. (1)",
+   "PES is $10/25=0.4$. (1)",
+   "Supply is price inelastic over this range. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-3-5-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.3.5 The determination of equilibrium market prices",
+  "marks": 3,
+  "question": "A market has $Q_d=180-4P$ and $Q_s=30+2P$. Calculate equilibrium and identify the imbalance at a price of £20. [3 marks]",
+  "modelAnswer": "Equating demand and supply gives $150=6P$, so price is £25. Equilibrium quantity is 80 units. At £20, demand is 100 and supply is 70, leaving excess demand of 30 units.",
+  "markScheme": [
+   "Equating demand and supply gives $150=6P$, so price is £25. (1)",
+   "Equilibrium quantity is 80 units. (1)",
+   "At £20, demand is 100 and supply is 70, leaving excess demand of 30 units. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-3-6-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.3.6 The interrelationship between markets",
+  "marks": 3,
+  "question": "Explain why an increase in demand for beef might lower the price of leather, other things equal. [3 marks]",
+  "modelAnswer": "Beef and hides are in joint supply. Increased beef production makes more hides available for leather production. The supply of leather shifts right, reducing its equilibrium price at unchanged demand.",
+  "markScheme": [
+   "Beef and hides are in joint supply. (1)",
+   "Increased beef production makes more hides available for leather production. (1)",
+   "The supply of leather shifts right, reducing its equilibrium price at unchanged demand. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-4-2-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.4.2 Specialisation, division of labour and exchange",
+  "marks": 3,
+  "question": "Explain how division of labour could raise output per worker in a factory and identify one possible disadvantage. [3 marks]",
+  "modelAnswer": "Workers repeat a narrower range of tasks and develop specialist skills. Less time is lost switching tools or tasks, raising output per hour. Repetitive work may reduce motivation and increase labour turnover.",
+  "markScheme": [
+   "Workers repeat a narrower range of tasks and develop specialist skills. (1)",
+   "Less time is lost switching tools or tasks, raising output per hour. (1)",
+   "Repetitive work may reduce motivation and increase labour turnover. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-4-3-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.4.3 The law of diminishing returns and returns to scale",
+  "marks": 3,
+  "question": "A firm adds workers to a fixed workshop and marginal output eventually falls. Explain why this does not establish decreasing returns to scale. [3 marks]",
+  "modelAnswer": "The workshop is a fixed factor, so this is a short-run change. Diminishing marginal returns arise when extra workers have less fixed capital available per worker. Returns to scale require changing all inputs in the same proportion and comparing the proportional output change.",
+  "markScheme": [
+   "The workshop is a fixed factor, so this is a short-run change. (1)",
+   "Diminishing marginal returns arise when extra workers have less fixed capital available per worker. (1)",
+   "Returns to scale require changing all inputs in the same proportion and comparing the proportional output change. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-4-4-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.4.4 Costs of production",
+  "marks": 3,
+  "question": "A firm has fixed costs of £600. Variable costs are £900 for 100 units and £924 for 101 units. Calculate average total cost at 100 units and marginal cost of the 101st. [3 marks]",
+  "modelAnswer": "Total cost at 100 units is £1,500. Average total cost is £15 per unit. Fixed costs do not change, so marginal cost is £924 − £900 = £24.",
+  "markScheme": [
+   "Total cost at 100 units is £1,500. (1)",
+   "Average total cost is £15 per unit. (1)",
+   "Fixed costs do not change, so marginal cost is £924 − £900 = £24. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-4-6-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.4.6 Marginal, average and total revenue",
+  "marks": 3,
+  "question": "A firm sells 40 tickets at £12 each. To sell 41 it must charge £11.80 for every ticket. Calculate the marginal revenue of ticket 41 and explain why it differs from average revenue. [3 marks]",
+  "modelAnswer": "Revenue rises from £480 to £483.80. Marginal revenue is £3.80, compared with average revenue of £11.80. The firm loses 20p on each of the original 40 tickets.",
+  "markScheme": [
+   "Revenue rises from £480 to £483.80. (1)",
+   "Marginal revenue is £3.80, compared with average revenue of £11.80. (1)",
+   "The firm loses 20p on each of the original 40 tickets. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-4-8-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.4.8 Technological change",
+  "marks": 3,
+  "question": "Explain how process innovation can reduce average costs yet leave a small producer worse off in the short run. [3 marks]",
+  "modelAnswer": "Automation can reduce labour required per unit and lower variable costs. Installation raises fixed costs. At low output the extra fixed cost per unit may exceed the variable cost saving.",
+  "markScheme": [
+   "Automation can reduce labour required per unit and lower variable costs. (1)",
+   "Installation raises fixed costs. (1)",
+   "At low output the extra fixed cost per unit may exceed the variable cost saving. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-5-2-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.5.2 The objectives of firms",
+  "marks": 3,
+  "question": "A firm faces downward-sloping demand and positive marginal cost. Explain why maximising revenue may imply a larger output than maximising profit, assuming falling marginal revenue. [3 marks]",
+  "modelAnswer": "Profit is maximised where marginal revenue equals marginal cost on the relevant crossing. Revenue is maximised where marginal revenue is zero. Marginal revenue is still positive at the profit maximum, so expanding output can increase revenue while reducing profit.",
+  "markScheme": [
+   "Profit is maximised where marginal revenue equals marginal cost on the relevant crossing. (1)",
+   "Revenue is maximised where marginal revenue is zero. (1)",
+   "Marginal revenue is still positive at the profit maximum, so expanding output can increase revenue while reducing profit. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-5-3-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.5.3 Perfect competition",
+  "marks": 3,
+  "question": "Explain why persistent supernormal profit is unlikely in a perfectly competitive market with unchanged demand. [3 marks]",
+  "modelAnswer": "Supernormal profit attracts entrants because barriers to entry are absent. Entry increases market supply and reduces the market price. In long-run equilibrium price equals minimum average total cost and firms earn normal profit.",
+  "markScheme": [
+   "Supernormal profit attracts entrants because barriers to entry are absent. (1)",
+   "Entry increases market supply and reduces the market price. (1)",
+   "In long-run equilibrium price equals minimum average total cost and firms earn normal profit. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-5-4-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.5.4 Monopolistic competition",
+  "marks": 3,
+  "question": "Explain how a restaurant in monopolistic competition can face downward-sloping demand yet earn only normal profit in the long run. [3 marks]",
+  "modelAnswer": "Product differentiation gives each restaurant some pricing power. Supernormal profits attract similar restaurants because entry barriers are low. Demand for the incumbent falls until its average revenue curve is tangent to average total cost.",
+  "markScheme": [
+   "Product differentiation gives each restaurant some pricing power. (1)",
+   "Supernormal profits attract similar restaurants because entry barriers are low. (1)",
+   "Demand for the incumbent falls until its average revenue curve is tangent to average total cost. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-5-7-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.5.7 Price discrimination",
+  "marks": 3,
+  "question": "A theatre sells cheaper tickets to students for the same seats. Explain two conditions needed for profitable third-degree price discrimination. [3 marks]",
+  "modelAnswer": "The theatre needs market power to set different prices. Groups must differ in price elasticity of demand so a lower price can attract more price-sensitive buyers. Student identification and resale restrictions help prevent arbitrage between groups.",
+  "markScheme": [
+   "The theatre needs market power to set different prices. (1)",
+   "Groups must differ in price elasticity of demand so a lower price can attract more price-sensitive buyers. (1)",
+   "Student identification and resale restrictions help prevent arbitrage between groups. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-5-8-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.5.8 The dynamics of competition and competitive market processes",
+  "marks": 3,
+  "question": "Explain how innovation by a new entrant can reduce an incumbent’s market power even before the entrant gains a large market share. [3 marks]",
+  "modelAnswer": "A new product can become a close substitute for the incumbent’s product. Demand facing the incumbent becomes more price elastic. The credible risk of customers switching can force the incumbent to lower its mark-up or improve quality.",
+  "markScheme": [
+   "A new product can become a close substitute for the incumbent’s product. (1)",
+   "Demand facing the incumbent becomes more price elastic. (1)",
+   "The credible risk of customers switching can force the incumbent to lower its mark-up or improve quality. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-5-9-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.5.9 Contestable and non-contestable markets",
+  "marks": 3,
+  "question": "Explain how low sunk costs can restrain the price charged by the only firm in a market. [3 marks]",
+  "modelAnswer": "Low unrecoverable costs make entry and rapid exit less risky. A high price may attract hit-and-run entrants who undercut the incumbent. The incumbent may keep prices low enough to deter entry.",
+  "markScheme": [
+   "Low unrecoverable costs make entry and rapid exit less risky. (1)",
+   "A high price may attract hit-and-run entrants who undercut the incumbent. (1)",
+   "The incumbent may keep prices low enough to deter entry. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-5-10-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.5.10 Market structure, static efficiency, dynamic efficiency and resource allocation",
+  "marks": 3,
+  "question": "Explain how temporary monopoly power from a patent could improve dynamic efficiency while reducing allocative efficiency. [3 marks]",
+  "modelAnswer": "Patent protection may allow price to exceed marginal cost, restricting output below the allocatively efficient level. Expected supernormal profits increase the incentive to invest in research. Successful innovation can improve quality or lower future production costs.",
+  "markScheme": [
+   "Patent protection may allow price to exceed marginal cost, restricting output below the allocatively efficient level. (1)",
+   "Expected supernormal profits increase the incentive to invest in research. (1)",
+   "Successful innovation can improve quality or lower future production costs. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-5-11-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.5.11 Consumer and producer surplus",
+  "marks": 2,
+  "question": "Demand and supply are linear. Demand meets the price axis at £20 and supply at £4. Equilibrium price is £12 and quantity is 60. Calculate both surpluses. [2 marks]",
+  "modelAnswer": "Consumer surplus is half the base of 60 multiplied by the £8 gap above price, giving £240. Producer surplus is half of 60 multiplied by the £8 gap below price, also £240.",
+  "markScheme": [
+   "Consumer surplus is half the base of 60 multiplied by the £8 gap above price, giving £240. (1)",
+   "Producer surplus is half of 60 multiplied by the £8 gap below price, also £240. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-6-1-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.6.1 The demand for labour, marginal productivity theory",
+  "marks": 3,
+  "question": "A price-taking firm sells output at £6 per unit. An extra worker produces 14 units per hour and costs £78 per hour. Explain whether hiring the worker increases profit. [3 marks]",
+  "modelAnswer": "Marginal revenue product equals marginal physical product times marginal revenue. This gives £84 per hour. With no other cost changes, profit increases by £6 per hour, so hiring is worthwhile.",
+  "markScheme": [
+   "Marginal revenue product equals marginal physical product times marginal revenue. (1)",
+   "This gives £84 per hour. (1)",
+   "With no other cost changes, profit increases by £6 per hour, so hiring is worthwhile. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-6-2-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.6.2 Influences upon the supply of labour to different markets",
+  "marks": 3,
+  "question": "Explain why improved childcare provision may increase the supply of labour to an occupation without a wage increase. [3 marks]",
+  "modelAnswer": "Cheaper childcare raises the net financial benefit from working. More parents may find employment worthwhile at the existing wage. The labour supply curve shifts right.",
+  "markScheme": [
+   "Cheaper childcare raises the net financial benefit from working. (1)",
+   "More parents may find employment worthwhile at the existing wage. (1)",
+   "The labour supply curve shifts right. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-6-3-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.6.3 Wage rates and employment in perfectly competitive labour markets",
+  "marks": 3,
+  "question": "Explain how an increase in demand for electric vehicles could affect wages and employment for specialist technicians in a competitive labour market. [3 marks]",
+  "modelAnswer": "Demand for technicians is derived from demand for vehicles. Higher demand for their services shifts labour demand right. With upward-sloping labour supply, both equilibrium wages and employment rise.",
+  "markScheme": [
+   "Demand for technicians is derived from demand for vehicles. (1)",
+   "Higher demand for their services shifts labour demand right. (1)",
+   "With upward-sloping labour supply, both equilibrium wages and employment rise. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-6-4-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.6.4 Wage rates and employment in imperfectly competitive labour markets",
+  "marks": 3,
+  "question": "A monopsonist must raise the hourly wage from £12 to £13 for all workers to increase employment from 20 to 21. Calculate the marginal cost of hiring worker 21 and explain it. [3 marks]",
+  "modelAnswer": "The hourly wage bill rises from £240 to £273. The marginal labour cost is £33 per hour. This includes £13 for the new worker and £1 extra for each of 20 existing workers.",
+  "markScheme": [
+   "The hourly wage bill rises from £240 to £273. (1)",
+   "The marginal labour cost is £33 per hour. (1)",
+   "This includes £13 for the new worker and £1 extra for each of 20 existing workers. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-6-5-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.6.5 The Influence of trade unions in determining wages and levels of employment",
+  "marks": 3,
+  "question": "Explain why a trade union may raise pay with relatively little loss of employment when labour demand is inelastic. [3 marks]",
+  "modelAnswer": "Collective bargaining may increase workers’ bargaining power and secure a higher wage. Inelastic labour demand means the percentage fall in labour demanded is smaller than the percentage wage increase. Limited opportunities to substitute capital for labour can make this outcome more likely.",
+  "markScheme": [
+   "Collective bargaining may increase workers’ bargaining power and secure a higher wage. (1)",
+   "Inelastic labour demand means the percentage fall in labour demanded is smaller than the percentage wage increase. (1)",
+   "Limited opportunities to substitute capital for labour can make this outcome more likely. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-6-7-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.6.7 Discrimination in the labour market",
+  "marks": 3,
+  "question": "Explain why a wage gap between two groups does not by itself prove labour market discrimination. [3 marks]",
+  "modelAnswer": "Average pay can differ because the groups work different hours or in different occupations. Differences in relevant experience may also affect productivity and wages. A more informative comparison controls for these characteristics when comparing otherwise similar workers.",
+  "markScheme": [
+   "Average pay can differ because the groups work different hours or in different occupations. (1)",
+   "Differences in relevant experience may also affect productivity and wages. (1)",
+   "A more informative comparison controls for these characteristics when comparing otherwise similar workers. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-7-1-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.7.1 The distribution of income and wealth",
+  "marks": 2,
+  "question": "A household earns £40,000 a year, owns assets worth £250,000 and owes £90,000. Distinguish income from wealth using these figures. [2 marks]",
+  "modelAnswer": "Income is a flow over time, here £40,000 per year. Net wealth is a stock at a point in time, here £250,000 − £90,000 = £160,000.",
+  "markScheme": [
+   "Income is a flow over time, here £40,000 per year. (1)",
+   "Net wealth is a stock at a point in time, here £250,000 − £90,000 = £160,000. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-7-2-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.7.2 The problem of poverty",
+  "marks": 3,
+  "question": "Relative poverty is defined here as income below 60% of median income. The median rises from £25,000 to £30,000 while a household’s income stays at £16,000. Explain the change in its status. [3 marks]",
+  "modelAnswer": "The original threshold is £15,000, so the household was above it. The new threshold is £18,000, placing the household in relative poverty. Its income has fallen relative to the median even though its cash income is unchanged.",
+  "markScheme": [
+   "The original threshold is £15,000, so the household was above it. (1)",
+   "The new threshold is £18,000, placing the household in relative poverty. (1)",
+   "Its income has fallen relative to the median even though its cash income is unchanged. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-7-3-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.7.3 Policies to alleviate poverty and influence the distribution of income and wealth",
+  "marks": 3,
+  "question": "Explain one benefit and one drawback of means-tested transfers as a way to reduce poverty. [3 marks]",
+  "modelAnswer": "Targeting low-income households can raise their disposable income for a given public budget. Withdrawing benefits as earnings rise increases the effective marginal deduction rate. This can reduce the financial incentive to work additional hours.",
+  "markScheme": [
+   "Targeting low-income households can raise their disposable income for a given public budget. (1)",
+   "Withdrawing benefits as earnings rise increases the effective marginal deduction rate. (1)",
+   "This can reduce the financial incentive to work additional hours. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-8-1-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.8.1 How markets and prices allocate resources",
+  "marks": 3,
+  "question": "Explain how a price rise following a shortage helps a market allocate scarce resources. [3 marks]",
+  "modelAnswer": "The higher price signals increased scarcity. It creates an incentive for producers to expand output. It rations available supply by reducing quantity demanded from buyers less willing or able to pay.",
+  "markScheme": [
+   "The higher price signals increased scarcity. (1)",
+   "It creates an incentive for producers to expand output. (1)",
+   "It rations available supply by reducing quantity demanded from buyers less willing or able to pay. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-8-2-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.8.2 The meaning of market failure",
+  "marks": 3,
+  "question": "At the market quantity, marginal social cost is £18 while marginal social benefit is £13. Explain why this represents market failure. [3 marks]",
+  "modelAnswer": "The last unit imposes £5 more social cost than social benefit. Reducing output by this unit would increase net social welfare. The market has overallocated resources to the product.",
+  "markScheme": [
+   "The last unit imposes £5 more social cost than social benefit. (1)",
+   "Reducing output by this unit would increase net social welfare. (1)",
+   "The market has overallocated resources to the product. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-8-5-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.8.5 Merit and demerit goods",
+  "marks": 3,
+  "question": "Explain how imperfect information may lead to underconsumption of a merit good, using education as an example. [3 marks]",
+  "modelAnswer": "Students may underestimate the future private returns to further education. Their perceived marginal private benefit is below the actual benefit. They may choose less education than they would with full information.",
+  "markScheme": [
+   "Students may underestimate the future private returns to further education. (1)",
+   "Their perceived marginal private benefit is below the actual benefit. (1)",
+   "They may choose less education than they would with full information. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-8-6-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.8.6 Market imperfections",
+  "marks": 3,
+  "question": "Explain how geographical immobility can cause unemployment to persist alongside unfilled vacancies. [3 marks]",
+  "modelAnswer": "Workers may live in regions where demand for their skills has declined. High housing or relocation costs can prevent them moving to regions with vacancies. Labour remains unemployed even though suitable jobs exist elsewhere.",
+  "markScheme": [
+   "Workers may live in regions where demand for their skills has declined. (1)",
+   "High housing or relocation costs can prevent them moving to regions with vacancies. (1)",
+   "Labour remains unemployed even though suitable jobs exist elsewhere. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-8-7-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.8.7 Competition policy",
+  "marks": 3,
+  "question": "Explain how preventing a horizontal merger could protect consumers and why the outcome is uncertain. [3 marks]",
+  "modelAnswer": "Blocking the merger preserves an independent competitor. Greater competitive pressure may limit price rises and protect choice. However, lost economies of scale could prevent cost reductions that might otherwise have reached consumers.",
+  "markScheme": [
+   "Blocking the merger preserves an independent competitor. (1)",
+   "Greater competitive pressure may limit price rises and protect choice. (1)",
+   "However, lost economies of scale could prevent cost reductions that might otherwise have reached consumers. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-8-8-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.1.8.8 Public ownership, privatisation, regulation and deregulation of markets",
+  "marks": 3,
+  "question": "Explain why privatising a natural monopoly may require continued price regulation. [3 marks]",
+  "modelAnswer": "Large economies of scale may still make one supplier the lowest-cost arrangement. Private ownership alone creates little competitive pressure to reduce prices. A price cap may constrain the firm’s ability to exploit market power.",
+  "markScheme": [
+   "Large economies of scale may still make one supplier the lowest-cost arrangement. (1)",
+   "Private ownership alone creates little competitive pressure to reduce prices. (1)",
+   "A price cap may constrain the firm’s ability to exploit market power. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-8-10-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.8.10 Government failure",
+  "marks": 3,
+  "question": "A road subsidy reduces congestion costs by £6 million but creates extra pollution and administration costs of £8 million. Explain whether this is government failure if there are no other effects. [3 marks]",
+  "modelAnswer": "Net social benefit is £6 million minus £8 million, or negative £2 million. The intervention reduces welfare relative to no intervention. This is government failure even though congestion falls.",
+  "markScheme": [
+   "Net social benefit is £6 million minus £8 million, or negative £2 million. (1)",
+   "The intervention reduces welfare relative to no intervention. (1)",
+   "This is government failure even though congestion falls. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-1-1-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.2.1.1 The objectives of government economic policy",
+  "marks": 3,
+  "question": "Explain why a government might aim for low, stable inflation rather than a continually falling price level. [3 marks]",
+  "modelAnswer": "Stable inflation reduces uncertainty when firms plan investment. Persistent deflation can encourage households to postpone purchases. Falling spending may reduce aggregate demand and employment.",
+  "markScheme": [
+   "Stable inflation reduces uncertainty when firms plan investment. (1)",
+   "Persistent deflation can encourage households to postpone purchases. (1)",
+   "Falling spending may reduce aggregate demand and employment. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-1-2-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.2.1.2 Macroeconomic indicators",
+  "marks": 2,
+  "question": "An economy’s nominal GDP rises from £500 billion to £550 billion while the GDP deflator rises from 100 to 110. Calculate real GDP growth. [2 marks]",
+  "modelAnswer": "Second-year real GDP is £550 billion multiplied by $100/110$, giving £500 billion. Real GDP growth is zero because the nominal rise is entirely explained by higher prices.",
+  "markScheme": [
+   "Second-year real GDP is £550 billion multiplied by $100/110$, giving £500 billion. (1)",
+   "Real GDP growth is zero because the nominal rise is entirely explained by higher prices. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-1-4-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.2.1.4 Uses of national income data",
+  "marks": 3,
+  "question": "Explain why real GDP per head converted at market exchange rates can mislead when comparing living standards between countries. [3 marks]",
+  "modelAnswer": "Exchange rates may fail to reflect differences in domestic purchasing power. Purchasing power parity adjustments better compare what incomes can buy. An average also conceals differences in how income is distributed.",
+  "markScheme": [
+   "Exchange rates may fail to reflect differences in domestic purchasing power. (1)",
+   "Purchasing power parity adjustments better compare what incomes can buy. (1)",
+   "An average also conceals differences in how income is distributed. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-2-1-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.2.2.1 The circular flow of income",
+  "marks": 3,
+  "question": "Investment is £60 billion, government spending £90 billion and exports £40 billion. Saving is £55 billion, taxes £80 billion and imports £65 billion. Explain the likely initial effect on national income. [3 marks]",
+  "modelAnswer": "Injections total £190 billion. Withdrawals total £200 billion. Withdrawals exceed injections by £10 billion, creating downward pressure on national income.",
+  "markScheme": [
+   "Injections total £190 billion. (1)",
+   "Withdrawals total £200 billion. (1)",
+   "Withdrawals exceed injections by £10 billion, creating downward pressure on national income. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-2-2-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.2.2.2 Aggregate demand and aggregate supply analysis",
+  "marks": 3,
+  "question": "Use AD/AS analysis to explain the short-run effect of a sharp rise in imported energy prices, assuming unchanged aggregate demand. [3 marks]",
+  "modelAnswer": "Higher production costs shift short-run aggregate supply left. The equilibrium price level rises. Equilibrium real output falls, creating cost-push inflation alongside weaker activity.",
+  "markScheme": [
+   "Higher production costs shift short-run aggregate supply left. (1)",
+   "The equilibrium price level rises. (1)",
+   "Equilibrium real output falls, creating cost-push inflation alongside weaker activity. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-2-3-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.2.2.3 The determinants of aggregate demand",
+  "marks": 3,
+  "question": "Consumption increases by £12 billion, investment falls by £5 billion, exports rise by £4 billion and imports rise by £8 billion. Government spending is unchanged. Calculate the initial change in aggregate demand. [3 marks]",
+  "modelAnswer": "Use $AD=C+I+G+X-M$. Net exports fall by £4 billion. The initial change is £12 billion − £5 billion − £4 billion, an increase of £3 billion.",
+  "markScheme": [
+   "Use $AD=C+I+G+X-M$. (1)",
+   "Net exports fall by £4 billion. (1)",
+   "The initial change is £12 billion − £5 billion − £4 billion, an increase of £3 billion. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-2-6-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.2.2.6 Determinants of long-run aggregate supply",
+  "marks": 3,
+  "question": "Explain how better vocational training could shift long-run aggregate supply. [3 marks]",
+  "modelAnswer": "Training can raise human capital and labour productivity. More output can be produced with the same inputs. Potential output increases, shifting LRAS right.",
+  "markScheme": [
+   "Training can raise human capital and labour productivity. (1)",
+   "More output can be produced with the same inputs. (1)",
+   "Potential output increases, shifting LRAS right. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-3-4-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.2.3.4 Possible conflicts between macroeconomic policy objectives",
+  "marks": 3,
+  "question": "Explain why reducing demand-pull inflation may conflict with low unemployment in the short run. [3 marks]",
+  "modelAnswer": "Higher interest rates may reduce consumption and investment. The resulting fall in aggregate demand eases upward pressure on prices. Firms facing lower sales may reduce their derived demand for labour, raising cyclical unemployment.",
+  "markScheme": [
+   "Higher interest rates may reduce consumption and investment. (1)",
+   "The resulting fall in aggregate demand eases upward pressure on prices. (1)",
+   "Firms facing lower sales may reduce their derived demand for labour, raising cyclical unemployment. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-4-1-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.2.4.1 The structure of financial markets and financial assets",
+  "marks": 3,
+  "question": "Distinguish the primary and secondary markets for shares and explain how one supports the other. [3 marks]",
+  "modelAnswer": "In the primary market firms raise funds by issuing new shares. In the secondary market investors trade existing shares with each other. The ability to resell shares increases liquidity and may encourage investors to buy new issues.",
+  "markScheme": [
+   "In the primary market firms raise funds by issuing new shares. (1)",
+   "In the secondary market investors trade existing shares with each other. (1)",
+   "The ability to resell shares increases liquidity and may encourage investors to buy new issues. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-4-2-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.2.4.2 Commercial banks and investment banks",
+  "marks": 3,
+  "question": "Explain why a commercial bank can face a liquidity problem even when the value of its assets exceeds its liabilities. [3 marks]",
+  "modelAnswer": "The bank may fund long-term loans with deposits repayable on demand. A sudden rise in withdrawals may exceed liquid reserves. Loans cannot necessarily be converted to cash quickly at full value, even when the bank is solvent.",
+  "markScheme": [
+   "The bank may fund long-term loans with deposits repayable on demand. (1)",
+   "A sudden rise in withdrawals may exceed liquid reserves. (1)",
+   "Loans cannot necessarily be converted to cash quickly at full value, even when the bank is solvent. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-4-4-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.2.4.4 The regulation of the financial system",
+  "marks": 3,
+  "question": "Explain how a higher bank capital requirement could reduce systemic risk and identify one possible short-run cost. [3 marks]",
+  "modelAnswer": "More equity relative to risk-weighted assets provides a larger buffer against losses. A lower probability of bank failure may reduce contagion to other institutions. Banks may restrict lending to meet the requirement, reducing investment spending.",
+  "markScheme": [
+   "More equity relative to risk-weighted assets provides a larger buffer against losses. (1)",
+   "A lower probability of bank failure may reduce contagion to other institutions. (1)",
+   "Banks may restrict lending to meet the requirement, reducing investment spending. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-5-2-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.2.5.2 Supply-side policies",
+  "marks": 3,
+  "question": "Explain how reducing barriers to entry could raise productive efficiency and identify a condition that might limit the effect. [3 marks]",
+  "modelAnswer": "Entry becomes easier, increasing actual or potential competition. Incumbents face pressure to eliminate waste and reduce unit costs. Large unavoidable sunk costs may still deter entrants, weakening that pressure.",
+  "markScheme": [
+   "Entry becomes easier, increasing actual or potential competition. (1)",
+   "Incumbents face pressure to eliminate waste and reduce unit costs. (1)",
+   "Large unavoidable sunk costs may still deter entrants, weakening that pressure. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-6-5-1",
+  "subject": "economics",
+  "year": 13,
+  "topic": "4.2.6.5 Economic growth and development",
+  "marks": 3,
+  "question": "Real GDP grows by 6% while population grows by 4%. Calculate the percentage change in real GDP per head and explain why this may overstate improvements in development. [3 marks]",
+  "modelAnswer": "The ratio of new to old output per person is $1.06/1.04$. The increase is about 1.92%. Gains may accrue mainly to a small group, leaving most households with little improvement in health or education.",
+  "markScheme": [
+   "The ratio of new to old output per person is $1.06/1.04$. (1)",
+   "The increase is about 1.92%. (1)",
+   "Gains may accrue mainly to a small group, leaving most households with little improvement in health or education. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-4-1-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.4.1 Production and productivity",
+  "marks": 3,
+  "question": "A bakery increases daily production from 500 to 600 loaves while labour hours rise from 50 to 75. Compare the changes in output and labour productivity. [3 marks]",
+  "modelAnswer": "Output rises by 20%. Productivity falls from 10 to 8 loaves per labour hour. This is a 20% decrease in productivity despite higher total output.",
+  "markScheme": [
+   "Output rises by 20%. (1)",
+   "Productivity falls from 10 to 8 loaves per labour hour. (1)",
+   "This is a 20% decrease in productivity despite higher total output. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-4-5-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.4.5 Economies and diseconomies of scale",
+  "marks": 3,
+  "question": "Explain how expansion may initially reduce but later increase a firm’s long-run average costs. [3 marks]",
+  "modelAnswer": "Larger orders can secure lower unit input prices through purchasing economies. Further expansion can lengthen communication chains and make coordination harder. When these diseconomies outweigh economies, long-run average costs rise.",
+  "markScheme": [
+   "Larger orders can secure lower unit input prices through purchasing economies. (1)",
+   "Further expansion can lengthen communication chains and make coordination harder. (1)",
+   "When these diseconomies outweigh economies, long-run average costs rise. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-4-7-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.4.7 Profit",
+  "marks": 2,
+  "question": "An owner earns £95,000 revenue, pays explicit costs of £72,000 and forgoes a salary of £20,000. Calculate accounting and economic profit assuming no other opportunity costs. [2 marks]",
+  "modelAnswer": "Accounting profit is £95,000 − £72,000 = £23,000. Deduct the forgone salary as an implicit cost to obtain £3,000 economic profit.",
+  "markScheme": [
+   "Accounting profit is £95,000 − £72,000 = £23,000. (1)",
+   "Deduct the forgone salary as an implicit cost to obtain £3,000 economic profit. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-5-1-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.5.1 Market structures",
+  "marks": 2,
+  "question": "Four firms have market shares of 31%, 24%, 17% and 12%. The remaining firms each have less than 5%. Calculate the three-firm concentration ratio and explain what it suggests. [2 marks]",
+  "modelAnswer": "The three largest shares sum to 72%. This high concentration suggests an oligopoly in which leading firms are likely to consider rivals’ reactions.",
+  "markScheme": [
+   "The three largest shares sum to 72%. (1)",
+   "This high concentration suggests an oligopoly in which leading firms are likely to consider rivals’ reactions. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-1-5-6-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.1.5.6 Monopoly and monopoly power",
+  "marks": 3,
+  "question": "Explain why a firm with substantial monopoly power may still be unable to charge any price it chooses while maintaining sales. [3 marks]",
+  "modelAnswer": "A downward-sloping demand curve links a higher price to a smaller quantity demanded. Consumers can reduce consumption or switch to substitutes. If demand is elastic, a price increase reduces total revenue.",
+  "markScheme": [
+   "A downward-sloping demand curve links a higher price to a smaller quantity demanded. (1)",
+   "Consumers can reduce consumption or switch to substitutes. (1)",
+   "If demand is elastic, a price increase reduces total revenue. (1)"
+  ]
+ },
+ {
+  "id": "econ-spec-4-2-5-1-1",
+  "subject": "economics",
+  "year": 12,
+  "topic": "4.2.5.1 Fiscal policy",
+  "marks": 3,
+  "question": "Explain how an increase in government purchases could raise real output by more than the initial spending increase when there is spare capacity. [3 marks]",
+  "modelAnswer": "The purchases directly raise aggregate demand and generate income. Recipients spend part of that income on domestic output, creating further income. Successive rounds of spending create a multiplier effect, with spare capacity allowing production to rise.",
+  "markScheme": [
+   "The purchases directly raise aggregate demand and generate income. (1)",
+   "Recipients spend part of that income on domestic output, creating further income. (1)",
+   "Successive rounds of spending create a multiplier effect, with spare capacity allowing production to rise. (1)"
+  ]
  }
 ]

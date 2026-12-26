@@ -545,5 +545,366 @@
    "(b) Uses half the product of force and extension. (1)",
    "(b) 0.0180 J. (1)"
   ]
+ },
+ {
+  "id": "phys-spec-3-9-1-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.9.1 Telescopes",
+  "marks": 3,
+  "question": "A refracting telescope in normal adjustment has an objective of focal length 1.20 m and an eyepiece of focal length 40 mm. Find the separation and the magnitude of the angular magnification. [3 marks]",
+  "modelAnswer": "The eyepiece focal length is 0.040 m. The separation is the sum of focal lengths, 1.24 m. The magnification magnitude is $1.20/0.040=30$.",
+  "markScheme": [
+   "The eyepiece focal length is 0.040 m. (1)",
+   "The separation is the sum of focal lengths, 1.24 m. (1)",
+   "The magnification magnitude is $1.20/0.040=30$. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-9-2-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.9.2 Classification of stars",
+  "marks": 3,
+  "question": "A star’s thermal spectrum peaks at 580 nm. Estimate the surface temperature using Wien’s constant $2.90\\times10^{-3}$ m K and state how the peak wavelength would change if the temperature doubled. [3 marks]",
+  "modelAnswer": "The peak wavelength is $5.80\\times10^{-7}$ m. Using $T=b/\\lambda$ gives 5000 K. The wavelength would halve to 290 nm.",
+  "markScheme": [
+   "The peak wavelength is $5.80\\times10^{-7}$ m. (1)",
+   "Using $T=b/\\lambda$ gives 5000 K. (1)",
+   "The wavelength would halve to 290 nm. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-9-3-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.9.3 Cosmology",
+  "marks": 3,
+  "question": "A spectral line with a rest wavelength of 500 nm is observed at 505 nm. Estimate the recession speed and distance using $c=3.0\\times10^5$ km/s and a Hubble constant of 70 km/s per Mpc. [3 marks]",
+  "modelAnswer": "The redshift is $5/500=0.010$. For small redshift the speed is approximately $cz=3000$ km/s. The distance is $3000/70\\approx43$ Mpc.",
+  "markScheme": [
+   "The redshift is $5/500=0.010$. (1)",
+   "For small redshift the speed is approximately $cz=3000$ km/s. (1)",
+   "The distance is $3000/70\\approx43$ Mpc. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-10-1-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.10.1 Physics of the eye",
+  "marks": 2,
+  "question": "A model eye forms an image 17 mm behind its lens. Find the increase in lens power needed to focus on an object 25 cm away instead of a distant object. [2 marks]",
+  "modelAnswer": "Using $P=1/u+1/v$, the image distance term is unchanged. The object distance term increases from zero to $1/0.25$, giving an increase of 4 dioptres.",
+  "markScheme": [
+   "Using $P=1/u+1/v$, the image distance term is unchanged. (1)",
+   "The object distance term increases from zero to $1/0.25$, giving an increase of 4 dioptres. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-10-2-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.10.2 Physics of the ear",
+  "marks": 2,
+  "question": "A sound intensity increases by a factor of 1000. Determine the change in intensity level in decibels. [2 marks]",
+  "modelAnswer": "The change is $10\\log_{10}(I_2/I_1)$. This gives an increase of 30 dB.",
+  "markScheme": [
+   "The change is $10\\log_{10}(I_2/I_1)$. (1)",
+   "This gives an increase of 30 dB. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-10-3-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.10.3 Biological measurement",
+  "marks": 2,
+  "question": "An ECG trace has adjacent R peaks 18 mm apart on paper moving at 25 mm per second. Calculate the interval and the corresponding rate in beats per minute. [2 marks]",
+  "modelAnswer": "The interval is $18/25=0.72$ seconds. The rate is $60/0.72\\approx83$ beats per minute.",
+  "markScheme": [
+   "The interval is $18/25=0.72$ seconds. (1)",
+   "The rate is $60/0.72\\approx83$ beats per minute. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-10-4-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.10.4 Non-ionising imaging",
+  "marks": 2,
+  "question": "An ultrasound pulse returns to its transmitter 78 microseconds after emission. The wave speed is 1540 m/s. Estimate the depth of the reflecting boundary. [2 marks]",
+  "modelAnswer": "The pulse covers $1540(78\\times10^{-6})=0.12012$ m. The pulse travels out and back, so the depth is approximately 0.060 m.",
+  "markScheme": [
+   "The pulse covers $1540(78\\times10^{-6})=0.12012$ m. (1)",
+   "The pulse travels out and back, so the depth is approximately 0.060 m. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-10-5-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.10.5 X-ray imaging",
+  "marks": 3,
+  "question": "A narrow X-ray beam falls to one eighth of its original intensity after 12 mm of uniform material. Calculate the half-value thickness and linear attenuation coefficient. [3 marks]",
+  "modelAnswer": "One eighth corresponds to three successive halvings. The half-value thickness is 4 mm. The attenuation coefficient is $\\ln2/4=0.173$ per mm.",
+  "markScheme": [
+   "One eighth corresponds to three successive halvings. (1)",
+   "The half-value thickness is 4 mm. (1)",
+   "The attenuation coefficient is $\\ln2/4=0.173$ per mm. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-10-6-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.10.6 Radionuclide imaging and therapy",
+  "marks": 3,
+  "question": "A radioactive tracer has physical half-life 6 hours and biological half-life 12 hours. Find the effective half-life and the fraction of activity remaining in the body after 8 hours. [3 marks]",
+  "modelAnswer": "The removal constants add, giving $1/T=1/6+1/12$. The effective half-life is 4 hours. After two effective half-lives the fraction is $1/4$.",
+  "markScheme": [
+   "The removal constants add, giving $1/T=1/6+1/12$. (1)",
+   "The effective half-life is 4 hours. (1)",
+   "After two effective half-lives the fraction is $1/4$. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-11-1-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.11.1 Rotational dynamics",
+  "marks": 3,
+  "question": "A flywheel with moment of inertia 0.80 kg m² initially at rest experiences a constant net torque of 4.0 N m for 3.0 s. Find its final angular speed and kinetic energy. [3 marks]",
+  "modelAnswer": "The angular acceleration is $4.0/0.80=5.0$ rad/s². The final angular speed is 15 rad/s. The rotational energy is $0.5(0.80)(15^2)=90$ J.",
+  "markScheme": [
+   "The angular acceleration is $4.0/0.80=5.0$ rad/s². (1)",
+   "The final angular speed is 15 rad/s. (1)",
+   "The rotational energy is $0.5(0.80)(15^2)=90$ J. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-11-2-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.11.2 Thermodynamics and engines",
+  "marks": 3,
+  "question": "A heat engine receives 1500 J per cycle and rejects 950 J to its surroundings. Calculate the useful work per cycle and thermal efficiency. [3 marks]",
+  "modelAnswer": "Internal energy is unchanged over a complete cycle. The net work output is $1500-950=550$ J. Efficiency is $550/1500=0.367$, or 36.7%.",
+  "markScheme": [
+   "Internal energy is unchanged over a complete cycle. (1)",
+   "The net work output is $1500-950=550$ J. (1)",
+   "Efficiency is $550/1500=0.367$, or 36.7%. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-12-1-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.12.1 The discovery of the electron",
+  "marks": 2,
+  "question": "Electrons pass undeflected through mutually perpendicular electric and magnetic fields of 1800 V/m and 0.60 mT. The beam is perpendicular to both fields. Find its speed. [2 marks]",
+  "modelAnswer": "The electric and magnetic forces are equal and opposite, giving $eE=evB$. The speed is $1800/(0.60\\times10^{-3})=3.0\\times10^6$ m/s.",
+  "markScheme": [
+   "The electric and magnetic forces are equal and opposite, giving $eE=evB$. (1)",
+   "The speed is $1800/(0.60\\times10^{-3})=3.0\\times10^6$ m/s. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-12-2-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.12.2 Wave-particle duality",
+  "marks": 3,
+  "question": "An electron is accelerated from rest through a potential difference. Explain the change in its de Broglie wavelength when this potential difference is quadrupled at non-relativistic speeds. [3 marks]",
+  "modelAnswer": "The kinetic energy $eV$ quadruples. Since $p=\\sqrt{2mE_k}$, momentum doubles. The wavelength $h/p$ therefore halves.",
+  "markScheme": [
+   "The kinetic energy $eV$ quadruples. (1)",
+   "Since $p=\\sqrt{2mE_k}$, momentum doubles. (1)",
+   "The wavelength $h/p$ therefore halves. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-12-3-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.12.3 Special relativity",
+  "marks": 2,
+  "question": "A particle with proper mean lifetime 2.4 microseconds moves at $0.80c$ relative to a laboratory. Find its mean lifetime in the laboratory. [2 marks]",
+  "modelAnswer": "The Lorentz factor is $1/\\sqrt{1-0.80^2}=5/3$. The laboratory lifetime is longer by this factor, giving 4.0 microseconds.",
+  "markScheme": [
+   "The Lorentz factor is $1/\\sqrt{1-0.80^2}=5/3$. (1)",
+   "The laboratory lifetime is longer by this factor, giving 4.0 microseconds. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-13-1-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.13.1 Discrete semiconductor devices",
+  "marks": 3,
+  "question": "A reverse-biased Zener diode operating in breakdown maintains 5.1 V across a load. The supply is 12 V with a 230 ohm series resistor. Find the diode current if the load draws 12 mA. [3 marks]",
+  "modelAnswer": "The resistor has a potential difference of 6.9 V. The total current is $6.9/230=0.030$ A. The diode carries $30-12=18$ mA.",
+  "markScheme": [
+   "The resistor has a potential difference of 6.9 V. (1)",
+   "The total current is $6.9/230=0.030$ A. (1)",
+   "The diode carries $30-12=18$ mA. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-13-2-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.13.2 Analogue and digital signals",
+  "marks": 2,
+  "question": "An ideal 8-bit analogue-to-digital converter divides a 5.12 V input range into equal intervals. Determine the number of intervals and width of each. [2 marks]",
+  "modelAnswer": "There are $2^8=256$ intervals. The width is $5.12/256=0.020$ V.",
+  "markScheme": [
+   "There are $2^8=256$ intervals. (1)",
+   "The width is $5.12/256=0.020$ V. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-13-3-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.13.3 Analogue signal processing",
+  "marks": 3,
+  "question": "An LC circuit uses a 10 mH inductor and a 100 nF capacitor. Calculate the resonant frequency. [3 marks]",
+  "modelAnswer": "Use $f=1/(2\\pi\\sqrt{LC})$. The product $LC$ is $10^{-9}$ in SI units. The frequency is approximately 5.03 kHz.",
+  "markScheme": [
+   "Use $f=1/(2\\pi\\sqrt{LC})$. (1)",
+   "The product $LC$ is $10^{-9}$ in SI units. (1)",
+   "The frequency is approximately 5.03 kHz. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-13-4-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.13.4 Operational amplifiers",
+  "marks": 2,
+  "question": "An ideal inverting amplifier has an input resistance of 5 kΩ and a feedback resistance of 60 kΩ. Calculate the output for a 0.20 V input assuming no saturation. [2 marks]",
+  "modelAnswer": "The voltage gain is $-60/5=-12$. The output is $-12(0.20)=-2.4$ V.",
+  "markScheme": [
+   "The voltage gain is $-60/5=-12$. (1)",
+   "The output is $-12(0.20)=-2.4$ V. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-13-5-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.13.5 Digital signal processing",
+  "marks": 2,
+  "question": "A two-input logic circuit has output 1 only when its inputs differ. Name the gate and write the output sequence for inputs 00, 01, 10, 11. [2 marks]",
+  "modelAnswer": "This is an exclusive OR gate. The outputs in order are 0, 1, 1, 0.",
+  "markScheme": [
+   "This is an exclusive OR gate. (1)",
+   "The outputs in order are 0, 1, 1, 0. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-13-6-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.13.6 Data communication systems",
+  "marks": 3,
+  "question": "A system interleaves four channels, each sampled 8000 times per second with 8 bits per sample. Calculate the minimum combined bit rate without overheads and explain how the receiver distinguishes the channels. [3 marks]",
+  "modelAnswer": "One channel requires $8000(8)=64000$ bits per second. Four require 256000 bits per second. A synchronised receiver assigns successive time slots to the corresponding channels.",
+  "markScheme": [
+   "One channel requires $8000(8)=64000$ bits per second. (1)",
+   "Four require 256000 bits per second. (1)",
+   "A synchronised receiver assigns successive time slots to the corresponding channels. (1)"
+  ],
+  "optIn": true
+ },
+ {
+  "id": "phys-spec-3-1-2-1",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.1.2 Limitation of physical measurements",
+  "marks": 3,
+  "question": "A resistance is calculated from a potential difference of 6.0 ± 0.1 V and a current of 0.50 ± 0.02 A. Estimate the maximum percentage uncertainty and absolute uncertainty in the resistance. [3 marks]",
+  "modelAnswer": "The resistance is $6.0/0.50=12$ ohms. For division the percentage uncertainties add, giving about $1.67+4.0=5.67$%. The absolute uncertainty is about $12(0.0567)=0.68$ ohms.",
+  "markScheme": [
+   "The resistance is $6.0/0.50=12$ ohms. (1)",
+   "For division the percentage uncertainties add, giving about $1.67+4.0=5.67$%. (1)",
+   "The absolute uncertainty is about $12(0.0567)=0.68$ ohms. (1)"
+  ]
+ },
+ {
+  "id": "phys-spec-3-3-1-1",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.3.1 Progressive and stationary waves",
+  "marks": 3,
+  "question": "A string of length 0.80 m fixed at both ends resonates at its fundamental frequency of 120 Hz under a tension of 48 N. Find its mass per unit length. [3 marks]",
+  "modelAnswer": "The wavelength is twice the length, 1.60 m. The wave speed is $120(1.60)=192$ m/s. Using $v=\\sqrt{T/\\mu}$ gives $\\mu=48/192^2=1.30\\times10^{-3}$ kg/m.",
+  "markScheme": [
+   "The wavelength is twice the length, 1.60 m. (1)",
+   "The wave speed is $120(1.60)=192$ m/s. (1)",
+   "Using $v=\\sqrt{T/\\mu}$ gives $\\mu=48/192^2=1.30\\times10^{-3}$ kg/m. (1)"
+  ]
+ },
+ {
+  "id": "phys-spec-3-4-1-1",
+  "subject": "physics",
+  "year": 12,
+  "topic": "3.4.1 Force, energy and momentum",
+  "marks": 3,
+  "question": "Two trolleys of masses 2 kg and 3 kg move towards one another at 4 m/s and 1 m/s respectively and stick together. Find their common velocity and loss of kinetic energy. [3 marks]",
+  "modelAnswer": "Taking the 2 kg trolley’s motion as positive gives total momentum $8-3=5$ kg m/s. The final velocity is 1 m/s in the original direction of the 2 kg trolley. Initial kinetic energy is 17.5 J and final kinetic energy is 2.5 J, so 15 J is lost.",
+  "markScheme": [
+   "Taking the 2 kg trolley’s motion as positive gives total momentum $8-3=5$ kg m/s. (1)",
+   "The final velocity is 1 m/s in the original direction of the 2 kg trolley. (1)",
+   "Initial kinetic energy is 17.5 J and final kinetic energy is 2.5 J, so 15 J is lost. (1)"
+  ]
+ },
+ {
+  "id": "phys-spec-3-7-5-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.7.5 Magnetic fields",
+  "marks": 3,
+  "question": "The magnetic flux through each of 200 turns of a coil falls uniformly from 4.0 mWb to zero in 0.050 s. Calculate the induced emf magnitude and explain its polarity. [3 marks]",
+  "modelAnswer": "The change in flux linkage has magnitude $200(0.004)=0.80$ Wb turns. The emf magnitude is $0.80/0.050=16$ V. Its polarity would drive a current producing a field opposing the decrease in flux.",
+  "markScheme": [
+   "The change in flux linkage has magnitude $200(0.004)=0.80$ Wb turns. (1)",
+   "The emf magnitude is $0.80/0.050=16$ V. (1)",
+   "Its polarity would drive a current producing a field opposing the decrease in flux. (1)"
+  ]
+ },
+ {
+  "id": "phys-spec-3-6-2-1",
+  "subject": "physics",
+  "year": 13,
+  "topic": "3.6.2 Thermal physics",
+  "marks": 3,
+  "question": "An insulated heater delivers 50 W to 0.40 kg of liquid for 120 s. The temperature rises by 5.0 K. Estimate the specific heat capacity and explain the effect of unaccounted heat loss. [3 marks]",
+  "modelAnswer": "Energy supplied is $50(120)=6000$ J. Using $c=E/(m\\Delta T)$ gives 3000 J per kg per kelvin. Heat loss would make the energy absorbed by the liquid smaller than the value used, so this calculation would overestimate the specific heat capacity.",
+  "markScheme": [
+   "Energy supplied is $50(120)=6000$ J. (1)",
+   "Using $c=E/(m\\Delta T)$ gives 3000 J per kg per kelvin. (1)",
+   "Heat loss would make the energy absorbed by the liquid smaller than the value used, so this calculation would overestimate the specific heat capacity. (1)"
+  ]
  }
 ]

@@ -550,5 +550,161 @@
   "aliases": [
    "Algorithms"
   ]
+ },
+ {
+  "id": "3-1-1-problem-identification",
+  "code": "3.1.1",
+  "name": "3.1.1 Problem identification",
+  "unit": "3.1 Project analysis (project skills)",
+  "year": 13,
+  "keywords": [
+   "problem identification"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-1-2-stakeholders",
+  "code": "3.1.2",
+  "name": "3.1.2 Stakeholders",
+  "unit": "3.1 Project analysis (project skills)",
+  "year": 13,
+  "keywords": [
+   "stakeholders"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-1-3-researching-the-problem",
+  "code": "3.1.3",
+  "name": "3.1.3 Researching the problem",
+  "unit": "3.1 Project analysis (project skills)",
+  "year": 13,
+  "keywords": [
+   "researching the problem"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-1-4-specifying-the-proposed-solution",
+  "code": "3.1.4",
+  "name": "3.1.4 Specifying the proposed solution",
+  "unit": "3.1 Project analysis (project skills)",
+  "year": 13,
+  "keywords": [
+   "specifying the proposed solution"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-2-1-decomposing-the-problem",
+  "code": "3.2.1",
+  "name": "3.2.1 Decomposing the problem",
+  "unit": "3.2 Project design (project skills)",
+  "year": 13,
+  "keywords": [
+   "decomposing the problem"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-2-2-describing-the-solution",
+  "code": "3.2.2",
+  "name": "3.2.2 Describing the solution",
+  "unit": "3.2 Project design (project skills)",
+  "year": 13,
+  "keywords": [
+   "describing the solution"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-2-3-planning-the-testing-approach",
+  "code": "3.2.3",
+  "name": "3.2.3 Planning the testing approach",
+  "unit": "3.2 Project design (project skills)",
+  "year": 13,
+  "keywords": [
+   "planning the testing approach"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-3-1-iterative-development",
+  "code": "3.3.1",
+  "name": "3.3.1 Iterative development",
+  "unit": "3.3 Developing the solution (project skills)",
+  "year": 13,
+  "keywords": [
+   "iterative development"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-3-2-testing-during-development",
+  "code": "3.3.2",
+  "name": "3.3.2 Testing during development",
+  "unit": "3.3 Developing the solution (project skills)",
+  "year": 13,
+  "keywords": [
+   "testing during development"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-4-1-testing-for-evaluation",
+  "code": "3.4.1",
+  "name": "3.4.1 Testing for evaluation",
+  "unit": "3.4 Project evaluation (project skills)",
+  "year": 13,
+  "keywords": [
+   "testing for evaluation"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-4-2-evaluating-success",
+  "code": "3.4.2",
+  "name": "3.4.2 Evaluating success",
+  "unit": "3.4 Project evaluation (project skills)",
+  "year": 13,
+  "keywords": [
+   "evaluating success"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-4-3-describing-the-final-product",
+  "code": "3.4.3",
+  "name": "3.4.3 Describing the final product",
+  "unit": "3.4 Project evaluation (project skills)",
+  "year": 13,
+  "keywords": [
+   "describing the final product"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-4-4-maintenance-and-development",
+  "code": "3.4.4",
+  "name": "3.4.4 Maintenance and development",
+  "unit": "3.4 Project evaluation (project skills)",
+  "year": 13,
+  "keywords": [
+   "maintenance and development"
+  ],
+  "aliases": [],
+  "optIn": true
  }
 ]

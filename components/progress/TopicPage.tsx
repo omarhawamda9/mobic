@@ -18,7 +18,7 @@ const RATINGS: { id: Rating; label: string }[] = [
 ];
 
 export default function TopicPage({ subject, year, topicId, from, onBack, actions, embedded = false, onChange }: { subject: Subject; year: 12 | 13; topicId: string; from: "progress" | "notes"; onBack: () => void; actions: ProgressActions; embedded?: boolean; onChange?: () => void }) {
-  const { strengths, content, notes, terms, refresh, counts } = useProgress(subject, year);
+  const { strengths, content, notes, terms, refresh, counts } = useProgress(subject, year, true);
   const noteRef = useRef<HTMLDivElement>(null);
   const topic = getTopic(subject, topicId);
   const s = strengths.find((x) => x.topic.id === topicId);

@@ -262,6 +262,7 @@ type NQ = {
   year: number;
   marks: number;
   stem: string;
+  optIn?: boolean;
   parts: NPart[];
   model: string;
   ms: string[];
@@ -310,6 +311,7 @@ const toNQ = (q: ExamQuestion, i: number): NQ => {
     model: asText(r.modelAnswer),
     ms: asLines(r.markScheme),
     diagram: asText(r.diagram).trim(),
+    optIn: q.optIn,
     papers: asPapers(r.papers),
   };
 };
@@ -1813,7 +1815,7 @@ function ExamView({
   const filtered = activePaper
     ? pool.filter((q) => q.papers?.includes(activePaper))
     : allTopics
-      ? pool
+      ? pool.filter(q => !q.optIn)
       : pool.filter((q) => sel.includes(q.topic));
 
   const topicKeys = (names: string[]) => allTopicsOf(subject).filter(t => names.includes(t.name)).map(t => t.id).join(",");

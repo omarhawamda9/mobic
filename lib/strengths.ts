@@ -50,8 +50,9 @@ const pctOf = (list: Evidence[], now: number, decay: boolean) => {
   return m ? (g / m) * 100 : null;
 };
 
-export function computeStrengths(subject: Subject, year: 12 | 13, evidence: Evidence[], ratings: Record<string, Rating>, now = Date.now()): TopicStrength[] {
-  return topicsFor(subject, year).map((topic) => {
+export function computeStrengths(subject: Subject, year: 12 | 13, evidence: Evidence[], ratings: Record<string, Rating>, now = Date.now(), includeOptions = false): TopicStrength[] {
+  // Unchosen options must not lower coverage or drive recommendations.
+  return topicsFor(subject, year).filter(t => includeOptions || !t.optIn || evidence.some(e => e.s === subject && e.k === t.id)).map((topic) => {
     const mine = evidence.filter((e) => e.s === subject && e.k === topic.id);
     const n = mine.length;
     const pct = n >= MIN_EVIDENCE ? pctOf(mine, now, true) : null;
