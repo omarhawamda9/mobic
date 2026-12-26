@@ -1,8 +1,13 @@
 import type { MetadataRoute } from "next";
-import { GAMES } from "@/lib/games";
+import { info } from "@/lib/info";
+import { libraryPages } from "@/lib/libraryPages";
+import { origin, tools } from "@/lib/publicSite";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "notes", "flashcards", "practice", "papers", "practicals", "games", "blitz", "chess", "leaderboard",
-    ...GAMES.filter(g => g.kind === "content" && g.status === "available").map(g => "games/" + g.id)];
-  return pages.map(page => ({url:"https://www.mobicai.com/" + page, changeFrequency:"weekly", priority:page ? 0.7 : 1}));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const paths = [
+    ...tools.map(([path]) => path),
+    ...Object.keys(info).map((slug) => "/info/" + slug),
+    ...(await libraryPages()).map((p) => ["/revision", ...p.path].join("/")),
+  ];
+  return paths.map((path) => ({ url: origin + path }));
 }
