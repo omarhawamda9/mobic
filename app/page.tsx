@@ -23,7 +23,7 @@ import { needsSupport, supportMessage } from "@/lib/studentSupport";
 import PaperAnswer from "@/components/PaperAnswer";
 import { compressImage, MAX_IMAGES } from "@/lib/photos";
 import ExamDiagram from "@/components/ExamDiagram";
-import LegalLinks from "@/components/LegalLinks";
+import { Overview } from "@/components/site/PublicPage";
 import ChatHistory from "@/components/ChatHistory";
 import InstallApp, { OfflineNotice } from "@/components/InstallApp";
 import rehypeKatex from "rehype-katex";
@@ -2430,7 +2430,9 @@ export default function Page() {
 }
 
 function LoadingApp() {
-  return <main role="status" className="grid min-h-dvh place-items-center bg-[color:var(--m-canvas)] text-[color:var(--m-text)]">Opening Mobic…</main>;
+  const path = usePathname();
+  return <><div role="status" className="opening grid min-h-dvh place-items-center bg-[color:var(--m-canvas)] text-[color:var(--m-text)]">Opening Mobic…</div>
+    <Overview path={path} /></>;
 }
 
 function StudyApp() {
@@ -3229,7 +3231,6 @@ function StudyApp() {
         <NavItem href={pageUrl("home",subject,year,{panel:"settings"})} active={false} onClick={() => { setSettingsOpen(true); setNav(false); }} icon={<SettingsIcon />}>
           Settings
         </NavItem>
-        <div className="m-sidebar-legal px-1"><LegalLinks /></div>
       </div>
     </aside>
   );

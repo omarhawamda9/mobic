@@ -1,3 +1,4 @@
+import { origin } from "@/lib/publicSite";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -6,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://www.mobicai.com/sitemap.xml",
+    sitemap: origin + "/sitemap.xml",
   };
 }

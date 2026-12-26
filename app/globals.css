@@ -251,7 +251,6 @@ body:has([data-mobic]) { overflow: hidden; }
 @container menu (height < 25rem) {
   .m-sidebar-menu nav > div { display: none; }
 }
-.m-sidebar-legal > div { column-gap: .625rem; justify-content: space-between; }
 .m-settings {
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -525,4 +524,262 @@ html[data-motion="reduce"] :is(.match-deal, .blitz-lobby section > div > div) { 
   .setup-step li:has([role="group"]) { display: flex; align-items: center; gap: .5rem; }
   .setup-step li [role="group"] { flex: none; flex-direction: column; gap: .125rem; }
   .setup-step li [role="group"] button { min-height: 1.75rem; font-size: .75rem; }
+}
+
+/* The public directory also works before hydration and without scripts. */
+@media (scripting: none) {
+  .opening {
+    display: none;
+  }
+}
+.site-page,
+.directory {
+  --paper: #101522;
+  --copy: #edf1f8;
+  --secondary: #b1bcd0;
+  --rule: #ffffff26;
+  --link: #aac5ff;
+  background: var(--paper);
+  color: var(--copy);
+  overflow-wrap: anywhere;
+}
+html:is([data-theme="light"], [data-theme="warm"]) :is(.site-page, .directory) {
+  --paper: #fafbfd;
+  --copy: #152039;
+  --secondary: #485670;
+  --rule: #18234126;
+  --link: #274f9e;
+}
+html[data-theme="warm"] :is(.site-page, .directory) {
+  --paper: #fbf4e6;
+}
+html[data-theme="contrast"] :is(.site-page, .directory) {
+  --paper: black;
+  --copy: white;
+  --secondary: white;
+  --rule: white;
+}
+.site-page {
+  min-height: 100dvh;
+  padding: 0 clamp(1.2rem, 6vw, 6rem) 2rem;
+}
+.site-page > header,
+.site-footer,
+.directory-head,
+.credit {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.site-page > header,
+.site-footer {
+  margin: auto;
+  max-width: 70rem;
+}
+.site-page > header {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+.site-page > header a:first-child {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.site-page main {
+  max-width: 44rem;
+  margin: clamp(2.5rem, 7vw, 5rem) auto 5rem;
+  line-height: 1.75;
+}
+.site-page h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin-bottom: 1.6rem;
+}
+.site-page main :is(h2, h3) {
+  font-weight: 600;
+  margin: 2rem 0 0.5rem;
+  line-height: 1.35;
+  font-size: 1.2rem;
+}
+.site-page main p {
+  margin: 0.7rem 0;
+}
+.site-page main a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-page main :is(ol, ul) {
+  padding-left: 1.3em;
+  list-style: revert;
+}
+.site-page main details {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.site-page summary {
+  cursor: pointer;
+  color: var(--link);
+}
+.site-page main :is(label, input, textarea, select) {
+  display: block;
+  width: 100%;
+  margin: 0.6rem 0;
+}
+.site-page main :is(input, textarea, select, button) {
+  padding: 0.6rem 0.8rem;
+  background: var(--paper);
+  border: 1px solid var(--secondary);
+  border-radius: 0.45rem;
+}
+.site-page main button {
+  background: var(--copy);
+  color: var(--paper);
+  margin-top: 0.8rem;
+}
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 2rem;
+  font-size: 0.87rem;
+  color: var(--secondary);
+}
+.site-footer nav {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+.site-footer h2 {
+  font-weight: 600;
+  color: var(--copy);
+  margin-bottom: 0.7rem;
+}
+.site-footer nav a {
+  display: block;
+  padding: 0.38rem 0;
+  width: fit-content;
+}
+.site-footer a:hover,
+.site-page > header a:hover,
+.directory button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--copy);
+}
+.credit {
+  width: 100%;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  margin-top: 1rem;
+  row-gap: 0.4rem;
+}
+.site-footer > p,
+.credit {
+  font-size: 0.8rem;
+}
+.directory {
+  margin: auto auto 0;
+  width: min(100%, 65rem);
+  max-width: 100%;
+  max-height: 85dvh;
+  overscroll-behavior: contain;
+  padding: 0 clamp(1.2rem, 4vw, 3rem) max(1.4rem, env(safe-area-inset-bottom));
+  border-radius: 1rem 1rem 0 0;
+  border: 1px solid var(--rule);
+}
+.directory::backdrop {
+  background: #03081285;
+}
+.directory-head {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding: 0.5rem 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.directory-head button {
+  padding: 0.65rem 0.1rem;
+  color: var(--link);
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduce"]) .directory[open] {
+    animation: directory-in 0.18s ease-out;
+  }
+}
+@keyframes directory-in {
+  from {
+    transform: translateY(2rem);
+    opacity: 0;
+  }
+}
+@media (max-width: 700px) {
+  .site-footer nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+  .site-footer nav a {
+    padding: 0.55rem 0;
+  }
+}
+
+.directory nav:has(details) {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.directory details {
+  border-bottom: 1px solid var(--rule);
+}
+.directory summary {
+  padding: 0.8rem 0;
+  cursor: pointer;
+  color: var(--copy);
+}
+.directory details a {
+  padding-left: 1rem;
+}
+@media (scripting: enabled) {
+  body:has(.opening) {
+    overflow: hidden;
+  }
+  .opening {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: var(--m-canvas, #101522);
+  }
+  html:is([data-theme="light"], [data-theme="warm"]) .opening {
+    background: #fafbfd;
+    color: #152039;
+  }
+}
+/* A blocked app bundle should never trap a reader on the splash screen. */
+@media (scripting: enabled) {
+  body:has(.opening) {
+    animation: allow-reading 0s 5s forwards;
+  }
+  .opening {
+    animation: end-opening 0s 5s forwards;
+  }
+}
+@keyframes allow-reading {
+  to {
+    overflow: auto;
+  }
+}
+@keyframes end-opening {
+  to {
+    visibility: hidden;
+  }
+}
+@media (scripting: none) {
+  .site-page form {
+    display: none;
+  }
 }
