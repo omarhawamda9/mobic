@@ -435,5 +435,245 @@
    "control rod"
   ],
   "aliases": []
+ },
+ {
+  "id": "3-9-1-telescopes",
+  "code": "3.9.1",
+  "name": "3.9.1 Telescopes",
+  "unit": "3.9 Astrophysics (option)",
+  "year": 13,
+  "keywords": [
+   "telescopes"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-9-2-classification-of-stars",
+  "code": "3.9.2",
+  "name": "3.9.2 Classification of stars",
+  "unit": "3.9 Astrophysics (option)",
+  "year": 13,
+  "keywords": [
+   "classification of stars"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-9-3-cosmology",
+  "code": "3.9.3",
+  "name": "3.9.3 Cosmology",
+  "unit": "3.9 Astrophysics (option)",
+  "year": 13,
+  "keywords": [
+   "cosmology"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-10-1-physics-of-the-eye",
+  "code": "3.10.1",
+  "name": "3.10.1 Physics of the eye",
+  "unit": "3.10 Medical physics (option)",
+  "year": 13,
+  "keywords": [
+   "physics of the eye"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-10-2-physics-of-the-ear",
+  "code": "3.10.2",
+  "name": "3.10.2 Physics of the ear",
+  "unit": "3.10 Medical physics (option)",
+  "year": 13,
+  "keywords": [
+   "physics of the ear"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-10-3-biological-measurement",
+  "code": "3.10.3",
+  "name": "3.10.3 Biological measurement",
+  "unit": "3.10 Medical physics (option)",
+  "year": 13,
+  "keywords": [
+   "biological measurement"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-10-4-non-ionising-imaging",
+  "code": "3.10.4",
+  "name": "3.10.4 Non-ionising imaging",
+  "unit": "3.10 Medical physics (option)",
+  "year": 13,
+  "keywords": [
+   "non-ionising imaging"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-10-5-x-ray-imaging",
+  "code": "3.10.5",
+  "name": "3.10.5 X-ray imaging",
+  "unit": "3.10 Medical physics (option)",
+  "year": 13,
+  "keywords": [
+   "x-ray imaging"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-10-6-radionuclide-imaging-and-therapy",
+  "code": "3.10.6",
+  "name": "3.10.6 Radionuclide imaging and therapy",
+  "unit": "3.10 Medical physics (option)",
+  "year": 13,
+  "keywords": [
+   "radionuclide imaging and therapy"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-11-1-rotational-dynamics",
+  "code": "3.11.1",
+  "name": "3.11.1 Rotational dynamics",
+  "unit": "3.11 Engineering physics (option)",
+  "year": 13,
+  "keywords": [
+   "rotational dynamics"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-11-2-thermodynamics-and-engines",
+  "code": "3.11.2",
+  "name": "3.11.2 Thermodynamics and engines",
+  "unit": "3.11 Engineering physics (option)",
+  "year": 13,
+  "keywords": [
+   "thermodynamics and engines"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-12-1-the-discovery-of-the-electron",
+  "code": "3.12.1",
+  "name": "3.12.1 The discovery of the electron",
+  "unit": "3.12 Turning points in physics (option)",
+  "year": 13,
+  "keywords": [
+   "the discovery of the electron"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-12-2-wave-particle-duality",
+  "code": "3.12.2",
+  "name": "3.12.2 Wave-particle duality",
+  "unit": "3.12 Turning points in physics (option)",
+  "year": 13,
+  "keywords": [
+   "wave-particle duality"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-12-3-special-relativity",
+  "code": "3.12.3",
+  "name": "3.12.3 Special relativity",
+  "unit": "3.12 Turning points in physics (option)",
+  "year": 13,
+  "keywords": [
+   "special relativity"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-13-1-discrete-semiconductor-devices",
+  "code": "3.13.1",
+  "name": "3.13.1 Discrete semiconductor devices",
+  "unit": "3.13 Electronics (option)",
+  "year": 13,
+  "keywords": [
+   "discrete semiconductor devices"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-13-2-analogue-and-digital-signals",
+  "code": "3.13.2",
+  "name": "3.13.2 Analogue and digital signals",
+  "unit": "3.13 Electronics (option)",
+  "year": 13,
+  "keywords": [
+   "analogue and digital signals"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-13-3-analogue-signal-processing",
+  "code": "3.13.3",
+  "name": "3.13.3 Analogue signal processing",
+  "unit": "3.13 Electronics (option)",
+  "year": 13,
+  "keywords": [
+   "analogue signal processing"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-13-4-operational-amplifiers",
+  "code": "3.13.4",
+  "name": "3.13.4 Operational amplifiers",
+  "unit": "3.13 Electronics (option)",
+  "year": 13,
+  "keywords": [
+   "operational amplifiers"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-13-5-digital-signal-processing",
+  "code": "3.13.5",
+  "name": "3.13.5 Digital signal processing",
+  "unit": "3.13 Electronics (option)",
+  "year": 13,
+  "keywords": [
+   "digital signal processing"
+  ],
+  "aliases": [],
+  "optIn": true
+ },
+ {
+  "id": "3-13-6-data-communication-systems",
+  "code": "3.13.6",
+  "name": "3.13.6 Data communication systems",
+  "unit": "3.13 Electronics (option)",
+  "year": 13,
+  "keywords": [
+   "data communication systems"
+  ],
+  "aliases": [],
+  "optIn": true
  }
 ]

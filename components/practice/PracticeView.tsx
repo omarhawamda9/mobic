@@ -37,7 +37,7 @@ export default function PracticeView({
   onOpenTopic: (topicId: string) => void;
 }) {
   const { data: bank, failed } = useContent(() => loadQuestions(subject), subject);
-  const { units, counts } = useProgress(subject, year);
+  const { units, counts } = useProgress(subject, year, true);
   const [tests, setTests] = useState<Test[]>([]);
   const [active, setActive] = useState<Test | null>(null);
   const [query] = useState(() => new URLSearchParams(location.search));

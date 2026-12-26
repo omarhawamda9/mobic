@@ -58,3 +58,25 @@ test("feedback validates input, uses a fixed recipient and handles unavailable d
   mock.mock.mockImplementation(async () => new Response(null, { status: 500 }));
   assert.equal((await send(valid)).status, 502);
 });
+
+import { buildQuestionSet } from "../lib/practice";
+import { computeStrengths } from "../lib/strengths";
+
+test("each topic is selectable in its first year and optional material stays out of mixed sets", async () => {
+  for (const { id } of SUBJECT_LIST) {
+    const bank = await loadQuestions(id);
+    const all = { topicNames: [], lengths: [], count: bank.length, year: 13 as const };
+    const mixed = buildQuestionSet(bank, all, new Set());
+    assert.ok(mixed.every(q => !q.optIn));
+    assert.equal(mixed.length, bank.filter(q => !q.optIn).length);
+    const initial = computeStrengths(id, 13, [], {});
+    assert.ok(initial.every(s => !s.topic.optIn));
+    for (const { topics } of unitsFor(id)) {
+      for (const topic of topics) {
+        const selected = buildQuestionSet(bank, { ...all, year: topic.year, topicNames: [topic.name] }, new Set());
+        assert.ok(selected.length > 0, topic.name);
+        assert.ok(selected.every(q => q.topic === topic.name && q.year <= topic.year));
+      }
+    }
+  }
+});

@@ -95,6 +95,7 @@ export interface BuildOptions {
 export function buildQuestionSet(bank: PaperQuestion[], o: BuildOptions, attempted: Set<string>): PaperQuestion[] {
   let pool = bank.filter((q) => q.year <= o.year);
   if (o.topicNames.length) pool = pool.filter((q) => o.topicNames.includes(q.topic));
+  else if (!o.savedOnly) pool = pool.filter(q => !q.optIn);
   if (o.lengths.length) pool = pool.filter((q) => o.lengths.includes(lengthOf(q.marks)));
   if (o.savedOnly) pool = pool.filter((q) => o.saved?.includes(q.id));
   const fresh = shuffled(pool.filter((q) => !attempted.has(q.id)));

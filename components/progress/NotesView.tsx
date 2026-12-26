@@ -15,7 +15,7 @@ import { useProgress } from "./useProgress";
  * On smaller screens: the tree is the page, and a topic opens on its own page.
  */
 export default function NotesView({ subject, year, onOpenTopic, actions }: { subject: Subject; year: 12 | 13; onOpenTopic: (id: string) => void; actions: ProgressActions }) {
-  const { strengths, units, notes, counts, refresh } = useProgress(subject, year);
+  const { strengths, units, notes, counts, refresh } = useProgress(subject, year, true);
   const { ref, wide } = useMinWidth(770);
   const article = useRef<HTMLDivElement>(null);
   const picked = useSearchParams().get("topic");

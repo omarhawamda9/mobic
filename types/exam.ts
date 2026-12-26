@@ -5,6 +5,8 @@ export interface ExamQuestion {
   year: 12 | 13;
   topic: string;
   marks: number;
+  /** Selected explicitly, excluded from mixed sessions. */
+  optIn?: boolean;
   question: string;
   diagram?: string;
   modelAnswer: string;

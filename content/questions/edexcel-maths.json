@@ -3438,5 +3438,638 @@
    "M1: Correct logarithms with inequality reversed or checks consecutive values.",
    "A1: Year 9."
   ]
+ },
+ {
+  "id": "math-spec-pure-2-1-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 2.1 Laws of indices",
+  "marks": 2,
+  "question": "Simplify $(27x^6)^{2/3}x^{-3}$ for $x>0$. [2 marks]",
+  "modelAnswer": "The fractional power gives $9x^4$. Multiplying by $x^{-3}$ gives $9x$.",
+  "markScheme": [
+   "The fractional power gives $9x^4$. (1)",
+   "Multiplying by $x^{-3}$ gives $9x$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-2-4-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 2.4 Simultaneous equations",
+  "marks": 3,
+  "question": "Find both intersections of $y=x^2-2$ and $y=x+4$. [3 marks]",
+  "modelAnswer": "Equating gives $x^2-x-6=0$. Factorising gives $(x-3)(x+2)=0$. The points are $(3,7)$ and $(-2,2)$.",
+  "markScheme": [
+   "Equating gives $x^2-x-6=0$. (1)",
+   "Factorising gives $(x-3)(x+2)=0$. (1)",
+   "The points are $(3,7)$ and $(-2,2)$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-2-5-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 2.5 Inequalities",
+  "marks": 2,
+  "question": "Solve $x^2-5x+4<0$ together with $2x\\ge5$. [2 marks]",
+  "modelAnswer": "The quadratic is negative between its roots, so $1<x<4$. Intersecting with $x\\ge 5/2$ gives $5/2\\le x<4$.",
+  "markScheme": [
+   "The quadratic is negative between its roots, so $1<x<4$. (1)",
+   "Intersecting with $x\\ge 5/2$ gives $5/2\\le x<4$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-2-11-1",
+  "subject": "maths",
+  "year": 13,
+  "topic": "Pure 2.11 Functions in modelling",
+  "marks": 2,
+  "question": "A taxi charges £4 plus £1.80 per kilometre for trips up to 30 km. Model the fare as a function of distance and state why the model cannot predict the fare for 40 km. [2 marks]",
+  "modelAnswer": "The fare in pounds is $F(d)=4+1.8d$. The stated domain is $0\\le d\\le30$, so the tariff at 40 km is unknown.",
+  "markScheme": [
+   "The fare in pounds is $F(d)=4+1.8d$. (1)",
+   "The stated domain is $0\\le d\\le30$, so the tariff at 40 km is unknown. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-3-4-1",
+  "subject": "maths",
+  "year": 13,
+  "topic": "Pure 3.4 Parametric equations in modelling",
+  "marks": 3,
+  "question": "A ball follows $x=8t$, $y=12t-5t^2$ in metres until it returns to ground level. Find its horizontal range. [3 marks]",
+  "modelAnswer": "Setting $y=0$ gives $t(12-5t)=0$. The non-zero time is 2.4 seconds. The range is $8(2.4)=19.2$ m.",
+  "markScheme": [
+   "Setting $y=0$ gives $t(12-5t)=0$. (1)",
+   "The non-zero time is 2.4 seconds. (1)",
+   "The range is $8(2.4)=19.2$ m. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-4-6-1",
+  "subject": "maths",
+  "year": 13,
+  "topic": "Pure 4.6 Sequences and series in modelling",
+  "marks": 3,
+  "question": "A machine costs £18,000 and loses 15% of its value each year. Find the first year-end at which it is worth less than £10,000. [3 marks]",
+  "modelAnswer": "After $n$ years its value is $18000(0.85)^n$. The inequality gives $n>\\ln(10/18)/\\ln(0.85)\\approx3.62$. The first such year-end is year 4.",
+  "markScheme": [
+   "After $n$ years its value is $18000(0.85)^n$. (1)",
+   "The inequality gives $n>\\ln(10/18)/\\ln(0.85)\\approx3.62$. (1)",
+   "The first such year-end is year 4. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-5-3-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 5.3 Trigonometric functions and graphs",
+  "marks": 2,
+  "question": "Find the period and range of $y=3-2\\cos(4x)$, with $x$ in radians. [2 marks]",
+  "modelAnswer": "The period is $2\\pi/4=\\pi/2$. The range is $1\\le y\\le5$.",
+  "markScheme": [
+   "The period is $2\\pi/4=\\pi/2$. (1)",
+   "The range is $1\\le y\\le5$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-5-5-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 5.5 Trigonometric identities",
+  "marks": 2,
+  "question": "Simplify $(1-\\cos^2 x)/\\tan x$ wherever defined. [2 marks]",
+  "modelAnswer": "Use $1-\\cos^2 x=\\sin^2 x$. Dividing by $\\sin x/\\cos x$ gives $\\sin x\\cos x$.",
+  "markScheme": [
+   "Use $1-\\cos^2 x=\\sin^2 x$. (1)",
+   "Dividing by $\\sin x/\\cos x$ gives $\\sin x\\cos x$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-5-7-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 5.7 Solving trigonometric equations",
+  "marks": 3,
+  "question": "Solve $2\\sin^2 x=\\sin x$ for $0\\le x<2\\pi$. [3 marks]",
+  "modelAnswer": "Factorise to get $\\sin x(2\\sin x-1)=0$. The zero branch gives $0,\\pi$. The other branch gives $\\pi/6,5\\pi/6$.",
+  "markScheme": [
+   "Factorise to get $\\sin x(2\\sin x-1)=0$. (1)",
+   "The zero branch gives $0,\\pi$. (1)",
+   "The other branch gives $\\pi/6,5\\pi/6$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-5-9-1",
+  "subject": "maths",
+  "year": 13,
+  "topic": "Pure 5.9 Trigonometry in context",
+  "marks": 3,
+  "question": "Water depth in metres is $D=5+2\\cos(\\pi t/6)$, where $t$ is hours after noon. Find when the depth first falls to 4 m. [3 marks]",
+  "modelAnswer": "Set $\\cos(\\pi t/6)=-1/2$. The first positive angle is $2\\pi/3$, so $t=4$. The time is 4 pm.",
+  "markScheme": [
+   "Set $\\cos(\\pi t/6)=-1/2$. (1)",
+   "The first positive angle is $2\\pi/3$, so $t=4$. (1)",
+   "The time is 4 pm. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-6-1-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 6.1 Exponential functions",
+  "marks": 3,
+  "question": "A population follows $P=800e^{kt}$. After 5 years it is 1200. Find the exact value of $k$ and predict the population after 10 years. [3 marks]",
+  "modelAnswer": "Substitution gives $e^{5k}=3/2$. Hence $k=\\ln(3/2)/5$. After 10 years the model gives $800(3/2)^2=1800$.",
+  "markScheme": [
+   "Substitution gives $e^{5k}=3/2$. (1)",
+   "Hence $k=\\ln(3/2)/5$. (1)",
+   "After 10 years the model gives $800(3/2)^2=1800$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-6-2-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 6.2 Gradient of e^kx",
+  "marks": 2,
+  "question": "Find the gradient of $y=5e^{-2x}$ at $x=\\ln 2$. [2 marks]",
+  "modelAnswer": "Differentiation gives $-10e^{-2x}$. At $\\ln 2$ the gradient is $-10/4=-5/2$.",
+  "markScheme": [
+   "Differentiation gives $-10e^{-2x}$. (1)",
+   "At $\\ln 2$ the gradient is $-10/4=-5/2$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-6-3-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 6.3 Definition of a logarithm",
+  "marks": 2,
+  "question": "Given $\\log_a 81=4$, determine the real logarithm base $a$. [2 marks]",
+  "modelAnswer": "By definition $a^4=81$. A logarithm base must be positive, so $a=3$.",
+  "markScheme": [
+   "By definition $a^4=81$. (1)",
+   "A logarithm base must be positive, so $a=3$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-6-4-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 6.4 Laws of logarithms",
+  "marks": 3,
+  "question": "Solve $\\log_2(x-1)+\\log_2(x+1)=3$. [3 marks]",
+  "modelAnswer": "The domain requires $x>1$. Combining logs gives $x^2-1=8$. Only $x=3$ satisfies the domain.",
+  "markScheme": [
+   "The domain requires $x>1$. (1)",
+   "Combining logs gives $x^2-1=8$. (1)",
+   "Only $x=3$ satisfies the domain. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-7-1-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 7.1 The derivative and the second derivative",
+  "marks": 3,
+  "question": "For $f(x)=x^3-6x^2$, classify the stationary point at $x=4$. [3 marks]",
+  "modelAnswer": "The derivative $3x^2-12x$ vanishes at 4. The second derivative is $6x-12$. Its value is 12, so the point is a local minimum.",
+  "markScheme": [
+   "The derivative $3x^2-12x$ vanishes at 4. (1)",
+   "The second derivative is $6x-12$. (1)",
+   "Its value is 12, so the point is a local minimum. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-7-2-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 7.2 Differentiating powers of x",
+  "marks": 2,
+  "question": "Differentiate $y=6\\sqrt{x}-4/x^2$ for $x>0$. [2 marks]",
+  "modelAnswer": "Rewrite as $6x^{1/2}-4x^{-2}$. The derivative is $3x^{-1/2}+8x^{-3}$.",
+  "markScheme": [
+   "Rewrite as $6x^{1/2}-4x^{-2}$. (1)",
+   "The derivative is $3x^{-1/2}+8x^{-3}$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-7-6-1",
+  "subject": "maths",
+  "year": 13,
+  "topic": "Pure 7.6 Constructing differential equations",
+  "marks": 3,
+  "question": "The rate at which a tank fills is proportional to its unused capacity. Its capacity is 500 litres and it gains 12 litres per minute when it holds 200 litres. Form a differential equation for volume $V$. [3 marks]",
+  "modelAnswer": "Write $dV/dt=k(500-V)$. Substitution gives $12=300k$. Thus $dV/dt=0.04(500-V)$ for time in minutes.",
+  "markScheme": [
+   "Write $dV/dt=k(500-V)$. (1)",
+   "Substitution gives $12=300k$. (1)",
+   "Thus $dV/dt=0.04(500-V)$ for time in minutes. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-8-1-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 8.1 The Fundamental Theorem of Calculus",
+  "marks": 2,
+  "question": "For $x>0$, let $F(x)=\\int_1^x (t^3+\\sqrt t)\\,dt$. Find $F'(4)$ without integrating. [2 marks]",
+  "modelAnswer": "The fundamental theorem gives $F'(x)=x^3+\\sqrt x$. Hence $F'(4)=64+2=66$.",
+  "markScheme": [
+   "The fundamental theorem gives $F'(x)=x^3+\\sqrt x$. (1)",
+   "Hence $F'(4)=64+2=66$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-8-2-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 8.2 Integrating powers of x",
+  "marks": 3,
+  "question": "Given $dy/dx=6x^2-4x^{-2}$ and $y=9$ at $x=1$, find $y$ for $x>0$. [3 marks]",
+  "modelAnswer": "Integrating gives $y=2x^3+4/x+C$. Substitution gives $C=3$. Hence $y=2x^3+4/x+3$.",
+  "markScheme": [
+   "Integrating gives $y=2x^3+4/x+C$. (1)",
+   "Substitution gives $C=3$. (1)",
+   "Hence $y=2x^3+4/x+3$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-8-8-1",
+  "subject": "maths",
+  "year": 13,
+  "topic": "Pure 8.8 Interpreting differential equation solutions",
+  "marks": 2,
+  "question": "A cooling model gives $T=18+62e^{-0.2t}$ in degrees Celsius for $t\\ge0$. Explain whether the model predicts a temperature of 18°C in finite time. [2 marks]",
+  "modelAnswer": "The exponential term is positive at every finite time, so $T>18$. It approaches zero as time increases, so 18°C is the limiting temperature.",
+  "markScheme": [
+   "The exponential term is positive at every finite time, so $T>18$. (1)",
+   "It approaches zero as time increases, so 18°C is the limiting temperature. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-9-5-1",
+  "subject": "maths",
+  "year": 13,
+  "topic": "Pure 9.5 Numerical methods in context",
+  "marks": 2,
+  "question": "A container model gives volume $V=h^3+2h$ litres at height $h$ dm. Use one Newton–Raphson step from $h=2$ to estimate the height for 10 litres. [2 marks]",
+  "modelAnswer": "Use $f(h)=h^3+2h-10$ and $f'(h)=3h^2+2$. The next estimate is $2-2/14=13/7$ dm.",
+  "markScheme": [
+   "Use $f(h)=h^3+2h-10$ and $f'(h)=3h^2+2$. (1)",
+   "The next estimate is $2-2/14=13/7$ dm. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-10-1-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 10.1 Vectors in two and three dimensions",
+  "marks": 2,
+  "question": "Find the midpoint of the segment joining $A=(-2,5,1)$ and $B=(6,-1,7)$ and the vector from A to B. [2 marks]",
+  "modelAnswer": "Averaging corresponding coordinates gives $(2,2,4)$. Subtracting A from B gives $(8,-6,6)$.",
+  "markScheme": [
+   "Averaging corresponding coordinates gives $(2,2,4)$. (1)",
+   "Subtracting A from B gives $(8,-6,6)$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-10-2-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 10.2 Magnitude and direction of a vector",
+  "marks": 3,
+  "question": "A displacement is 5 km west and 12 km north. Find its magnitude and three-figure bearing to the nearest degree. [3 marks]",
+  "modelAnswer": "The magnitude is $\\sqrt{5^2+12^2}=13$ km. The angle west of north is $\\tan^{-1}(5/12)=22.62$ degrees. The bearing is 337°.",
+  "markScheme": [
+   "The magnitude is $\\sqrt{5^2+12^2}=13$ km. (1)",
+   "The angle west of north is $\\tan^{-1}(5/12)=22.62$ degrees. (1)",
+   "The bearing is 337°. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-stats-1-1-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Stats 1.1 Population, samples and sampling methods",
+  "marks": 3,
+  "question": "A college has 480 Year 12 and 320 Year 13 students. Describe how to select a proportional stratified random sample of 50. [3 marks]",
+  "modelAnswer": "Use year groups as strata and take $50(480/800)=30$ from Year 12. Take 20 from Year 13. Number each list and randomly select distinct numbers within each stratum.",
+  "markScheme": [
+   "Use year groups as strata and take $50(480/800)=30$ from Year 12. (1)",
+   "Take 20 from Year 13. (1)",
+   "Number each list and randomly select distinct numbers within each stratum. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-stats-3-3-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Stats 3.3 Modelling with probability",
+  "marks": 2,
+  "question": "A bus is late on 30% of mornings and 20% of evenings. A commuter calculates the probability of two late journeys on the same day as 0.06. State the assumption and give one reason it might fail. [2 marks]",
+  "modelAnswer": "Multiplication of the marginal probabilities assumes independence. Disruption such as persistent snow could affect both journeys on the same day.",
+  "markScheme": [
+   "Multiplication of the marginal probabilities assumes independence. (1)",
+   "Disruption such as persistent snow could affect both journeys on the same day. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-stats-4-3-1",
+  "subject": "maths",
+  "year": 13,
+  "topic": "Stats 4.3 Selecting a probability distribution",
+  "marks": 2,
+  "question": "A machine fills 80 bottles. Each independently has probability 0.03 of being underfilled. Give a distribution for the number underfilled and justify it. [2 marks]",
+  "modelAnswer": "Use $X\\sim B(80,0.03)$. There are 80 independent trials with two possible outcomes and a constant probability of underfilling.",
+  "markScheme": [
+   "Use $X\\sim B(80,0.03)$. (1)",
+   "There are 80 independent trials with two possible outcomes and a constant probability of underfilling. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-stats-5-1-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Stats 5.1 Language of hypothesis testing",
+  "marks": 3,
+  "question": "A factory claims its defect probability is 0.04. A test for an increase gives a p-value of 0.032. State both hypotheses and conclude at 5%. [3 marks]",
+  "modelAnswer": "Use $H_0:p=0.04$ and $H_1:p>0.04$. Since $0.032<0.05$, reject the null hypothesis. There is sufficient evidence that the defect probability has increased.",
+  "markScheme": [
+   "Use $H_0:p=0.04$ and $H_1:p>0.04$. (1)",
+   "Since $0.032<0.05$, reject the null hypothesis. (1)",
+   "There is sufficient evidence that the defect probability has increased. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-mech-6-1-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Mech 6.1 Quantities and units",
+  "marks": 2,
+  "question": "A train travels at 90 km/h. Convert this to m/s and calculate the distance covered in 16 seconds at constant speed. [2 marks]",
+  "modelAnswer": "The speed is $90(1000)/3600=25$ m/s. The distance is $25(16)=400$ m.",
+  "markScheme": [
+   "The speed is $90(1000)/3600=25$ m/s. (1)",
+   "The distance is $25(16)=400$ m. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-mech-7-1-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Mech 7.1 The language of kinematics",
+  "marks": 3,
+  "question": "A runner moves 80 m east then 30 m west in a total of 22 s. Find the average speed and average velocity. [3 marks]",
+  "modelAnswer": "The distance is 110 m, giving average speed 5 m/s. The displacement is 50 m east. Average velocity is $50/22=2.27$ m/s east to three significant figures.",
+  "markScheme": [
+   "The distance is 110 m, giving average speed 5 m/s. (1)",
+   "The displacement is 50 m east. (1)",
+   "Average velocity is $50/22=2.27$ m/s east to three significant figures. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-mech-8-1-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Mech 8.1 Forces and Newton's first law",
+  "marks": 2,
+  "question": "A cyclist moves in a straight line at constant speed against a total resistance of 42 N. Determine the driving force and justify your answer. [2 marks]",
+  "modelAnswer": "Constant velocity implies zero resultant force by Newton’s first law. The driving force is therefore 42 N forwards.",
+  "markScheme": [
+   "Constant velocity implies zero resultant force by Newton’s first law. (1)",
+   "The driving force is therefore 42 N forwards. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-mech-8-2-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Mech 8.2 Newton's second law",
+  "marks": 2,
+  "question": "A 6 kg box is pulled horizontally by a 28 N force against 10 N resistance. Find the acceleration. [2 marks]",
+  "modelAnswer": "The resultant force is $28-10=18$ N. Using $F=ma$ gives $a=18/6=3$ m/s² in the direction of the pull.",
+  "markScheme": [
+   "The resultant force is $28-10=18$ N. (1)",
+   "Using $F=ma$ gives $a=18/6=3$ m/s² in the direction of the pull. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-mech-8-4-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Mech 8.4 Newton's third law and equilibrium",
+  "marks": 3,
+  "question": "A book rests on a table. Explain why its weight and the normal reaction are not a Newton’s third law pair and identify the partner of the normal reaction. [3 marks]",
+  "modelAnswer": "Weight and reaction both act on the book. Third law pairs act on different bodies. The partner is the equal downward contact force exerted by the book on the table.",
+  "markScheme": [
+   "Weight and reaction both act on the book. (1)",
+   "Third law pairs act on different bodies. (1)",
+   "The partner is the equal downward contact force exerted by the book on the table. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-1-1-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 1.1 Proof",
+  "marks": 3,
+  "question": "Prove that the square of any odd integer leaves remainder 1 when divided by 8. [3 marks]",
+  "modelAnswer": "Write the integer as $2n+1$ for integer $n$. Its square is $4n(n+1)+1$. One of the consecutive integers $n,n+1$ is even, so $4n(n+1)$ is divisible by 8.",
+  "markScheme": [
+   "Write the integer as $2n+1$ for integer $n$. (1)",
+   "Its square is $4n(n+1)+1$. (1)",
+   "One of the consecutive integers $n,n+1$ is even, so $4n(n+1)$ is divisible by 8. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-2-2-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 2.2 Surds",
+  "marks": 2,
+  "question": "Rationalise the denominator of $6/(3-\\sqrt3)$. [2 marks]",
+  "modelAnswer": "Multiply numerator and denominator by $3+\\sqrt3$. The denominator becomes 6, giving $3+\\sqrt3$.",
+  "markScheme": [
+   "Multiply numerator and denominator by $3+\\sqrt3$. (1)",
+   "The denominator becomes 6, giving $3+\\sqrt3$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-2-3-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 2.3 Quadratic functions",
+  "marks": 2,
+  "question": "Find the minimum value of $2x^2-12x+11$ and where it occurs. [2 marks]",
+  "modelAnswer": "Complete the square to get $2(x-3)^2-7$. The minimum is $-7$ at $x=3$.",
+  "markScheme": [
+   "Complete the square to get $2(x-3)^2-7$. (1)",
+   "The minimum is $-7$ at $x=3$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-2-6-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 2.6 Polynomials and the factor theorem",
+  "marks": 3,
+  "question": "Given that $x-2$ is a factor of $x^3+kx^2-5x+6$, find $k$ and find the other two roots. [3 marks]",
+  "modelAnswer": "The factor theorem gives $8+4k-10+6=0$, so $k=-1$. Division by $x-2$ leaves $x^2+x-3$. The remaining roots are $(-1\\pm\\sqrt{13})/2$.",
+  "markScheme": [
+   "The factor theorem gives $8+4k-10+6=0$, so $k=-1$. (1)",
+   "Division by $x-2$ leaves $x^2+x-3$. (1)",
+   "The remaining roots are $(-1\\pm\\sqrt{13})/2$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-2-7-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 2.7 Graphs of functions",
+  "marks": 3,
+  "question": "Find both asymptotes and the vertical-axis intercept of $y=4/(x-2)+1$. [3 marks]",
+  "modelAnswer": "The denominator vanishes at $x=2$, giving the vertical asymptote. As the magnitude of $x$ increases, $y$ approaches 1, the horizontal asymptote. Substitution of zero gives the intercept $(0,-1)$.",
+  "markScheme": [
+   "The denominator vanishes at $x=2$, giving the vertical asymptote. (1)",
+   "As the magnitude of $x$ increases, $y$ approaches 1, the horizontal asymptote. (1)",
+   "Substitution of zero gives the intercept $(0,-1)$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-2-9-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 2.9 Graph transformations",
+  "marks": 2,
+  "question": "The point $(4,-1)$ lies on $y=f(x)$. Find the corresponding point on $y=3f(x+2)-5$. [2 marks]",
+  "modelAnswer": "The new input satisfies $x+2=4$, so $x=2$. The new ordinate is $3(-1)-5=-8$, giving $(2,-8)$.",
+  "markScheme": [
+   "The new input satisfies $x+2=4$, so $x=2$. (1)",
+   "The new ordinate is $3(-1)-5=-8$, giving $(2,-8)$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-4-1-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 4.1 Binomial expansion",
+  "marks": 2,
+  "question": "Find the coefficient of $x^3$ in $(2-3x)^5$. [2 marks]",
+  "modelAnswer": "The coefficient is $\\binom53 2^2(-3)^3$. Evaluating gives $-1080$.",
+  "markScheme": [
+   "The coefficient is $\\binom53 2^2(-3)^3$. (1)",
+   "Evaluating gives $-1080$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-6-5-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 6.5 Solving a^x = b",
+  "marks": 2,
+  "question": "Solve $5^{2x-1}=18$, giving the answer to three significant figures. [2 marks]",
+  "modelAnswer": "Taking logs gives $(2x-1)\\ln5=\\ln18$. Thus $x=(1+\\ln18/\\ln5)/2=1.40$ to three significant figures.",
+  "markScheme": [
+   "Taking logs gives $(2x-1)\\ln5=\\ln18$. (1)",
+   "Thus $x=(1+\\ln18/\\ln5)/2=1.40$ to three significant figures. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-8-3-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 8.3 Definite integrals and areas",
+  "marks": 3,
+  "question": "Find the area enclosed by $y=4x-x^2$ and the horizontal axis. [3 marks]",
+  "modelAnswer": "The intercepts occur at 0 and 4 and the curve lies above the axis between them. An antiderivative is $2x^2-x^3/3$. The area is $32-64/3=32/3$ square units.",
+  "markScheme": [
+   "The intercepts occur at 0 and 4 and the curve lies above the axis between them. (1)",
+   "An antiderivative is $2x^2-x^3/3$. (1)",
+   "The area is $32-64/3=32/3$ square units. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-10-3-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 10.3 Adding and scaling vectors",
+  "marks": 2,
+  "question": "Let $\\mathbf a=(2,-1)$ and $\\mathbf b=(-3,4)$. Find $3\\mathbf a-2\\mathbf b$. [2 marks]",
+  "modelAnswer": "The scaled vectors are $(6,-3)$ and $(-6,8)$. Subtracting gives $(12,-11)$.",
+  "markScheme": [
+   "The scaled vectors are $(6,-3)$ and $(-6,8)$. (1)",
+   "Subtracting gives $(12,-11)$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-10-4-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 10.4 Position vectors and distances",
+  "marks": 2,
+  "question": "A and B have position vectors $(-3,2)$ and $(5,8)$. Find the distance AB and the position vector of its midpoint. [2 marks]",
+  "modelAnswer": "The displacement is $(8,6)$, so the distance is $\\sqrt{64+36}=10$. The mean of the position vectors is $(1,5)$.",
+  "markScheme": [
+   "The displacement is $(8,6)$, so the distance is $\\sqrt{64+36}=10$. (1)",
+   "The mean of the position vectors is $(1,5)$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-pure-10-5-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Pure 10.5 Vectors in problems",
+  "marks": 3,
+  "question": "A boat travels through still water at 4 m/s north. A current flows east at 3 m/s. Find the resultant speed and how far east the boat drifts while crossing a river 80 m wide from south to north. [3 marks]",
+  "modelAnswer": "The resultant speed is $\\sqrt{4^2+3^2}=5$ m/s. The crossing takes $80/4=20$ seconds. The drift is $3(20)=60$ m east.",
+  "markScheme": [
+   "The resultant speed is $\\sqrt{4^2+3^2}=5$ m/s. (1)",
+   "The crossing takes $80/4=20$ seconds. (1)",
+   "The drift is $3(20)=60$ m east. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-stats-2-4-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Stats 2.4 Outliers in data",
+  "marks": 3,
+  "question": "Daily rainfall has lower quartile 1 mm and upper quartile 7 mm. Using the 1.5 interquartile range rule, decide whether 17 mm is an outlier and whether it must be removed. [3 marks]",
+  "modelAnswer": "The interquartile range is 6 mm. The upper fence is $7+1.5(6)=16$ mm, so 17 mm is an outlier. It may be a genuine heavy rainfall measurement and should be checked before exclusion.",
+  "markScheme": [
+   "The interquartile range is 6 mm. (1)",
+   "The upper fence is $7+1.5(6)=16$ mm, so 17 mm is an outlier. (1)",
+   "It may be a genuine heavy rainfall measurement and should be checked before exclusion. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-stats-3-2-1",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Stats 3.2 Conditional probability",
+  "marks": 2,
+  "question": "Of 80 students, 45 study biology and 27 study both biology and chemistry. Given that a randomly chosen student studies biology, find the probability that they study chemistry. [2 marks]",
+  "modelAnswer": "The condition restricts the sample space to 45 biology students. Of these, 27 study chemistry, giving $27/45=0.6$.",
+  "markScheme": [
+   "The condition restricts the sample space to 45 biology students. (1)",
+   "Of these, 27 study chemistry, giving $27/45=0.6$. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-stats-5-1-2",
+  "subject": "maths",
+  "year": 13,
+  "topic": "Stats 5.1 Language of hypothesis testing",
+  "marks": 3,
+  "question": "A random sample of 12 paired observations from a bivariate normal population gives $r=-0.64$. Test for negative correlation at 5% using the supplied critical value $-0.4973$. [3 marks]",
+  "modelAnswer": "Use $H_0:\\rho=0$ and $H_1:\\rho<0$. The observed coefficient is below the critical value, so reject the null hypothesis. There is sufficient evidence of a negative linear correlation in the population.",
+  "markScheme": [
+   "Use $H_0:\\rho=0$ and $H_1:\\rho<0$. (1)",
+   "The observed coefficient is below the critical value, so reject the null hypothesis. (1)",
+   "There is sufficient evidence of a negative linear correlation in the population. (1)"
+  ]
  }
 ]

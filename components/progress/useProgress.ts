@@ -12,7 +12,7 @@ import type { TreeCounts } from "./TopicTree";
 import type { TopicContent } from "@/lib/nextSteps";
 
 /** Everything the Progress, Notes and Topic pages need for one course, read on the client. */
-export function useProgress(subject: Subject, year: 12 | 13) {
+export function useProgress(subject: Subject, year: 12 | 13, includeOptions = false) {
   const [evidence, setEvidence] = useState<Evidence[]>([]);
   const [ratings, setRatings] = useState<Record<string, Rating>>({});
   const [loaded, setLoaded] = useState<{ subject: Subject; content: Record<string, TopicContent>; notes: Record<string, Note> } | null>(null);
@@ -60,7 +60,7 @@ export function useProgress(subject: Subject, year: 12 | 13) {
     };
   }, [subject]);
 
-  const strengths: TopicStrength[] = useMemo(() => computeStrengths(subject, year, evidence, ratings), [subject, year, evidence, ratings]);
+  const strengths: TopicStrength[] = useMemo(() => computeStrengths(subject, year, evidence, ratings, Date.now(), includeOptions), [subject, year, evidence, ratings, includeOptions]);
   const ranked = useMemo(() => rank(strengths), [strengths]);
   const grade = useMemo(() => predictGrade(subject, strengths, evidence), [subject, strengths, evidence]);
   const units = useMemo(() => computeUnits(strengths, evidence), [strengths, evidence]);

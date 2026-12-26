@@ -16,6 +16,7 @@ export interface Topic {
   /** The specification number, e.g. "3.1.2" (Edexcel Maths and Further Maths use "Pure 2.3", "Core 4.1"). */
   code: string;
   asName?: string;
+  optIn?: boolean;
   /** Code and title together. Matches the `topic` on exam questions. */
   name: string;
   /** The group it sits in, e.g. "3.1 Biological molecules". */

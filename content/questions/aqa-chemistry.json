@@ -2846,5 +2846,78 @@
    "Paper 2",
    "Paper 3"
   ]
+ },
+ {
+  "id": "chem-spec-3-1-7-1",
+  "subject": "chemistry",
+  "year": 12,
+  "topic": "3.1.7 Oxidation, reduction and redox equations",
+  "marks": 3,
+  "question": "In acidic solution, manganate(VII) ions are reduced to manganese(II) ions by iron(II) ions. Deduce both half-equations and the overall ionic equation. [3 marks]",
+  "modelAnswer": "Reduction gives MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O. Oxidation gives Fe²⁺ → Fe³⁺ + e⁻. Balancing electrons gives MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 4H₂O + 5Fe³⁺.",
+  "markScheme": [
+   "Reduction gives MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O. (1)",
+   "Oxidation gives Fe²⁺ → Fe³⁺ + e⁻. (1)",
+   "Balancing electrons gives MnO₄⁻ + 8H⁺ + 5Fe²⁺ → Mn²⁺ + 4H₂O + 5Fe³⁺. (1)"
+  ],
+  "papers": [
+   "Paper 1",
+   "Paper 3"
+  ]
+ },
+ {
+  "id": "chem-spec-3-3-14-1",
+  "subject": "chemistry",
+  "year": 13,
+  "topic": "3.3.14 Organic synthesis",
+  "marks": 4,
+  "question": "Starting from ethanol as the only organic starting material, outline a route to ethyl ethanoate. Give reagents and conditions for both stages. [4 marks]",
+  "modelAnswer": "Oxidise part of the ethanol using potassium dichromate(VI) acidified with sulfuric acid. Heat under reflux to produce ethanoic acid. React this acid with the remaining ethanol using concentrated sulfuric acid as a catalyst. Heat under reflux to form ethyl ethanoate and water.",
+  "markScheme": [
+   "Oxidise part of the ethanol using potassium dichromate(VI) acidified with sulfuric acid. (1)",
+   "Heat under reflux to produce ethanoic acid. (1)",
+   "React this acid with the remaining ethanol using concentrated sulfuric acid as a catalyst. (1)",
+   "Heat under reflux to form ethyl ethanoate and water. (1)"
+  ],
+  "papers": [
+   "Paper 2",
+   "Paper 3"
+  ]
+ },
+ {
+  "id": "chem-spec-3-1-7-2",
+  "subject": "chemistry",
+  "year": 12,
+  "topic": "3.1.7 Oxidation, reduction and redox equations",
+  "marks": 3,
+  "question": "Chlorine reacts with cold dilute sodium hydroxide to form sodium chloride, sodium chlorate(I) and water. Write a balanced equation and use oxidation states to explain why this is disproportionation. [3 marks]",
+  "modelAnswer": "The equation is Cl₂ + 2NaOH → NaCl + NaClO + H₂O. Chlorine starts at 0 and is reduced to −1 in chloride. Chlorine is also oxidised to +1 in chlorate(I), so the same element undergoes both changes.",
+  "markScheme": [
+   "The equation is Cl₂ + 2NaOH → NaCl + NaClO + H₂O. (1)",
+   "Chlorine starts at 0 and is reduced to −1 in chloride. (1)",
+   "Chlorine is also oxidised to +1 in chlorate(I), so the same element undergoes both changes. (1)"
+  ],
+  "papers": [
+   "Paper 1",
+   "Paper 3"
+  ]
+ },
+ {
+  "id": "chem-spec-3-3-14-2",
+  "subject": "chemistry",
+  "year": 13,
+  "topic": "3.3.14 Organic synthesis",
+  "marks": 3,
+  "question": "A two-stage synthesis has a first-stage percentage yield of 80% and a second-stage yield of 65%. Each stage has a 1 to 1 mole ratio. Calculate the mass of final product from 0.50 mol of starting material if the final product has molar mass 120 g/mol. [3 marks]",
+  "modelAnswer": "The first stage gives $0.50(0.80)=0.40$ mol. The second gives $0.40(0.65)=0.26$ mol. The mass is $0.26(120)=31.2$ g.",
+  "markScheme": [
+   "The first stage gives $0.50(0.80)=0.40$ mol. (1)",
+   "The second gives $0.40(0.65)=0.26$ mol. (1)",
+   "The mass is $0.26(120)=31.2$ g. (1)"
+  ],
+  "papers": [
+   "Paper 2",
+   "Paper 3"
+  ]
  }
 ]

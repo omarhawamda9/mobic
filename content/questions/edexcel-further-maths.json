@@ -459,5 +459,1128 @@
    "A1: Correct four surviving terms including the factor one half.",
    "B1: Limit 3/4."
   ]
+ },
+ {
+  "id": "fm-spec-core-2-1-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 2.1 Quadratics with complex roots",
+  "marks": 2,
+  "question": "Solve $z^2-6z+13=0$ in the complex numbers. [2 marks]",
+  "modelAnswer": "Completing the square gives $(z-3)^2=-4$. The roots are $3+2i$ and $3-2i$.",
+  "markScheme": [
+   "Completing the square gives $(z-3)^2=-4$. (1)",
+   "The roots are $3+2i$ and $3-2i$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-2-3-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 2.3 The complex conjugate",
+  "marks": 3,
+  "question": "Express $(4+i)/(2-3i)$ in Cartesian form. [3 marks]",
+  "modelAnswer": "Multiply top and bottom by the conjugate $2+3i$. The numerator is $5+14i$ and the denominator is 13. The result is $5/13+(14/13)i$.",
+  "markScheme": [
+   "Multiply top and bottom by the conjugate $2+3i$. (1)",
+   "The numerator is $5+14i$ and the denominator is 13. (1)",
+   "The result is $5/13+(14/13)i$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-2-4-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 2.4 Argand diagrams",
+  "marks": 3,
+  "question": "Describe the locus $\\lvert z-2i\\rvert=\\lvert z-4\\rvert$ on an Argand diagram. [3 marks]",
+  "modelAnswer": "The points are equidistant from $(0,2)$ and $(4,0)$. Putting $z=x+iy$ gives $x^2+(y-2)^2=(x-4)^2+y^2$. This is the perpendicular bisector $y=2x-3$.",
+  "markScheme": [
+   "The points are equidistant from $(0,2)$ and $(4,0)$. (1)",
+   "Putting $z=x+iy$ gives $x^2+(y-2)^2=(x-4)^2+y^2$. (1)",
+   "This is the perpendicular bisector $y=2x-3$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-2-6-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 2.6 Multiplying and dividing in modulus-argument form",
+  "marks": 3,
+  "question": "The moduli of $z,w$ are 6 and 2 and their arguments are $5\\pi/6$ and $-\\pi/2$. Find the modulus and principal argument of $z/w$. [3 marks]",
+  "modelAnswer": "The modulus is $6/2=3$. Subtracting arguments gives $4\\pi/3$. The principal argument is $-2\\pi/3$.",
+  "markScheme": [
+   "The modulus is $6/2=3$. (1)",
+   "Subtracting arguments gives $4\\pi/3$. (1)",
+   "The principal argument is $-2\\pi/3$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-2-9-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 2.9 Euler's form of a complex number",
+  "marks": 2,
+  "question": "Use Euler’s formula to simplify $e^{i\\theta}+e^{-i\\theta}$ and hence evaluate it at $\\theta=2\\pi/3$. [2 marks]",
+  "modelAnswer": "The imaginary sine terms cancel, leaving $2\\cos\\theta$. At $2\\pi/3$ this equals $-1$.",
+  "markScheme": [
+   "The imaginary sine terms cancel, leaving $2\\cos\\theta$. (1)",
+   "At $2\\pi/3$ this equals $-1$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-2-11-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 2.11 Roots of unity and geometry",
+  "marks": 3,
+  "question": "The sixth roots of unity form a polygon in the Argand plane. Find its exact area. [3 marks]",
+  "modelAnswer": "The six points have unit modulus and successive arguments differ by $\\pi/3$. The polygon splits into six triangles each of area $\\sin(\\pi/3)/2$. The total area is $3\\sqrt3/2$.",
+  "markScheme": [
+   "The six points have unit modulus and successive arguments differ by $\\pi/3$. (1)",
+   "The polygon splits into six triangles each of area $\\sin(\\pi/3)/2$. (1)",
+   "The total area is $3\\sqrt3/2$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-3-1-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 3.1 Matrix arithmetic",
+  "marks": 3,
+  "question": "Let $A=\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}$ and $B=\\begin{pmatrix}2&0\\\\1&1\\end{pmatrix}$. Compute both products to test whether they commute. [3 marks]",
+  "modelAnswer": "Row by column multiplication gives $AB=\\begin{pmatrix}4&2\\\\3&3\\end{pmatrix}$. Similarly $BA=\\begin{pmatrix}2&4\\\\1&5\\end{pmatrix}$. The products differ, so the matrices do not commute.",
+  "markScheme": [
+   "Row by column multiplication gives $AB=\\begin{pmatrix}4&2\\\\3&3\\end{pmatrix}$. (1)",
+   "Similarly $BA=\\begin{pmatrix}2&4\\\\1&5\\end{pmatrix}$. (1)",
+   "The products differ, so the matrices do not commute. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-3-2-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 3.2 Zero and identity matrices",
+  "marks": 2,
+  "question": "A non-zero square matrix $A$ satisfies $A^2=0$. Show that $(I-A)^{-1}=I+A$. [2 marks]",
+  "modelAnswer": "Multiplying in either order gives $(I-A)(I+A)=I-A^2$. Since $A^2$ is the zero matrix, this product is $I$, proving the inverse.",
+  "markScheme": [
+   "Multiplying in either order gives $(I-A)(I+A)=I-A^2$. (1)",
+   "Since $A^2$ is the zero matrix, this product is $I$, proving the inverse. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-3-4-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 3.4 Invariant points and lines",
+  "marks": 2,
+  "question": "A transformation sends $(x,y)$ to $(2x+y,y)$. Find the line of invariant points and one other invariant line. [2 marks]",
+  "modelAnswer": "A fixed point satisfies $2x+y=x$, so $y=-x$. The line $y=1$ maps onto itself because the second coordinate is unchanged and $2x+1$ takes every real value.",
+  "markScheme": [
+   "A fixed point satisfies $2x+y=x$, so $y=-x$. (1)",
+   "The line $y=1$ maps onto itself because the second coordinate is unchanged and $2x+1$ takes every real value. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-3-5-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 3.5 Determinants",
+  "marks": 2,
+  "question": "Find the values of $k$ for which $\\begin{pmatrix}k&2\\\\8&k\\end{pmatrix}$ is singular. [2 marks]",
+  "modelAnswer": "The determinant is $k^2-16$. Setting it to zero gives $k=\\pm4$.",
+  "markScheme": [
+   "The determinant is $k^2-16$. (1)",
+   "Setting it to zero gives $k=\\pm4$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-3-8-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 3.8 Geometric interpretation of linear systems",
+  "marks": 3,
+  "question": "Interpret geometrically the system $x+y=2$, $y+z=3$, $x+2y+z=5$ in three dimensions. [3 marks]",
+  "modelAnswer": "Adding the first two equations gives the third. The first two normals are not parallel, so the first two planes intersect in a line. The third plane contains this line, giving infinitely many solutions.",
+  "markScheme": [
+   "Adding the first two equations gives the third. (1)",
+   "The first two normals are not parallel, so the first two planes intersect in a line. (1)",
+   "The third plane contains this line, giving infinitely many solutions. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-4-2-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 4.2 Forming equations with related roots",
+  "marks": 3,
+  "question": "The roots of $x^2-5x+3=0$ are $\\alpha,\\beta$. Form the monic quadratic with roots $\\alpha^2,\\beta^2$. [3 marks]",
+  "modelAnswer": "The original sum and product are 5 and 3. The new sum is $5^2-2(3)=19$ and the product is 9. The equation is $x^2-19x+9=0$.",
+  "markScheme": [
+   "The original sum and product are 5 and 3. (1)",
+   "The new sum is $5^2-2(3)=19$ and the product is 9. (1)",
+   "The equation is $x^2-19x+9=0$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-4-6-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 4.6 Standard Maclaurin series",
+  "marks": 3,
+  "question": "Find the Maclaurin expansion of $e^{2x}\\cos x$ up to and including the cubic term. [3 marks]",
+  "modelAnswer": "Use $e^{2x}=1+2x+2x^2+4x^3/3+\\cdots$. Multiply by $1-x^2/2+\\cdots$. Collecting terms gives $1+2x+3x^2/2+x^3/3+\\cdots$.",
+  "markScheme": [
+   "Use $e^{2x}=1+2x+2x^2+4x^3/3+\\cdots$. (1)",
+   "Multiply by $1-x^2/2+\\cdots$. (1)",
+   "Collecting terms gives $1+2x+3x^2/2+x^3/3+\\cdots$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-5-3-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 5.3 Mean value of a function",
+  "marks": 3,
+  "question": "Find the mean value of $\\sin^2 x$ on $[0,\\pi]$. [3 marks]",
+  "modelAnswer": "The mean is $\\frac1\\pi\\int_0^\\pi\\sin^2 x\\,dx$. Use $\\sin^2x=(1-\\cos 2x)/2$ to obtain an integral of $\\pi/2$. The mean value is $1/2$.",
+  "markScheme": [
+   "The mean is $\\frac1\\pi\\int_0^\\pi\\sin^2 x\\,dx$. (1)",
+   "Use $\\sin^2x=(1-\\cos 2x)/2$ to obtain an integral of $\\pi/2$. (1)",
+   "The mean value is $1/2$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-5-4-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 5.4 Integrating using partial fractions",
+  "marks": 3,
+  "question": "Evaluate $\\int_0^1\\frac{3}{(x+1)(x+4)}\\,dx$ exactly. [3 marks]",
+  "modelAnswer": "The integrand is $1/(x+1)-1/(x+4)$. An antiderivative is $\\ln(x+1)-\\ln(x+4)$. The definite integral is $\\ln(8/5)$.",
+  "markScheme": [
+   "The integrand is $1/(x+1)-1/(x+4)$. (1)",
+   "An antiderivative is $\\ln(x+1)-\\ln(x+4)$. (1)",
+   "The definite integral is $\\ln(8/5)$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-5-5-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 5.5 Differentiating inverse trigonometric functions",
+  "marks": 2,
+  "question": "Differentiate $y=\\arctan(3x^2)$ and find the gradient at $x=1$. [2 marks]",
+  "modelAnswer": "The chain rule gives $dy/dx=6x/(1+9x^4)$. At $x=1$ the gradient is $3/5$.",
+  "markScheme": [
+   "The chain rule gives $dy/dx=6x/(1+9x^4)$. (1)",
+   "At $x=1$ the gradient is $3/5$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-5-6-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 5.6 Integrating to inverse trigonometric functions",
+  "marks": 2,
+  "question": "Find $\\int_0^{\\sqrt3} (4-x^2)^{-1/2}\\,dx$. [2 marks]",
+  "modelAnswer": "An antiderivative is $\\arcsin(x/2)$. The limits give $\\arcsin(\\sqrt3/2)-\\arcsin(0)=\\pi/3$.",
+  "markScheme": [
+   "An antiderivative is $\\arcsin(x/2)$. (1)",
+   "The limits give $\\arcsin(\\sqrt3/2)-\\arcsin(0)=\\pi/3$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-6-2-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 6.2 Vector and Cartesian equations of a plane",
+  "marks": 3,
+  "question": "Find Cartesian and vector equations for the plane through $(1,2,3)$ with normal $(2,-1,4)$. [3 marks]",
+  "modelAnswer": "The scalar product of the normal with the position vector of the given point is 12. A vector equation is $\\mathbf r\\cdot(2,-1,4)=12$. The Cartesian equation is $2x-y+4z=12$.",
+  "markScheme": [
+   "The scalar product of the normal with the position vector of the given point is 12. (1)",
+   "A vector equation is $\\mathbf r\\cdot(2,-1,4)=12$. (1)",
+   "The Cartesian equation is $2x-y+4z=12$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-6-4-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 6.4 Perpendicular distances",
+  "marks": 3,
+  "question": "Find the perpendicular distance from $(1,-1,4)$ to the plane $2x-y+2z=5$. [3 marks]",
+  "modelAnswer": "The absolute residual is $\\lvert 2+1+8-5\\rvert=6$. The normal has magnitude 3. The distance is $6/3=2$.",
+  "markScheme": [
+   "The absolute residual is $\\lvert 2+1+8-5\\rvert=6$. (1)",
+   "The normal has magnitude 3. (1)",
+   "The distance is $6/3=2$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-6-5-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 6.5 Intersections of lines and planes",
+  "marks": 2,
+  "question": "Find where $\\mathbf r=(1,0,2)+t(2,1,-1)$ meets $x+2y+z=9$. [2 marks]",
+  "modelAnswer": "Substitution gives $3+3t=9$. Thus $t=2$ and the intersection is $(5,2,0)$.",
+  "markScheme": [
+   "Substitution gives $3+3t=9$. (1)",
+   "Thus $t=2$ and the intersection is $(5,2,0)$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-7-1-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 7.1 Polar coordinates",
+  "marks": 2,
+  "question": "Convert $r=6\\cos\\theta$ to Cartesian form and identify the curve. [2 marks]",
+  "modelAnswer": "Multiplying by $r$ gives $x^2+y^2=6x$. Rearranging gives $(x-3)^2+y^2=9$, a circle of centre $(3,0)$ and radius 3.",
+  "markScheme": [
+   "Multiplying by $r$ gives $x^2+y^2=6x$. (1)",
+   "Rearranging gives $(x-3)^2+y^2=9$, a circle of centre $(3,0)$ and radius 3. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-7-2-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 7.2 Sketching polar curves",
+  "marks": 3,
+  "question": "For $r=2(1+\\cos\\theta)$, state the symmetry, maximum radius and the angle at which the curve reaches the pole for $0\\le\\theta<2\\pi$. [3 marks]",
+  "modelAnswer": "Cosine is even, so the polar axis is a line of symmetry. The maximum radius is 4 at $\\theta=0$. The curve reaches the pole at $\\theta=\\pi$.",
+  "markScheme": [
+   "Cosine is even, so the polar axis is a line of symmetry. (1)",
+   "The maximum radius is 4 at $\\theta=0$. (1)",
+   "The curve reaches the pole at $\\theta=\\pi$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-8-1-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 8.1 Hyperbolic functions and their graphs",
+  "marks": 3,
+  "question": "Using exponentials, show that $\\cosh x$ is even and find its minimum value. [3 marks]",
+  "modelAnswer": "Replacing $x$ by $-x$ interchanges the two terms in $(e^x+e^{-x})/2$. Since $(e^{x/2}-e^{-x/2})^2\\ge0$, the sum of the exponentials is at least 2. The minimum is 1 at $x=0$.",
+  "markScheme": [
+   "Replacing $x$ by $-x$ interchanges the two terms in $(e^x+e^{-x})/2$. (1)",
+   "Since $(e^{x/2}-e^{-x/2})^2\\ge0$, the sum of the exponentials is at least 2. (1)",
+   "The minimum is 1 at $x=0$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-8-2-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 8.2 Differentiating and integrating hyperbolic functions",
+  "marks": 2,
+  "question": "Find $\\int_0^1 6\\sinh(3x)\\,dx$ exactly. [2 marks]",
+  "modelAnswer": "An antiderivative is $2\\cosh(3x)$. The result is $2(\\cosh3-1)$.",
+  "markScheme": [
+   "An antiderivative is $2\\cosh(3x)$. (1)",
+   "The result is $2(\\cosh3-1)$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-8-3-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 8.3 Inverse hyperbolic functions",
+  "marks": 3,
+  "question": "Solve $\\sinh x=3$ in logarithmic form. [3 marks]",
+  "modelAnswer": "Multiplying the exponential equation by $2e^x$ gives $e^{2x}-6e^x-1=0$. Only $e^x=3+\\sqrt{10}$ is positive. Hence $x=\\ln(3+\\sqrt{10})$.",
+  "markScheme": [
+   "Multiplying the exponential equation by $2e^x$ gives $e^{2x}-6e^x-1=0$. (1)",
+   "Only $e^x=3+\\sqrt{10}$ is positive. (1)",
+   "Hence $x=\\ln(3+\\sqrt{10})$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-8-5-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 8.5 Integrals giving inverse hyperbolic functions",
+  "marks": 3,
+  "question": "Evaluate $\\int_0^3\\frac{1}{\\sqrt{x^2+4}}\\,dx$ in logarithmic form. [3 marks]",
+  "modelAnswer": "An antiderivative is $\\operatorname{arsinh}(x/2)$. The lower limit contributes zero. The value is $\\ln((3+\\sqrt{13})/2)$.",
+  "markScheme": [
+   "An antiderivative is $\\operatorname{arsinh}(x/2)$. (1)",
+   "The lower limit contributes zero. (1)",
+   "The value is $\\ln((3+\\sqrt{13})/2)$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-9-2-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 9.2 General and particular solutions",
+  "marks": 3,
+  "question": "Solve $y'+2y=6$ subject to $y(0)=1$. [3 marks]",
+  "modelAnswer": "An integrating factor is $e^{2x}$. Integrating gives $y=3+Ce^{-2x}$. The initial condition gives $y=3-2e^{-2x}$.",
+  "markScheme": [
+   "An integrating factor is $e^{2x}$. (1)",
+   "Integrating gives $y=3+Ce^{-2x}$. (1)",
+   "The initial condition gives $y=3-2e^{-2x}$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-9-3-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 9.3 Differential equations in modelling",
+  "marks": 3,
+  "question": "A tank holds 100 litres of well-mixed solution initially containing 5 kg of salt. Solution containing 0.2 kg per litre enters at 3 litres per minute and the mixture leaves at the same rate. Model the salt mass $m$ and find its limiting value. [3 marks]",
+  "modelAnswer": "Salt enters at 0.6 kg per minute and leaves at $3m/100$ kg per minute. Thus $dm/dt=0.6-0.03m$ with $m(0)=5$. The stable equilibrium is $0.6/0.03=20$ kg.",
+  "markScheme": [
+   "Salt enters at 0.6 kg per minute and leaves at $3m/100$ kg per minute. (1)",
+   "Thus $dm/dt=0.6-0.03m$ with $m(0)=5$. (1)",
+   "The stable equilibrium is $0.6/0.03=20$ kg. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-9-4-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 9.4 Second order homogeneous equations",
+  "marks": 4,
+  "question": "Solve $y''-5y'+6y=0$ with $y(0)=3$ and $y'(0)=7$. [4 marks]",
+  "modelAnswer": "The auxiliary equation has roots 2 and 3. Write $y=Ae^{2x}+Be^{3x}$. The conditions give $A+B=3$ and $2A+3B=7$. Thus $y=2e^{2x}+e^{3x}$.",
+  "markScheme": [
+   "The auxiliary equation has roots 2 and 3. (1)",
+   "Write $y=Ae^{2x}+Be^{3x}$. (1)",
+   "The conditions give $A+B=3$ and $2A+3B=7$. (1)",
+   "Thus $y=2e^{2x}+e^{3x}$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-9-6-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 9.6 Cases of the complementary function",
+  "marks": 2,
+  "question": "Give the complementary function for $y''+6y'+9y=e^x$ and explain its form. [2 marks]",
+  "modelAnswer": "The auxiliary equation $(m+3)^2=0$ has a repeated root. Two independent solutions are needed, giving $(A+Bx)e^{-3x}$.",
+  "markScheme": [
+   "The auxiliary equation $(m+3)^2=0$ has a repeated root. (1)",
+   "Two independent solutions are needed, giving $(A+Bx)e^{-3x}$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-9-7-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 9.7 Simple harmonic motion equations",
+  "marks": 3,
+  "question": "A particle satisfies $\\ddot x=-16x$ with $x(0)=0.3$ m and $\\dot x(0)=0$. Find its displacement and period. [3 marks]",
+  "modelAnswer": "The angular frequency is 4 radians per second. The initial conditions give $x=0.3\\cos(4t)$ m. The period is $\\pi/2$ seconds.",
+  "markScheme": [
+   "The angular frequency is 4 radians per second. (1)",
+   "The initial conditions give $x=0.3\\cos(4t)$ m. (1)",
+   "The period is $\\pi/2$ seconds. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-9-8-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 9.8 Damped oscillations",
+  "marks": 3,
+  "question": "Classify the motion described by $x''+4x'+13x=0$ and find the angular frequency of oscillation. [3 marks]",
+  "modelAnswer": "The characteristic roots are $-2\\pm3i$. The complex pair with negative real part gives underdamped motion. The angular frequency is 3 radians per second.",
+  "markScheme": [
+   "The characteristic roots are $-2\\pm3i$. (1)",
+   "The complex pair with negative real part gives underdamped motion. (1)",
+   "The angular frequency is 3 radians per second. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-9-9-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Core 9.9 Systems of differential equations",
+  "marks": 3,
+  "question": "Suppose $x'=x+2y$ and $y'=3x+2y$. Eliminate $y$ and find the general solution for $x$. [3 marks]",
+  "modelAnswer": "Differentiation gives $x''=x'+6x+4y$. Using $2y=x'-x$ gives $x''-3x'-4x=0$. The roots are 4 and $-1$, so $x=Ae^{4t}+Be^{-t}$.",
+  "markScheme": [
+   "Differentiation gives $x''=x'+6x+4y$. (1)",
+   "Using $2y=x'-x$ gives $x''-3x'-4x=0$. (1)",
+   "The roots are 4 and $-1$, so $x=Ae^{4t}+Be^{-t}$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-fp1-1-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "FP1 1 Further trigonometry",
+  "marks": 3,
+  "question": "Use $t=\\tan(x/2)$ to solve $3\\sin x=2+2\\cos x$ for $0\\le x<2\\pi$. [3 marks]",
+  "modelAnswer": "For $x\\ne\\pi$, multiplying by $1+t^2$ gives $6t=4$. This gives $x=2\\arctan(2/3)$. Checking the excluded value in the original equation gives a second solution $x=\\pi$.",
+  "markScheme": [
+   "For $x\\ne\\pi$, multiplying by $1+t^2$ gives $6t=4$. (1)",
+   "This gives $x=2\\arctan(2/3)$. (1)",
+   "Checking the excluded value in the original equation gives a second solution $x=\\pi$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-fp1-2-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "FP1 2 Further calculus",
+  "marks": 2,
+  "question": "Use Leibniz’s theorem to find the fourth derivative of $x^2e^x$. [2 marks]",
+  "modelAnswer": "Only derivatives of $x^2$ of orders 0, 1 and 2 contribute. The fourth derivative is $e^x(x^2+4(2x)+6(2))=e^x(x^2+8x+12)$.",
+  "markScheme": [
+   "Only derivatives of $x^2$ of orders 0, 1 and 2 contribute. (1)",
+   "The fourth derivative is $e^x(x^2+4(2x)+6(2))=e^x(x^2+8x+12)$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-fp1-3-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "FP1 3 Further differential equations",
+  "marks": 3,
+  "question": "Given $y'=x+y^2$ and $y(0)=1$, use a second-order Taylor approximation to estimate $y(0.1)$. [3 marks]",
+  "modelAnswer": "The initial gradient is 1. Differentiating gives $y''=1+2yy'$, so $y''(0)=3$. The estimate is $1+0.1+3(0.1)^2/2=1.115$.",
+  "markScheme": [
+   "The initial gradient is 1. (1)",
+   "Differentiating gives $y''=1+2yy'$, so $y''(0)=3$. (1)",
+   "The estimate is $1+0.1+3(0.1)^2/2=1.115$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-fp1-4-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "FP1 4 Coordinate systems",
+  "marks": 3,
+  "question": "Find the foci and eccentricity of the ellipse $x^2/25+y^2/9=1$. [3 marks]",
+  "modelAnswer": "The focal distance from the centre is $\\sqrt{25-9}=4$. The foci are $(\\pm4,0)$. The eccentricity is $4/5$.",
+  "markScheme": [
+   "The focal distance from the centre is $\\sqrt{25-9}=4$. (1)",
+   "The foci are $(\\pm4,0)$. (1)",
+   "The eccentricity is $4/5$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-fp1-5-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "FP1 5 Further vectors",
+  "marks": 3,
+  "question": "Find the area of the triangle with vertices $(0,0,0)$, $(1,2,0)$ and $(0,1,2)$. [3 marks]",
+  "modelAnswer": "The vector product of the two sides from the origin is $(4,-2,1)$. Its magnitude is $\\sqrt{21}$. The area is $\\sqrt{21}/2$.",
+  "markScheme": [
+   "The vector product of the two sides from the origin is $(4,-2,1)$. (1)",
+   "Its magnitude is $\\sqrt{21}$. (1)",
+   "The area is $\\sqrt{21}/2$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-fp1-6-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "FP1 6 Further numerical methods",
+  "marks": 3,
+  "question": "Use Simpson’s rule with four equal strips to estimate $\\int_0^2 x^4\\,dx$. [3 marks]",
+  "modelAnswer": "The strip width is $0.5$. The estimate is $\\frac{0.5}{3}[0+16+4(0.0625+5.0625)+2(1)]$. This gives $77/12$.",
+  "markScheme": [
+   "The strip width is $0.5$. (1)",
+   "The estimate is $\\frac{0.5}{3}[0+16+4(0.0625+5.0625)+2(1)]$. (1)",
+   "This gives $77/12$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-fp1-7-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "FP1 7 Inequalities",
+  "marks": 3,
+  "question": "Solve $(x+1)/(x-2)\\ge3$. [3 marks]",
+  "modelAnswer": "Rearrange to $(7-2x)/(x-2)\\ge0$. The numerator vanishes at $7/2$ and the denominator vanishes at 2. A sign check yields $2<x\\le7/2$.",
+  "markScheme": [
+   "Rearrange to $(7-2x)/(x-2)\\ge0$. (1)",
+   "The numerator vanishes at $7/2$ and the denominator vanishes at 2. (1)",
+   "A sign check yields $2<x\\le7/2$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-fp2-1-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "FP2 1 Groups",
+  "marks": 2,
+  "question": "In the group of integers modulo 12 under addition, find the subgroup generated by 8 and its order. [2 marks]",
+  "modelAnswer": "Successive multiples of 8 give residues 8, 4 and 0. The subgroup is $\\{0,4,8\\}$ and has order 3.",
+  "markScheme": [
+   "Successive multiples of 8 give residues 8, 4 and 0. (1)",
+   "The subgroup is $\\{0,4,8\\}$ and has order 3. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-fp2-2-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "FP2 2 Further calculus (reduction formulae and arc length)",
+  "marks": 3,
+  "question": "Find the length of the curve $y=\\frac23 x^{3/2}$ between $x=0$ and $x=3$. [3 marks]",
+  "modelAnswer": "The derivative is $\\sqrt x$. The length is $\\int_0^3\\sqrt{1+x}\\,dx$. Evaluating $\\frac23(1+x)^{3/2}$ at the limits gives $14/3$.",
+  "markScheme": [
+   "The derivative is $\\sqrt x$. (1)",
+   "The length is $\\int_0^3\\sqrt{1+x}\\,dx$. (1)",
+   "Evaluating $\\frac23(1+x)^{3/2}$ at the limits gives $14/3$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-fp2-4-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "FP2 4 Further complex numbers",
+  "marks": 3,
+  "question": "Under $w=1/z$, find the image of the line $\\operatorname{Re}z=2$. [3 marks]",
+  "modelAnswer": "Writing $w=u+iv$ gives $u/(u^2+v^2)=2$. This rearranges to $(u-1/4)^2+v^2=1/16$. The origin is excluded because no finite $z$ gives $w=0$.",
+  "markScheme": [
+   "Writing $w=u+iv$ gives $u/(u^2+v^2)=2$. (1)",
+   "This rearranges to $(u-1/4)^2+v^2=1/16$. (1)",
+   "The origin is excluded because no finite $z$ gives $w=0$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-fp2-5-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "FP2 5 Number theory",
+  "marks": 3,
+  "question": "Prove that $n^3-n$ is divisible by 6 for every integer $n$. [3 marks]",
+  "modelAnswer": "Factorise as $(n-1)n(n+1)$. Of three consecutive integers at least one is even and one is divisible by 3. Since 2 and 3 are coprime, the product is divisible by 6.",
+  "markScheme": [
+   "Factorise as $(n-1)n(n+1)$. (1)",
+   "Of three consecutive integers at least one is even and one is divisible by 3. (1)",
+   "Since 2 and 3 are coprime, the product is divisible by 6. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-fp2-6-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "FP2 6 Further sequences and series",
+  "marks": 3,
+  "question": "Solve $u_{n+2}=5u_{n+1}-6u_n$ with $u_0=2$ and $u_1=5$. [3 marks]",
+  "modelAnswer": "The characteristic roots are 2 and 3. Write $u_n=A2^n+B3^n$, with $A+B=2$ and $2A+3B=5$. Thus $u_n=2^n+3^n$.",
+  "markScheme": [
+   "The characteristic roots are 2 and 3. (1)",
+   "Write $u_n=A2^n+B3^n$, with $A+B=2$ and $2A+3B=5$. (1)",
+   "Thus $u_n=2^n+3^n$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats1-1-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats1 1 Discrete probability distributions",
+  "marks": 3,
+  "question": "A variable $X$ takes values 1, 2 and 3 with probabilities proportional to 1, 2 and 3 respectively. Calculate its variance. [3 marks]",
+  "modelAnswer": "The probabilities are $1/6,2/6,3/6$. The mean is $14/6=7/3$ and $E(X^2)=36/6=6$. The variance is $6-49/9=5/9$.",
+  "markScheme": [
+   "The probabilities are $1/6,2/6,3/6$. (1)",
+   "The mean is $14/6=7/3$ and $E(X^2)=36/6=6$. (1)",
+   "The variance is $6-49/9=5/9$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats1-3-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats1 3 Geometric and negative binomial distributions",
+  "marks": 2,
+  "question": "Each independent trial succeeds with probability 0.2. Find the probability that the third success occurs on trial 6. [2 marks]",
+  "modelAnswer": "Exactly two successes must occur in the first five trials and the sixth must succeed. The probability is $\\binom52(0.2)^3(0.8)^3=0.04096$.",
+  "markScheme": [
+   "Exactly two successes must occur in the first five trials and the sixth must succeed. (1)",
+   "The probability is $\\binom52(0.2)^3(0.8)^3=0.04096$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats1-4-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats1 4 Hypothesis testing (Poisson and geometric)",
+  "marks": 3,
+  "question": "Under the null hypothesis the daily count is Poisson with mean 2. For a one-sided test of an increase, find the smallest critical count at 5%. [3 marks]",
+  "modelAnswer": "For $X\\sim\\operatorname{Po}(2)$, $P(X\\ge5)\\approx0.0527$. The next tail is $P(X\\ge6)\\approx0.0166$. The smallest critical count is 6.",
+  "markScheme": [
+   "For $X\\sim\\operatorname{Po}(2)$, $P(X\\ge5)\\approx0.0527$. (1)",
+   "The next tail is $P(X\\ge6)\\approx0.0166$. (1)",
+   "The smallest critical count is 6. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats1-5-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats1 5 The Central Limit Theorem",
+  "marks": 3,
+  "question": "A skewed population has mean 30 and standard deviation 12. Using the central limit theorem, estimate the probability that the mean of 144 independent observations exceeds 32. [3 marks]",
+  "modelAnswer": "The sample mean is approximately normal with mean 30. Its standard deviation is $12/\\sqrt{144}=1$. The required probability is $P(Z>2)\\approx0.0228$.",
+  "markScheme": [
+   "The sample mean is approximately normal with mean 30. (1)",
+   "Its standard deviation is $12/\\sqrt{144}=1$. (1)",
+   "The required probability is $P(Z>2)\\approx0.0228$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats1-7-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats1 7 Probability generating functions",
+  "marks": 3,
+  "question": "A variable has probability generating function $G(t)=(1+2t)^3/27$. Find $P(X=2)$ and $E(X)$. [3 marks]",
+  "modelAnswer": "The coefficient of $t^2$ is $12/27=4/9$. Differentiating gives $G'(t)=6(1+2t)^2/27$. Hence $E(X)=G'(1)=2$.",
+  "markScheme": [
+   "The coefficient of $t^2$ is $12/27=4/9$. (1)",
+   "Differentiating gives $G'(t)=6(1+2t)^2/27$. (1)",
+   "Hence $E(X)=G'(1)=2$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats1-8-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats1 8 Quality of tests",
+  "marks": 2,
+  "question": "A test rejects a true null hypothesis with probability 0.04. At a particular alternative it fails to reject with probability 0.18. State its size and calculate its power there. [2 marks]",
+  "modelAnswer": "The size for this simple null hypothesis is 0.04. The power is one minus the Type II error probability, giving $1-0.18=0.82$.",
+  "markScheme": [
+   "The size for this simple null hypothesis is 0.04. (1)",
+   "The power is one minus the Type II error probability, giving $1-0.18=0.82$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats2-1-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats2 1 Linear regression",
+  "marks": 3,
+  "question": "For a regression of $y$ on $x$, the means are 4 and 11 respectively for $x$ and $y$, with $S_{xx}=20$ and $S_{xy}=35$. Find the regression line. [3 marks]",
+  "modelAnswer": "The gradient is $35/20=1.75$. The intercept is $11-1.75(4)=4$. The fitted line is $y=4+1.75x$.",
+  "markScheme": [
+   "The gradient is $35/20=1.75$. (1)",
+   "The intercept is $11-1.75(4)=4$. (1)",
+   "The fitted line is $y=4+1.75x$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats2-2-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats2 2 Continuous probability distributions",
+  "marks": 3,
+  "question": "The density of $X$ is $kx^2$ for $0<x<2$ and zero elsewhere. Find $k$ and the median. [3 marks]",
+  "modelAnswer": "Normalisation gives $8k/3=1$, so $k=3/8$. For the median $m$, $m^3/8=1/2$. Thus $m=\\sqrt[3]{4}$.",
+  "markScheme": [
+   "Normalisation gives $8k/3=1$, so $k=3/8$. (1)",
+   "For the median $m$, $m^3/8=1/2$. (1)",
+   "Thus $m=\\sqrt[3]{4}$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats2-3-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats2 3 Correlation",
+  "marks": 2,
+  "question": "Five pairs of observations have no tied ranks and the sum of squared rank differences is 8. Calculate Spearman’s rank correlation coefficient and interpret it. [2 marks]",
+  "modelAnswer": "The coefficient is $1-6(8)/(5(25-1))=0.6$. This indicates a positive association between the ranks.",
+  "markScheme": [
+   "The coefficient is $1-6(8)/(5(25-1))=0.6$. (1)",
+   "This indicates a positive association between the ranks. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats2-4-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats2 4 Combinations of random variables",
+  "marks": 2,
+  "question": "Independent random variables $X,Y$ have variances 4 and 9 respectively. Find $\\operatorname{Var}(3X-2Y+5)$. [2 marks]",
+  "modelAnswer": "The constant has no effect and independence makes the covariance zero. The variance is $3^2(4)+(-2)^2(9)=72$.",
+  "markScheme": [
+   "The constant has no effect and independence makes the covariance zero. (1)",
+   "The variance is $3^2(4)+(-2)^2(9)=72$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats2-5-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats2 5 Estimation, confidence intervals and tests using a normal distribution",
+  "marks": 2,
+  "question": "A normal population has known standard deviation 8. A random sample of 64 gives mean 51. Calculate a 95% confidence interval for the population mean. [2 marks]",
+  "modelAnswer": "The standard error is $8/\\sqrt{64}=1$. The interval is $51\\pm1.96$, giving $(49.04,52.96)$.",
+  "markScheme": [
+   "The standard error is $8/\\sqrt{64}=1$. (1)",
+   "The interval is $51\\pm1.96$, giving $(49.04,52.96)$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats2-6-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats2 6 Other hypothesis tests and confidence intervals",
+  "marks": 3,
+  "question": "An independent random sample of 16 from a normal population has unbiased sample variance 10. Test $H_0:\\sigma^2=5$ against $H_1:\\sigma^2>5$ at 5%. Use the upper 5% critical value 24.996. [3 marks]",
+  "modelAnswer": "Under the null, $15S^2/5$ follows a chi-squared distribution with 15 degrees of freedom. The observed statistic is $15(10)/5=30$. Since 30 exceeds 24.996, reject the null hypothesis. There is sufficient evidence that the variance exceeds 5.",
+  "markScheme": [
+   "Under the null, $15S^2/5$ follows a chi-squared distribution with 15 degrees of freedom. (1)",
+   "The observed statistic is $15(10)/5=30$. (1)",
+   "Since 30 exceeds 24.996, reject the null hypothesis. There is sufficient evidence that the variance exceeds 5. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats2-7-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats2 7 Confidence intervals and tests using the t distribution",
+  "marks": 3,
+  "question": "A random sample of 10 from a normal population has mean 24 and unbiased sample variance 9. Calculate a 95% confidence interval for the mean using critical value 2.262. [3 marks]",
+  "modelAnswer": "Use a t distribution with 9 degrees of freedom. The interval is $24\\pm2.262(3/\\sqrt{10})$. To two decimal places the limits are 21.85 and 26.15.",
+  "markScheme": [
+   "Use a t distribution with 9 degrees of freedom. (1)",
+   "The interval is $24\\pm2.262(3/\\sqrt{10})$. (1)",
+   "To two decimal places the limits are 21.85 and 26.15. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-mech1-1-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Mech1 1 Momentum and impulse",
+  "marks": 2,
+  "question": "A 0.4 kg ball moving east at 8 m/s rebounds west at 5 m/s. Find the impulse on the ball. [2 marks]",
+  "modelAnswer": "Taking east as positive, the change of momentum is $0.4(-5-8)$. The impulse is 5.2 N s west.",
+  "markScheme": [
+   "Taking east as positive, the change of momentum is $0.4(-5-8)$. (1)",
+   "The impulse is 5.2 N s west. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-mech1-2-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Mech1 2 Work, energy and power",
+  "marks": 2,
+  "question": "A car climbs at constant speed 15 m/s against a resistance of 400 N. Its weight component down the slope is 600 N. Find the engine power delivered to the wheels. [2 marks]",
+  "modelAnswer": "The driving force must balance $400+600=1000$ N. Power is $1000(15)=15000$ W, or 15 kW.",
+  "markScheme": [
+   "The driving force must balance $400+600=1000$ N. (1)",
+   "Power is $1000(15)=15000$ W, or 15 kW. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-mech1-5-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Mech1 5 Elastic collisions in two dimensions",
+  "marks": 3,
+  "question": "A smooth ball strikes a fixed smooth wall with speed components 6 m/s towards the wall and 8 m/s along it. The coefficient of restitution is 0.5. Find its rebound speed. [3 marks]",
+  "modelAnswer": "The parallel component remains 8 m/s. The normal component becomes 3 m/s away from the wall. The speed is $\\sqrt{8^2+3^2}=\\sqrt{73}$ m/s.",
+  "markScheme": [
+   "The parallel component remains 8 m/s. (1)",
+   "The normal component becomes 3 m/s away from the wall. (1)",
+   "The speed is $\\sqrt{8^2+3^2}=\\sqrt{73}$ m/s. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-mech2-1-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Mech2 1 Circular motion",
+  "marks": 2,
+  "question": "A 0.5 kg particle moves at 6 m/s in a horizontal circle of radius 2 m. Find its angular speed and resultant force. [2 marks]",
+  "modelAnswer": "The angular speed is $6/2=3$ rad/s. The resultant is $0.5(6^2)/2=9$ N towards the centre.",
+  "markScheme": [
+   "The angular speed is $6/2=3$ rad/s. (1)",
+   "The resultant is $0.5(6^2)/2=9$ N towards the centre. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-mech2-2-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Mech2 2 Centres of mass of plane figures",
+  "marks": 2,
+  "question": "A uniform triangular lamina has vertices $(0,0),(6,0),(0,9)$. Find its centre of mass and the distance of this point from the origin. [2 marks]",
+  "modelAnswer": "Averaging vertex coordinates gives $(2,3)$. The distance is $\\sqrt{13}$ units.",
+  "markScheme": [
+   "Averaging vertex coordinates gives $(2,3)$. (1)",
+   "The distance is $\\sqrt{13}$ units. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-mech2-3-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Mech2 3 Further centres of mass",
+  "marks": 3,
+  "question": "A uniform solid cone of height 12 cm and mass 2 kg stands on a uniform disc of mass 1 kg and negligible thickness with coincident base centres. Find the combined centre of mass. [3 marks]",
+  "modelAnswer": "The cone’s centre is 3 cm above the base and the disc’s is at base level. Taking moments gives $3\\bar z=2(3)+1(0)$. The centre is on the axis 2 cm above the base.",
+  "markScheme": [
+   "The cone’s centre is 3 cm above the base and the disc’s is at base level. (1)",
+   "Taking moments gives $3\\bar z=2(3)+1(0)$. (1)",
+   "The centre is on the axis 2 cm above the base. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-mech2-4-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Mech2 4 Further dynamics",
+  "marks": 3,
+  "question": "A 2 kg particle starts from rest under a resultant force of $12-2v$ newtons along its motion. Find its speed after $t$ seconds. [3 marks]",
+  "modelAnswer": "Newton’s law gives $dv/dt=6-v$. Solving gives $v=6+Ce^{-t}$. The initial condition gives $v=6(1-e^{-t})$ m/s.",
+  "markScheme": [
+   "Newton’s law gives $dv/dt=6-v$. (1)",
+   "Solving gives $v=6+Ce^{-t}$. (1)",
+   "The initial condition gives $v=6(1-e^{-t})$ m/s. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-mech2-5-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Mech2 5 Further kinematics",
+  "marks": 3,
+  "question": "A particle has position $\\mathbf r=(t^2,3t-t^3)$ metres. Find its speed and acceleration at $t=1$ second. [3 marks]",
+  "modelAnswer": "Differentiation gives $\\mathbf v=(2t,3-3t^2)$. At $t=1$ the speed is 2 m/s. The acceleration is $(2,-6t)$, giving $(2,-6)$ m/s².",
+  "markScheme": [
+   "Differentiation gives $\\mathbf v=(2t,3-3t^2)$. (1)",
+   "At $t=1$ the speed is 2 m/s. (1)",
+   "The acceleration is $(2,-6t)$, giving $(2,-6)$ m/s². (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-dec1-2-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Dec1 2 Algorithms on graphs",
+  "marks": 3,
+  "question": "Apply Kruskal’s algorithm to an undirected graph with edges AB 2, BC 3, AC 4, CD 5 and BD 7. Find a minimum spanning tree and its weight. [3 marks]",
+  "modelAnswer": "Select AB and BC in increasing weight order. Skip AC because it closes a cycle, then take CD. The tree has weight $2+3+5=10$.",
+  "markScheme": [
+   "Select AB and BC in increasing weight order. (1)",
+   "Skip AC because it closes a cycle, then take CD. (1)",
+   "The tree has weight $2+3+5=10$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-dec1-3-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Dec1 3 Algorithms on graphs II",
+  "marks": 2,
+  "question": "A connected undirected network has total edge length 42 km. Its only odd vertices are P and Q, whose shortest connecting path has length 7 km. Find the minimum length of a closed route covering all edges. [2 marks]",
+  "modelAnswer": "Duplicate the shortest path between P and Q to make both degrees even. An Eulerian circuit then has length $42+7=49$ km.",
+  "markScheme": [
+   "Duplicate the shortest path between P and Q to make both degrees even. (1)",
+   "An Eulerian circuit then has length $42+7=49$ km. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-dec1-4-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Dec1 4 Critical path analysis",
+  "marks": 3,
+  "question": "Activity A takes 3 days. B and C follow A and take 4 and 6 days respectively. D requires both and takes 2 days. Find the critical path and the total float of B. [3 marks]",
+  "modelAnswer": "The longest path is A–C–D, lasting 11 days. B finishes as early as day 7 and can finish as late as day 9. Its float is 2 days.",
+  "markScheme": [
+   "The longest path is A–C–D, lasting 11 days. (1)",
+   "B finishes as early as day 7 and can finish as late as day 9. (1)",
+   "Its float is 2 days. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-dec1-5-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Dec1 5 Linear programming",
+  "marks": 3,
+  "question": "Maximise $3x+2y$ subject to $x+y\\le6$, $x\\le4$ and $x,y\\ge0$. [3 marks]",
+  "modelAnswer": "The vertices are $(0,0),(4,0),(4,2),(0,6)$. The objective values are 0, 12, 16 and 12 respectively. The maximum is 16 at $(4,2)$.",
+  "markScheme": [
+   "The vertices are $(0,0),(4,0),(4,2),(0,6)$. (1)",
+   "The objective values are 0, 12, 16 and 12 respectively. (1)",
+   "The maximum is 16 at $(4,2)$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-dec2-1-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Dec2 1 Transportation problems",
+  "marks": 3,
+  "question": "Two depots A and B supply 20 and 30 units. Stores X and Y require 25 each. Use the north-west corner method with rows A, B and columns X, Y to find an initial allocation. [3 marks]",
+  "modelAnswer": "Allocate 20 from A to X, exhausting A. Allocate the remaining 5 for X from B. Send the remaining 25 from B to Y.",
+  "markScheme": [
+   "Allocate 20 from A to X, exhausting A. (1)",
+   "Allocate the remaining 5 for X from B. (1)",
+   "Send the remaining 25 from B to Y. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-dec2-2-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Dec2 2 Allocation (assignment) problems",
+  "marks": 3,
+  "question": "Three workers A, B and C must each do one different job. Their respective costs for jobs 1, 2 and 3 are $(2,6,8),(5,7,3),(4,1,9)$. Find and justify a minimum-cost assignment. [3 marks]",
+  "modelAnswer": "The row minima are 2, 3 and 1, giving a lower bound of 6. Assign A to 1, B to 3 and C to 2. This meets the bound and is optimal.",
+  "markScheme": [
+   "The row minima are 2, 3 and 1, giving a lower bound of 6. (1)",
+   "Assign A to 1, B to 3 and C to 2. (1)",
+   "This meets the bound and is optimal. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-dec2-3-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Dec2 3 Flows in networks",
+  "marks": 3,
+  "question": "A directed network has arcs SA, SB, AT, BT and AB with capacities 5, 4, 3, 6 and 2 respectively. Find a maximum flow from S to T and prove optimality. [3 marks]",
+  "modelAnswer": "Send 3 along SAT, 4 along SBT and 2 along SABT. This gives a feasible flow of 9. The cut separating S from the other vertices has capacity 9, so no greater flow is possible.",
+  "markScheme": [
+   "Send 3 along SAT, 4 along SBT and 2 along SABT. (1)",
+   "This gives a feasible flow of 9. (1)",
+   "The cut separating S from the other vertices has capacity 9, so no greater flow is possible. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-dec2-4-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Dec2 4 Dynamic programming",
+  "marks": 3,
+  "question": "From S, moving to A costs 4 and to B costs 2. From A, the choices to terminal T cost 5 or 7. From B, they cost 8 or 9. Use backward recursion to find the cheapest route. [3 marks]",
+  "modelAnswer": "The minimum future costs at A and B are 5 and 8. The corresponding costs from S are 9 and 10. Choose S–A–T at cost 9.",
+  "markScheme": [
+   "The minimum future costs at A and B are 5 and 8. (1)",
+   "The corresponding costs from S are 9 and 10. (1)",
+   "Choose S–A–T at cost 9. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-dec2-5-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Dec2 5 Game theory",
+  "marks": 3,
+  "question": "The row player’s payoff matrix is $\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$. Find the optimal probability of choosing row one and the game value. [3 marks]",
+  "modelAnswer": "With row-one probability $p$, the expected payoffs against the columns are $2+2p$ and $3-2p$. Equating them gives $p=1/4$. The first payoff rises and the second falls, so the maximum guaranteed payoff is 2.5.",
+  "markScheme": [
+   "With row-one probability $p$, the expected payoffs against the columns are $2+2p$ and $3-2p$. (1)",
+   "Equating them gives $p=1/4$. (1)",
+   "The first payoff rises and the second falls, so the maximum guaranteed payoff is 2.5. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-dec2-6-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Dec2 6 Recurrence relations",
+  "marks": 3,
+  "question": "An algorithm takes $T(n)=2T(n-1)+3$ operations with $T(1)=5$. Find a closed form. [3 marks]",
+  "modelAnswer": "Adding 3 gives $T(n)+3=2(T(n-1)+3)$. Thus $T(n)+3=8(2^{n-1})$. Hence $T(n)=2^{n+2}-3$.",
+  "markScheme": [
+   "Adding 3 gives $T(n)+3=2(T(n-1)+3)$. (1)",
+   "Thus $T(n)+3=8(2^{n-1})$. (1)",
+   "Hence $T(n)=2^{n+2}-3$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-dec2-7-1",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Dec2 7 Decision analysis",
+  "marks": 3,
+  "question": "A project pays £900 if demand is high and loses £300 otherwise. The probability of high demand is 0.4. A safe alternative pays £150. Choose by expected value and calculate the expected value of perfect information. [3 marks]",
+  "modelAnswer": "The project’s expected payoff is $0.4(900)-0.6(300)=180$, so choose the project. With perfect information the expected payoff is $0.4(900)+0.6(150)=450$. The value of perfect information is £270.",
+  "markScheme": [
+   "The project’s expected payoff is $0.4(900)-0.6(300)=180$, so choose the project. (1)",
+   "With perfect information the expected payoff is $0.4(900)+0.6(150)=450$. (1)",
+   "The value of perfect information is £270. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-2-7-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 2.7 Loci in the Argand diagram",
+  "marks": 2,
+  "question": "Describe the locus $\\lvert z+3-4i\\rvert=5$ and determine whether it passes through the origin. [2 marks]",
+  "modelAnswer": "It is a circle of centre $(-3,4)$ and radius 5. The centre is $\\sqrt{9+16}=5$ units from the origin, so the circle passes through it.",
+  "markScheme": [
+   "It is a circle of centre $(-3,4)$ and radius 5. (1)",
+   "The centre is $\\sqrt{9+16}=5$ units from the origin, so the circle passes through it. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-2-8-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 2.8 De Moivre's theorem",
+  "marks": 2,
+  "question": "Use de Moivre’s theorem to evaluate $(1+i)^8$. [2 marks]",
+  "modelAnswer": "The modulus is $\\sqrt2$ and the argument is $\\pi/4$. The eighth power has modulus 16 and argument $2\\pi$, so the answer is 16.",
+  "markScheme": [
+   "The modulus is $\\sqrt2$ and the argument is $\\pi/4$. (1)",
+   "The eighth power has modulus 16 and argument $2\\pi$, so the answer is 16. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-core-4-5-1",
+  "subject": "furthermaths",
+  "year": 12,
+  "topic": "Core 4.5 Maclaurin series",
+  "marks": 3,
+  "question": "Use the derivatives at zero to find the Maclaurin polynomial of degree two for $\\ln(1+2x)$. [3 marks]",
+  "modelAnswer": "The function value at zero is 0 and the first derivative is $2/(1+2x)$, giving 2 at zero. The second derivative at zero is $-4$. The polynomial is $2x-2x^2$.",
+  "markScheme": [
+   "The function value at zero is 0 and the first derivative is $2/(1+2x)$, giving 2 at zero. (1)",
+   "The second derivative at zero is $-4$. (1)",
+   "The polynomial is $2x-2x^2$. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-dec1-5-2",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Dec1 5 Linear programming",
+  "marks": 3,
+  "question": "In a simplex tableau the objective row is $P-5x-3y=0$. The constraint equations are $2x+y+s=12$ and $x+3y+t=9$, with non-negative variables. Use the most negative objective coefficient to select the pivot and identify the leaving variable. [3 marks]",
+  "modelAnswer": "The entering variable is $x$ because its coefficient is $-5$. The ratios are $12/2=6$ and $9/1=9$. The smallest positive ratio selects the pivot 2 in the first row, so $s$ leaves.",
+  "markScheme": [
+   "The entering variable is $x$ because its coefficient is $-5$. (1)",
+   "The ratios are $12/2=6$ and $9/1=9$. (1)",
+   "The smallest positive ratio selects the pivot 2 in the first row, so $s$ leaves. (1)"
+  ]
+ },
+ {
+  "id": "fm-spec-stats1-3-2",
+  "subject": "furthermaths",
+  "year": 13,
+  "topic": "Stats1 3 Geometric and negative binomial distributions",
+  "marks": 2,
+  "question": "Each independent attempt succeeds with probability 0.3. Given that four attempts have failed, calculate the probability of success within the next two attempts. [2 marks]",
+  "modelAnswer": "Independence means the previous failures do not change the probability of success. The probability is $1-0.7^2=0.51$.",
+  "markScheme": [
+   "Independence means the previous failures do not change the probability of success. (1)",
+   "The probability is $1-0.7^2=0.51$. (1)"
+  ]
  }
 ]

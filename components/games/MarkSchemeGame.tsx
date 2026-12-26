@@ -61,7 +61,8 @@ export default function MarkSchemeGame({ subject, year, courseName, onClose, onA
   const begin = () => {
     if (!bank) return;
     const t = topicId ? getTopic(subject, topicId) : undefined;
-    let pool = bank;
+    const eligible = bank.filter(q => !q.optIn || q.topic === t?.name);
+    let pool = eligible;
     let sc: Scope = "all";
     if (t) {
       const own = bank.filter((q) => q.topic === t.name);
@@ -72,7 +73,7 @@ export default function MarkSchemeGame({ subject, year, courseName, onClose, onA
       else sc = "course";
     }
     setScope(sc);
-    const rounds = buildRounds(pool, year, bank);
+    const rounds = buildRounds(pool, year, eligible);
     setRounds(rounds);
     setI(0);
     setPicked([]);

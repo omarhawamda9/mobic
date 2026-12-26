@@ -115,6 +115,11 @@ for (const id of ids) {
     continue;
   }
   counts[id] = qs.length;
+  for (const topic of topics) {
+    const linked = qs.filter(q => q.topic === topic.name);
+    if (!linked.some(q => q.year <= topic.year)) bad(file, "no question in first eligible year for " + topic.name);
+    if (linked.some(q => !!q.optIn !== !!topic.optIn)) bad(file, "inconsistent option flag for " + topic.name);
+  }
   qs.forEach((q, i) => {
     const w = `${file}[${i}${q?.id ? ` ${q.id}` : ""}]`;
     if (!str(q.id)) bad(w, "id is missing");

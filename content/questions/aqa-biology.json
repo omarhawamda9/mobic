@@ -2469,5 +2469,215 @@
    "(b) Low intracellular sodium maintains gradient. (1)",
    "(b) Sodium moves down its gradient with glucose through a cotransporter. (1)"
   ]
+ },
+ {
+  "id": "bio-spec-3-1-1-1",
+  "subject": "biology",
+  "year": 12,
+  "topic": "3.1.1 Monomers and polymers",
+  "marks": 2,
+  "question": "A linear chain of 120 glucose molecules is completely hydrolysed. Calculate the number of water molecules used and explain your answer. [2 marks]",
+  "modelAnswer": "There are 119 glycosidic bonds in a chain of 120 monomers. Hydrolysis uses one water molecule per bond, so 119 water molecules are needed.",
+  "markScheme": [
+   "There are 119 glycosidic bonds in a chain of 120 monomers. (1)",
+   "Hydrolysis uses one water molecule per bond, so 119 water molecules are needed. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-1-7-1",
+  "subject": "biology",
+  "year": 12,
+  "topic": "3.1.7 Water",
+  "marks": 3,
+  "question": "Explain why a small volume of sweat evaporating can remove a large amount of thermal energy. [3 marks]",
+  "modelAnswer": "Hydrogen bonds form between water molecules. Breaking these bonds during evaporation requires considerable energy, giving water a high latent heat of vaporisation. This energy is transferred from the skin, cooling it.",
+  "markScheme": [
+   "Hydrogen bonds form between water molecules. (1)",
+   "Breaking these bonds during evaporation requires considerable energy, giving water a high latent heat of vaporisation. (1)",
+   "This energy is transferred from the skin, cooling it. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-1-8-1",
+  "subject": "biology",
+  "year": 12,
+  "topic": "3.1.8 Inorganic ions",
+  "marks": 2,
+  "question": "Explain why a shortage of phosphate ions can limit the production of both ATP and DNA. [2 marks]",
+  "modelAnswer": "Inorganic phosphate combines with ADP in phosphorylation to form ATP. Phosphate forms part of each DNA nucleotide and links sugars in the sugar–phosphate backbone.",
+  "markScheme": [
+   "Inorganic phosphate combines with ADP in phosphorylation to form ATP. (1)",
+   "Phosphate forms part of each DNA nucleotide and links sugars in the sugar–phosphate backbone. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-2-4-1",
+  "subject": "biology",
+  "year": 12,
+  "topic": "3.2.4 Cell recognition and the immune system",
+  "marks": 3,
+  "question": "Explain why a second exposure to the same antigen usually produces a faster antibody response. [3 marks]",
+  "modelAnswer": "Specific memory B cells remain after the primary response. These cells rapidly divide by mitosis when stimulated by the same antigen. Many differentiate into plasma cells that secrete the specific antibody.",
+  "markScheme": [
+   "Specific memory B cells remain after the primary response. (1)",
+   "These cells rapidly divide by mitosis when stimulated by the same antigen. (1)",
+   "Many differentiate into plasma cells that secrete the specific antibody. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-3-1-1",
+  "subject": "biology",
+  "year": 12,
+  "topic": "3.3.1 Surface area to volume ratio",
+  "marks": 3,
+  "question": "A cube of side 4 mm is divided into eight equal cubes. Calculate the change in total surface area to volume ratio, assuming all faces are exposed. [3 marks]",
+  "modelAnswer": "The original ratio is 96/64 = 1.5 mm⁻¹. Each smaller cube has side 2 mm, giving a combined ratio of 192/64 = 3 mm⁻¹. The surface area to volume ratio doubles.",
+  "markScheme": [
+   "The original ratio is 96/64 = 1.5 mm⁻¹. (1)",
+   "Each smaller cube has side 2 mm, giving a combined ratio of 192/64 = 3 mm⁻¹. (1)",
+   "The surface area to volume ratio doubles. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-4-5-1",
+  "subject": "biology",
+  "year": 12,
+  "topic": "3.4.5 Species and taxonomy",
+  "marks": 3,
+  "question": "Two unrelated mammals have similar body shapes. Explain why comparing the sequences of the same protein may be more useful in classification. [3 marks]",
+  "modelAnswer": "Similar selection pressures can produce similar shapes through convergent evolution. Amino acid differences in a homologous protein reflect inherited sequence changes. Fewer differences generally suggest a more recent common ancestor.",
+  "markScheme": [
+   "Similar selection pressures can produce similar shapes through convergent evolution. (1)",
+   "Amino acid differences in a homologous protein reflect inherited sequence changes. (1)",
+   "Fewer differences generally suggest a more recent common ancestor. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-5-4-1",
+  "subject": "biology",
+  "year": 13,
+  "topic": "3.5.4 Nutrient cycles",
+  "marks": 3,
+  "question": "Explain how removing hay every summer can reduce the nitrate content of a meadow over several years. [3 marks]",
+  "modelAnswer": "Plants absorb nitrate ions to synthesise amino acids and proteins. Harvesting removes nitrogen in plant biomass. Less organic nitrogen is returned for ammonification and subsequent nitrification.",
+  "markScheme": [
+   "Plants absorb nitrate ions to synthesise amino acids and proteins. (1)",
+   "Harvesting removes nitrogen in plant biomass. (1)",
+   "Less organic nitrogen is returned for ammonification and subsequent nitrification. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-8-1-1",
+  "subject": "biology",
+  "year": 13,
+  "topic": "3.8.1 Alteration of the sequence of bases in DNA can alter the structure of proteins",
+  "marks": 4,
+  "question": "A deletion removes one base near the start of a coding sequence. Explain why this may affect more amino acids than a substitution at the same position. [4 marks]",
+  "modelAnswer": "The genetic code is read in successive non-overlapping triplets. Deleting one base shifts the reading frame and can change every subsequent codon. A substitution leaves the reading frame unchanged and directly alters only one codon. A changed codon may still specify the same amino acid because the code is degenerate.",
+  "markScheme": [
+   "The genetic code is read in successive non-overlapping triplets. (1)",
+   "Deleting one base shifts the reading frame and can change every subsequent codon. (1)",
+   "A substitution leaves the reading frame unchanged and directly alters only one codon. (1)",
+   "A changed codon may still specify the same amino acid because the code is degenerate. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-8-3-1",
+  "subject": "biology",
+  "year": 13,
+  "topic": "3.8.3 Using genome projects",
+  "marks": 4,
+  "question": "Explain why a completed genome sequence does not give a complete list of the proteins present in a particular human cell. [4 marks]",
+  "modelAnswer": "The genome includes non-coding DNA. Only a subset of genes is expressed in a given cell. Alternative splicing can produce different mature mRNA molecules from one primary transcript. These can be translated into different polypeptides.",
+  "markScheme": [
+   "The genome includes non-coding DNA. (1)",
+   "Only a subset of genes is expressed in a given cell. (1)",
+   "Alternative splicing can produce different mature mRNA molecules from one primary transcript. (1)",
+   "These can be translated into different polypeptides. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-8-1-2",
+  "subject": "biology",
+  "year": 13,
+  "topic": "3.8.1 Alteration of the sequence of bases in DNA can alter the structure of proteins",
+  "marks": 3,
+  "question": "A mutation replaces a charged amino acid with an uncharged amino acid in an enzyme. Explain how this could lower the reaction rate. [3 marks]",
+  "modelAnswer": "The altered R group may prevent an ionic interaction. This may change the tertiary structure and shape of the active site. Fewer enzyme–substrate complexes form per unit time.",
+  "markScheme": [
+   "The altered R group may prevent an ionic interaction. (1)",
+   "This may change the tertiary structure and shape of the active site. (1)",
+   "Fewer enzyme–substrate complexes form per unit time. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-8-3-2",
+  "subject": "biology",
+  "year": 13,
+  "topic": "3.8.3 Using genome projects",
+  "marks": 3,
+  "question": "Genome comparisons show that species A and B differ at 18 of 900 aligned bases, while A and C differ at 45. Calculate both percentage differences and suggest which pair shares the more recent common ancestor. [3 marks]",
+  "modelAnswer": "A and B differ at 18/900 × 100 = 2%. A and C differ at 45/900 × 100 = 5%. A and B have fewer differences, suggesting a more recent common ancestor if mutation rates are comparable.",
+  "markScheme": [
+   "A and B differ at 18/900 × 100 = 2%. (1)",
+   "A and C differ at 45/900 × 100 = 5%. (1)",
+   "A and B have fewer differences, suggesting a more recent common ancestor if mutation rates are comparable. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-1-6-1",
+  "subject": "biology",
+  "year": 12,
+  "topic": "3.1.6 ATP",
+  "marks": 3,
+  "question": "Explain how ATP hydrolysis can make a metabolic reaction more likely to occur. [3 marks]",
+  "modelAnswer": "Hydrolysis releases energy and forms ADP and inorganic phosphate. The phosphate can be transferred to a substrate. The phosphorylated substrate is more reactive, enabling the reaction to proceed more readily.",
+  "markScheme": [
+   "Hydrolysis releases energy and forms ADP and inorganic phosphate. (1)",
+   "The phosphate can be transferred to a substrate. (1)",
+   "The phosphorylated substrate is more reactive, enabling the reaction to proceed more readily. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-4-4-1",
+  "subject": "biology",
+  "year": 12,
+  "topic": "3.4.4 Genetic diversity and adaptation",
+  "marks": 3,
+  "question": "A heritable difference in beak size affects survival when only large seeds are available. Explain how large beaks may become more common. [3 marks]",
+  "modelAnswer": "Variation in beak size arises from genetic differences. Birds with larger beaks obtain food more successfully and are more likely to survive and reproduce. They pass on alleles for larger beaks, increasing the frequency of these alleles over generations.",
+  "markScheme": [
+   "Variation in beak size arises from genetic differences. (1)",
+   "Birds with larger beaks obtain food more successfully and are more likely to survive and reproduce. (1)",
+   "They pass on alleles for larger beaks, increasing the frequency of these alleles over generations. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-4-6-1",
+  "subject": "biology",
+  "year": 12,
+  "topic": "3.4.6 Biodiversity within a community",
+  "marks": 3,
+  "question": "A quadrat contains 5 individuals of one species, 3 of another and 2 of a third. Calculate the index of diversity using $d=N(N-1)/\\sum n(n-1)$. [3 marks]",
+  "modelAnswer": "There are 10 individuals, giving a numerator of 90. The denominator is $5(4)+3(2)+2(1)=28$. The index is $90/28=3.21$ to three significant figures.",
+  "markScheme": [
+   "There are 10 individuals, giving a numerator of 90. (1)",
+   "The denominator is $5(4)+3(2)+2(1)=28$. (1)",
+   "The index is $90/28=3.21$ to three significant figures. (1)"
+  ]
+ },
+ {
+  "id": "bio-spec-3-8-3-3",
+  "subject": "biology",
+  "year": 13,
+  "topic": "3.8.3 Using genome projects",
+  "marks": 3,
+  "question": "Two samples from different tissues in one person have nearly identical genome sequences but different sets of mRNA molecules. Explain why transcript data can be more useful for predicting which proteins are made in each tissue. [3 marks]",
+  "modelAnswer": "Genome sequences show which genes are present in the cells. Different genes are transcribed in different tissues. The mRNA present identifies transcripts available for translation, although translation may still be regulated.",
+  "markScheme": [
+   "Genome sequences show which genes are present in the cells. (1)",
+   "Different genes are transcribed in different tissues. (1)",
+   "The mRNA present identifies transcripts available for translation, although translation may still be regulated. (1)"
+  ]
  }
 ]
