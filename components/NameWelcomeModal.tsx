@@ -1,4 +1,5 @@
 "use client";
+import More from "@/components/site/More";
 
 import {
   useEffect,
@@ -658,6 +659,7 @@ export default function NameWelcomeModal({ onSave, mode = "onboarding" }: NameWe
             />
             Mobic AI
           </span>
+          {tour && <More />}
           <Pressable
             type="button"
             onClick={() => finish()}

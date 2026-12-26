@@ -10,14 +10,13 @@ export default function More() {
       <button
         type="button"
         aria-haspopup="dialog"
-        className="inline-flex min-h-9 items-center gap-1 px-1 text-xs text-[color:var(--m-muted)] hover:underline"
+        className="inline-flex min-h-9 shrink-0 items-center gap-1 px-1 text-xs font-medium text-[color:var(--m-muted,var(--secondary,currentColor))] underline-offset-4 hover:underline print:hidden"
         onClick={() => {
           setMobile(window.matchMedia("(max-width:700px)").matches);
           panel.current?.showModal();
         }}
       >
-        <span className="hidden md:inline">More</span>
-        <span className="md:hidden">Site links</span>
+        More
         <svg
           width="12"
           height="12"

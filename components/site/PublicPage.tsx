@@ -1,11 +1,15 @@
+import More from "./More";
 import Footer from "./Footer";
 import { tools } from "@/lib/publicSite";
-export function PublicPage({ title, children }: { title: string; children: React.ReactNode }) {
+export function PublicPage({ title, children, home = false }: { title: string; children: React.ReactNode; home?: boolean }) {
   return (
     <div className="site-page">
       <header>
         <a href="/">Mobic AI</a>
-        <a href="/revision">Revision library</a>
+        <div className="flex items-center gap-3">
+          <a href="/revision">Revision library</a>
+          {!home && <More />}
+        </div>
       </header>
       <main>
         <h1>{title}</h1>
@@ -19,7 +23,7 @@ export function PublicPage({ title, children }: { title: string; children: React
 export function Overview({ path }: { path: string }) {
   const tool = tools.find(([href]) => href === path) ?? tools[0];
   return (
-    <PublicPage title={tool[1]}>
+    <PublicPage title={tool[1]} home={path === "/"}>
       <p>{tool[2]}</p>
       <p>
         Explore the <a href="/revision">revision library</a> for questions, mark schemes and key terms. Enable

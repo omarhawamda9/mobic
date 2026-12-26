@@ -1,4 +1,6 @@
 "use client";
+import More from "@/components/site/More";
+import { usePathname } from "next/navigation";
 
 import VideoWalkthrough from "@/components/VideoWalkthrough";
 import LegalLinks from "@/components/LegalLinks";
@@ -49,6 +51,7 @@ export default function Onboarding({
   initialCourses?: Course[];
   onDone: (result: { name: string; courses: Course[]; start: StartAt }) => void;
 }) {
+  const path = usePathname();
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [picked, setPicked] = useState<Course[]>(initialCourses);
@@ -93,6 +96,7 @@ export default function Onboarding({
             <img src="/icons/mobic-mark.svg" alt="" width="32" height="28" className="shrink-0" />
             <span>Mobic <span className="text-[color:var(--m-accent-text)]">AI</span></span>
           </span>
+          {path !== "/" && <More />}
           <p className="text-sm font-semibold text-[color:var(--m-muted)]" aria-live="polite">
             Step {step + 1} of {STEPS.length}
           </p>
