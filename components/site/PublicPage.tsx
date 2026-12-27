@@ -1,5 +1,6 @@
 import More from "./More";
 import Footer from "./Footer";
+import { SUBJECT_LIST } from "@/lib/subjects";
 import { tools } from "@/lib/publicSite";
 export function PublicPage({ title, children, home = false }: { title: string; children: React.ReactNode; home?: boolean }) {
   return (
@@ -29,6 +30,24 @@ export function Overview({ path }: { path: string }) {
         Explore the <a href="/revision">revision library</a> for questions, mark schemes and key terms. Enable
         JavaScript to use the interactive tools.
       </p>
+      {path === "/" && (
+        <>
+          <h2>A-Level subjects and exam boards</h2>
+          <ul>
+            {SUBJECT_LIST.map(({ id, fullName }) => (
+              <li key={id}>
+                <a href={`/revision/${id}`}>{fullName}</a>
+              </li>
+            ))}
+          </ul>
+          <h2>Revision tools</h2>
+          {tools.slice(1, 8).map(([href, label, body]) => (
+            <p key={href}>
+              <a href={href}>{label}</a> — {body}
+            </p>
+          ))}
+        </>
+      )}
       {path === "/games" &&
         tools.slice(8).map(([href, label, body]) => (
           <section key={href}>

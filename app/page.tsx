@@ -2437,8 +2437,12 @@ export default function Page() {
 
 function LoadingApp() {
   const path = usePathname();
-  return <><div role="status" className="opening grid min-h-dvh place-items-center bg-[color:var(--m-canvas)] text-[color:var(--m-text)]">Opening Mobic…</div>
-    <Overview path={path} /></>;
+  return (
+    <>
+      <Overview path={path} />
+      <div role="status" data-nosnippet="" className="opening grid min-h-dvh place-items-center bg-[color:var(--m-canvas)] text-[color:var(--m-text)]">Opening Mobic…</div>
+    </>
+  );
 }
 
 function StudyApp() {
