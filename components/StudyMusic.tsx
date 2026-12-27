@@ -23,6 +23,8 @@ function Cover({ index }: { index: number }) {
 type Session = { ctx: AudioContext; gain: GainNode; source: AudioBufferSourceNode; start: number };
 
 export default function StudyMusic() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const bank = useRef<HTMLDialogElement>(null);
   const player = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLSpanElement>(null);
@@ -134,8 +136,9 @@ export default function StudyMusic() {
     };
   },[]);
 
+  if (!mounted) return null;
   return <>
-    <dialog ref={bank} id="study-bank" className="study-ui" aria-labelledby="study-title"
+    <dialog data-nosnippet="" ref={bank} id="study-bank" className="study-ui" aria-labelledby="study-title"
       onKeyDown={e => e.stopPropagation()} onClick={e => { if (e.target === e.currentTarget) bank.current?.close(); }}>
       <div className="study-inner">
         <div className="study-row">
