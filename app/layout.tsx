@@ -1,3 +1,4 @@
+import { SUBJECT_LIST } from "@/lib/subjects";
 import { origin, email, linkedIn, youtube, tools } from "@/lib/publicSite";
 import StudyMusic from "@/components/StudyMusic";
 import type { Metadata, Viewport } from "next";
@@ -41,6 +42,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    url: origin,
     images: [
       {
         url: "/make-every-mark-count.png",
@@ -101,6 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 },
                 {
                   "@type": "Organization",
+                  description: tools[0][2],
                   "@id": origin + "/#organisation",
                   name: "Mobic AI",
                   url: origin,
@@ -112,11 +115,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 },
                 {
                   "@type": "WebApplication",
+                  "@id": origin + "/#app",
                   name: "Mobic AI",
                   url: origin,
                   applicationCategory: "EducationalApplication",
                   operatingSystem: "Web",
                   isAccessibleForFree: true,
+                  offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+                  featureList: [...tools.slice(1, 8).map(([, title]) => title), "Progress tracking"],
+                  teaches: SUBJECT_LIST.map((subject) => subject.fullName),
                   description: tools[0][2],
                   creator: { "@id": origin + "/info/omar-hawamda#person" },
                   publisher: { "@id": origin + "/#organisation" },

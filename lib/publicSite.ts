@@ -1,7 +1,7 @@
 import { SUBJECT_LIST } from "./subjects";
 import { GAMES } from "./games";
 
-export const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.mobicai.com").origin;
+export const origin = "https://mobicai.com";
 export const email = "omarhawamda009@gmail.com";
 export const linkedIn = "https://www.linkedin.com/in/omarhawamda/";
 export const youtube = "https://www.youtube.com/@mobicai";
