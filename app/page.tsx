@@ -24,7 +24,7 @@ import { needsSupport, supportMessage } from "@/lib/studentSupport";
 import PaperAnswer from "@/components/PaperAnswer";
 import { compressImage, MAX_IMAGES } from "@/lib/photos";
 import ExamDiagram from "@/components/ExamDiagram";
-import { Overview } from "@/components/site/PublicPage";
+import { Overview, Samples } from "@/components/site/PublicPage";
 import ChatHistory from "@/components/ChatHistory";
 import InstallApp, { OfflineNotice } from "@/components/InstallApp";
 import rehypeKatex from "rehype-katex";
@@ -2437,12 +2437,7 @@ export default function Page() {
 
 function LoadingApp() {
   const path = usePathname();
-  return (
-    <>
-      <Overview path={path} />
-      <div role="status" data-nosnippet="" className="opening grid min-h-dvh place-items-center bg-[color:var(--m-canvas)] text-[color:var(--m-text)]">Opening Mobic…</div>
-    </>
-  );
+  return <Overview path={path} />;
 }
 
 function StudyApp() {
@@ -3423,7 +3418,7 @@ function StudyApp() {
                   }}
                 />
               </div>
-              <div className="home-directory print:hidden"><Footer /></div>
+              <div className="home-directory print:hidden"><Samples /><Footer /></div>
             </div>
           )}
 

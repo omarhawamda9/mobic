@@ -161,10 +161,16 @@ export default async function Page(props: Props) {
     );
   }
   const questions = await loadQuestions(s.id);
-  if (unit)
+  if (unit) {
+    const notes = await Promise.all(unit.topics.map(t => loadNote(s.id, t.id)));
+    const terms = (await loadGlossary(s.id)).filter(g => unit.topics.some(t => t.id === g.topic));
     return (
       <PublicPage title={title}>
         {back}
+        <h2>Revision notes</h2>
+        {notes.some(n => n.body)
+          ? notes.map((n, i) => n.body && <Text key={i}>{n.body}</Text>)
+          : terms.slice(0, 3).map(g => <Text key={g.term}>{g.term + " — " + g.definition}</Text>)}
         {unit.topics.map((t) => {
           const items = questions.filter((q) => q.topic === t.name);
           if (!items.length) return null;
@@ -195,6 +201,7 @@ export default async function Page(props: Props) {
         {back}
       </PublicPage>
     );
+  }
   const [glossary, sequences] = await Promise.all([loadGlossary(s.id), loadSequences(s.id)]);
   const notes = await Promise.all(
     units.flatMap((u) => u.topics).map(async (t) => ({ t, n: await loadNote(s.id, t.id) })),
@@ -206,6 +213,16 @@ export default async function Page(props: Props) {
         <a href={base + "/recall"}>Quick recall</a> · <a href="#terms">Key terms</a> ·{" "}
         <a href={"/practice?subject=" + s.id}>Start practising</a>
       </p>
+      <h2>Sample practice questions</h2>
+      {questions.filter(q => !q.diagram).slice(0, 2).map(q => (
+        <article key={q.id}>
+          <Text>{q.question}</Text>
+          <details>
+            <summary>Mark scheme</summary>
+            {q.markScheme.map((m, i) => <Text key={i}>{m}</Text>)}
+          </details>
+        </article>
+      ))}
       {units.map((u) => (
         <section key={u.unit}>
           <h2>{u.unit}</h2>

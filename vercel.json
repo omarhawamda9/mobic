@@ -1,0 +1,26 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mobicai.com"
+        }
+      ],
+      "destination": "https://www.mobicai.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mobicai.vercel.app"
+        }
+      ],
+      "destination": "https://www.mobicai.com/:path*",
+      "statusCode": 301
+    }
+  ]
+}

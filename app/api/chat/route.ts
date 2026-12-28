@@ -1,3 +1,4 @@
+import { aiQuota, readAIRequest } from "@/lib/aiQuota";
 import { needsSupport, supportMessage } from "@/lib/studentSupport";
 import { originAllowed } from "@/lib/serverGuard";
 import { topicsFor } from "@/lib/topics";
@@ -292,18 +293,19 @@ const BASE64 = /^[A-Za-z0-9+/_-]+={0,2}$/;
 
 /** Keeps at most four well-formed photos. Returns null when they are too big, so the student is told rather than silently ignored. */
 function cleanImages(raw: unknown): Img[] | null {
-  if (!Array.isArray(raw)) return [];
+  if (raw == null) return [];
+  if (!Array.isArray(raw) || raw.length > MAX_IMAGES) return null;
   const out: Img[] = [];
   let total = 0;
-  for (const i of raw.slice(0, MAX_IMAGES)) {
+  for (const i of raw) {
     const x = i as { mimeType?: unknown; data?: unknown } | null;
-    if (!x || typeof x.mimeType !== "string" || typeof x.data !== "string") continue;
+    if (!x || typeof x.mimeType !== "string" || typeof x.data !== "string") return null;
     const mimeType = x.mimeType.trim().toLowerCase();
-    if (!IMAGE_TYPES.has(mimeType)) continue;
+    if (!IMAGE_TYPES.has(mimeType)) return null;
     if (x.data.length > MAX_IMAGE_CHARS) return null;
     total += x.data.length;
     if (total > MAX_IMAGES_TOTAL_CHARS) return null;
-    if (!BASE64.test(x.data)) continue;
+    if (!BASE64.test(x.data)) return null;
     out.push({ mimeType, data: x.data });
   }
   return out;
@@ -575,67 +577,20 @@ function shapeReply(intent: Intent, data: ExaminerResponse, fallbackMax: number)
 
 /* ---------- Anti-abuse guard ---------- */
 
-const RATE_PER_MINUTE = 12;
-const RATE_PER_DAY = 80;
-const MINUTE_MS = 60_000;
-const DAY_MS = 24 * 60 * 60_000;
-
 const MAX_MESSAGE_CHARS = 2500;
 const MAX_PAYLOAD_CHARS = 12000;
 const MAX_HISTORY_MESSAGES = 10;
 const TOO_LONG_MESSAGE = "Input is too long. Please keep questions under 2,500 characters.";
 
-/** Per-IP request timestamps (ms), oldest first. In-memory, so it is per server instance. */
-const ipHits = new Map<string, number[]>();
-let lastSweep = 0;
-
-/** Drops IPs with no activity in the last 24 hours so the map cannot grow without bound. */
-function sweepIpHits(now: number) {
-  if (now - lastSweep < MINUTE_MS && ipHits.size < 5000) return;
-  lastSweep = now;
-  for (const [ip, hits] of ipHits) {
-    if (!hits.length || now - hits[hits.length - 1] >= DAY_MS) ipHits.delete(ip);
-  }
-}
-
-/** First address in x-forwarded-for (the original client), with sensible fallbacks. */
-function clientIp(req: Request): string {
-  const xff = req.headers.get("x-forwarded-for");
-  const first = xff?.split(",")[0]?.trim();
-  return first || req.headers.get("x-real-ip")?.trim() || "unknown";
-}
-
-/**
- * Records a request for this IP. Returns 0 if allowed, otherwise the number of seconds
- * until the blocking window frees up.
- */
-function checkRateLimit(ip: string, now: number): number {
-  sweepIpHits(now);
-  const hits = (ipHits.get(ip) ?? []).filter((t) => now - t < DAY_MS);
-
-  if (hits.length >= RATE_PER_DAY) {
-    ipHits.set(ip, hits);
-    return Math.max(1, Math.ceil((hits[0] + DAY_MS - now) / 1000));
-  }
-
-  const lastMinute = hits.filter((t) => now - t < MINUTE_MS);
-  if (lastMinute.length >= RATE_PER_MINUTE) {
-    ipHits.set(ip, hits);
-    return Math.max(1, Math.ceil((lastMinute[0] + MINUTE_MS - now) / 1000));
-  }
-
-  hits.push(now);
-  ipHits.set(ip, hits);
-  return 0;
-}
-
 export async function POST(req: Request) {
   const apiKey = process.env.GEMINI_API_KEY;
 
+  if (!originAllowed(req)) return fail("BAD_REQUEST", "Unauthorized origin.", 403);
   let body: Body;
   try {
-    body = await req.json();
-  } catch {
+    body = await readAIRequest(req);
+  } catch (error) {
+    if (error instanceof RangeError) return fail("BAD_REQUEST", "Please upload smaller photos.", 413);
     return fail("BAD_REQUEST", "Invalid JSON body.", 400);
   }
 
@@ -651,16 +606,6 @@ export async function POST(req: Request) {
   if (!subject || !Array.isArray(messages))
     return fail("BAD_REQUEST", "Invalid subject or messages.", 400);
 
-  // ---- Layer 1: origin allow-list (only enforced when an Origin header is present) ----
-  if (!originAllowed(req))
-    return fail("BAD_REQUEST", "Unauthorized origin.", 403);
-
-  // ---- Layer 2: per-IP rate limiter (12 per 60 seconds, 80 per 24 hours) ----
-  const retryIn = checkRateLimit(clientIp(req), Date.now());
-  if (retryIn > 0)
-    return fail("RATE_LIMITED", "Rate limit reached. Please take a short break and try again.", 429, retryIn);
-
-  // ---- Layer 3: input size caps, and only the last 10 messages are ever forwarded ----
   const recent = messages.slice(-MAX_HISTORY_MESSAGES);
   const contentLength = (m: unknown): number => {
     const c = (m as { content?: unknown } | null)?.content;
@@ -698,7 +643,11 @@ export async function POST(req: Request) {
   if (!apiKey) return fail("SERVER_ERROR", "Server is missing GEMINI_API_KEY.", 500);
   const forceMarking = !!studentAnswer.trim();
   const imgs = cleanImages(body.images);
-  if (imgs === null) return fail("BAD_REQUEST", "Your photos are too large to send. Remove one and try again.", 413);
+  if (imgs === null) return fail("BAD_REQUEST", "Use up to four valid, compressed photos.", 413);
+
+  const retryIn = await aiQuota(req);
+  if (retryIn === null) return fail("SERVER_ERROR", "AI is temporarily unavailable. Try again shortly.", 503, 60);
+  if (retryIn > 0) return fail("RATE_LIMITED", "AI request limit reached. Please try again later.", 429, retryIn);
 
   const studentName = cleanName(body.studentName);
 

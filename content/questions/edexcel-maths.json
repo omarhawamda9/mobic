@@ -4071,5 +4071,31 @@
    "The observed coefficient is below the critical value, so reject the null hypothesis. (1)",
    "There is sufficient evidence of a negative linear correlation in the population. (1)"
   ]
+ },
+ {
+  "id": "math-spec-stats-1-1-2",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Stats 1.1 Population, samples and sampling methods",
+  "marks": 2,
+  "question": "A teacher surveys the first 20 pupils to arrive at school. Name this sampling method and explain one potential source of bias. [2 marks]",
+  "modelAnswer": "Opportunity sampling. Pupils arriving later, such as those travelling on a later bus, are excluded.",
+  "markScheme": [
+   "Opportunity sampling. (1)",
+   "Pupils arriving later, such as those travelling on a later bus, are excluded. (1)"
+  ]
+ },
+ {
+  "id": "math-spec-mech-6-1-2",
+  "subject": "maths",
+  "year": 12,
+  "topic": "Mech 6.1 Quantities and units",
+  "marks": 2,
+  "question": "A runner travels 80 m east then 30 m west. Find the total distance and the displacement from the start. [2 marks]",
+  "modelAnswer": "Distance = 80 + 30 = 110 m. Displacement = 80 − 30 = 50 m east.",
+  "markScheme": [
+   "Distance = 80 + 30 = 110 m. (1)",
+   "Displacement = 80 − 30 = 50 m east. (1)"
+  ]
  }
 ]

@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import { parseRoute } from "@/lib/routes";
 import Page from "../page";
 
+export function generateStaticParams() {
+  return tools.slice(1).map(([url]) => ({ section: url.slice(1).split("/") }));
+}
+
 export default async function Section({
   params,
 }: {
@@ -23,5 +27,5 @@ export async function generateMetadata({
   const tool = tools.find(([url]) => url === path);
   return tool
     ? meta(path, tool[1], tool[2])
-    : { robots: { index: false, follow: true } };
+    : { alternates: { canonical: path }, robots: { index: false, follow: true } };
 }
