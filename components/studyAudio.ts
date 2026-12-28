@@ -12,12 +12,25 @@ export const tracks = [
   ["First Light", "Ocean waves"],
 ] as const;
 
-export function renderStudy(ctx: AudioContext, track: number) {
+function timing(track: number) {
   const rate = 22050;
   const beat = track === 4 ? .84 : track === 7 ? .8 : 1;
   const music = [0,1,4,7].includes(track);
   const length = Math.round(rate * (music ? 64 * beat : 32));
-  const buffer = ctx.createBuffer(1, length, rate);
+  // Whole phrases only, keeping the original tempo and sample boundaries.
+  const repeats = Math.ceil(240 * rate / length);
+  return { rate, beat, music, length, repeats };
+}
+
+export function durationLabel(track: number) {
+  const { length, repeats, rate } = timing(track);
+  const seconds = Math.round(length * repeats / rate);
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+}
+
+export function renderStudy(ctx: AudioContext, track: number) {
+  const { rate, beat, music, length, repeats } = timing(track);
+  const buffer = ctx.createBuffer(1, length * repeats, rate);
   const samples = buffer.getChannelData(0);
   const tau = 2 * Math.PI;
   const noise = () => Math.random() * 2 - 1;
@@ -72,7 +85,10 @@ export function renderStudy(ctx: AudioContext, track: number) {
     }
   } else {
     let low = 0, mid = 0;
-    for (let i=0; i<length; i++) {
+    // Continue the noise filters past the boundary and blend that tail
+    // into the opening with equal power, avoiding a dip to silence.
+    const overlap = Math.round(rate * .1);
+    for (let i=0; i<length + overlap; i++) {
       const white = noise();
       low = low*.991 + white*.009;
       mid = mid*.84 + white*.16;
@@ -81,6 +97,10 @@ export function renderStudy(ctx: AudioContext, track: number) {
         track === 3 ? (.33*mid + .08*white + low)*(.88+.12*swell) :
         track === 8 ? (low + .24*mid)*(.24+.76*swell) :
         track === 6 ? low + .07*mid : low + .035*mid;
+    }
+    for (let i=0; i<overlap; i++) {
+      const angle = Math.PI * .5 * i / (overlap - 1);
+      samples[i] = samples[length+i] * Math.cos(angle) + samples[i] * Math.sin(angle);
     }
     // Soft page turns, fire crackles and droplets.
     const count = track === 2 ? 5 : track === 6 ? 145 : track === 3 ? 290 : 0;
@@ -95,10 +115,6 @@ export function renderStudy(ctx: AudioContext, track: number) {
           (track === 3 ? .044*Math.sin(pitch*i) : soft*(track === 2 ? .11 : .29));
       }
     }
-    for (let i=0;i<256;i++) {
-      samples[i] *= i/256;
-      samples[length-1-i] *= i/256;
-    }
   }
   let peak = 0, energy = 0;
   for (let i=0;i<length;i++) {
@@ -107,5 +123,8 @@ export function renderStudy(ctx: AudioContext, track: number) {
   }
   const gain = Math.min(.85/peak, .105/Math.sqrt(energy/length));
   for (let i=0;i<length;i++) samples[i] *= gain;
+  for (let cycle = 1; cycle < repeats; cycle++) {
+    samples.copyWithin(cycle * length, 0, length);
+  }
   return buffer;
 }
