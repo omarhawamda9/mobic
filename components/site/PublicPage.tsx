@@ -32,7 +32,7 @@ export function Overview({ path }: { path: string }) {
       </p>
       {path === "/" && (
         <>
-          <h2>A-Level subjects and exam boards</h2>
+          <h2>Browse all A-Level subjects and topics</h2>
           <ul>
             {SUBJECT_LIST.map(({ id, fullName }) => (
               <li key={id}>
@@ -40,6 +40,7 @@ export function Overview({ path }: { path: string }) {
               </li>
             ))}
           </ul>
+          <Samples />
           <h2>Revision tools</h2>
           {tools.slice(1, 8).map(([href, label, body]) => (
             <p key={href}>
@@ -58,5 +59,22 @@ export function Overview({ path }: { path: string }) {
           </section>
         ))}
     </PublicPage>
+  );
+}
+
+export function Samples() {
+  return (
+    <section className="space-y-3 py-5">
+      <h2 className="font-semibold">A-Level practice questions</h2>
+      <p>Condensation joins two monomers and releases water. Hydrolysis uses water to split the bond.</p>
+      <details>
+        <summary className="cursor-pointer">Biology · How does maltose form from two glucose molecules? (2 marks)</summary>
+        <p>Mark scheme — A condensation reaction forms a glycosidic bond (1) and releases one molecule of water (1).</p>
+      </details>
+      <details>
+        <summary className="cursor-pointer">Maths · Find the gradient of y = x³ at x = 2. (2 marks)</summary>
+        <p>Mark scheme — Differentiate to get dy/dx = 3x² (1). Substitute x = 2 to get 12 (1).</p>
+      </details>
+    </section>
   );
 }

@@ -28,7 +28,7 @@ export async function libraryPages() {
       if (!questions.some((q) => topics.some((t) => t.name === q.topic))) continue;
       pages.push({
         path: [s.id, topics[0].id + "-practice"],
-        title: unit + " practice questions",
+        title: s.name + " · " + unit + " practice questions",
         description: s.fullName + " questions, marking points and model answers for " + unit + ".",
       });
     }

@@ -50,7 +50,7 @@ export const tools = [
 ].filter(([url], i, all) => all.findIndex(([path]) => path === url) === i);
 export const groups = [
   { title: "Study tools", links: [["/revision", "Revision library"], ...tools.slice(1, 8)] },
-  { title: "Subjects", links: SUBJECT_LIST.map((s) => ["/revision/" + s.id, s.name]) },
+  { title: "A-Level subjects and topics", links: SUBJECT_LIST.map((s) => ["/revision/" + s.id, s.name]) },
   {
     title: "Mobic AI",
     links: [

@@ -537,7 +537,7 @@ html[data-motion="reduce"] :is(.match-deal, .blitz-lobby section > div > div) { 
 
 /* The public directory also works before hydration and without scripts. */
 @media (scripting: none) {
-  .site-page > header button, .opening {
+  .site-page > header button {
     display: none;
   }
 }
@@ -752,40 +752,6 @@ html[data-theme="contrast"] :is(.site-page, .directory) {
 }
 .directory details a {
   padding-left: 1rem;
-}
-@media (scripting: enabled) {
-  body:has(.opening) {
-    overflow: hidden;
-  }
-  .opening {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    background: var(--m-canvas, #101522);
-  }
-  html:is([data-theme="light"], [data-theme="warm"]) .opening {
-    background: #fafbfd;
-    color: #152039;
-  }
-}
-/* A blocked app bundle should never trap a reader on the splash screen. */
-@media (scripting: enabled) {
-  body:has(.opening) {
-    animation: allow-reading 0s 5s forwards;
-  }
-  .opening {
-    animation: end-opening 0s 5s forwards;
-  }
-}
-@keyframes allow-reading {
-  to {
-    overflow: auto;
-  }
-}
-@keyframes end-opening {
-  to {
-    visibility: hidden;
-  }
 }
 @media (scripting: none) {
   .site-page form {
