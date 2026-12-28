@@ -4,28 +4,35 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createClient } from "@libsql/client";
-import { aiQuota, reserve, readAIRequest } from "../lib/aiQuota";
+import { connect, reserve, readAIRequest } from "../lib/aiQuota";
 
 test("shared rolling quota, concurrent writers, expiry and IP isolation", async () => {
   const dir = mkdtempSync(join(tmpdir(), "quota-"));
   const url = "file:" + join(dir, "test.db");
   process.env.TURSO_DATABASE_URL = url;
   delete process.env.VERCEL;
-  const a = createClient({ url });
+  const a = await connect();
   const b = createClient({ url });
   try {
-    assert.equal(await aiQuota(new Request("http://localhost")), 0);
     const take = (count: number, now: number) => Promise.all(
-      Array.from({ length: count }, (_, i) => reserve(i % 2 ? a : b, "one", now)));
-    assert.deepEqual(await take(13, 0), [...Array(12).fill(0), 60]);
-    assert.deepEqual(await take(4, 60), [0, 0, 0, 3540]);
-    assert.equal(await reserve(b, "two", 60), 0);
-    assert.equal(await reserve(a, "one", 3600), 0);
-    for (let hour = 0; hour < 8; hour++)
-      for (let i = 0; i < 10; i++)
-        assert.equal(await reserve(a, "daily", hour * 3600), 0);
-    assert.equal(await reserve(b, "daily", 28800), 57600);
-    assert.equal(await reserve(a, "daily", 86400), 0);
+      Array.from({ length: count }, (_, i) => reserve(i % 2 ? a : b, "one", "school", now)));
+    assert.deepEqual((await take(13, 0)).sort((x, y) => x - y), [...Array(12).fill(0), 60]);
+    for (let i = 1; i < 10; i++) assert.deepEqual(await take(12, i * 60), Array(12).fill(0));
+    assert.equal(await reserve(b, "one", "school", 600), 3000);
+    assert.equal(await reserve(a, "one", "other", 600), 3000);
+    assert.equal(await reserve(b, "two", "school", 600), 0);
+    assert.equal(await reserve(a, "one", "school", 3600), 0);
+
+    // 100 students can each submit six answers in the same minute.
+    for (let i = 0; i < 600; i++)
+      assert.equal(await reserve(a, "student-" + (i % 100), "school", 7200), 0);
+    assert.equal(await reserve(b, "new", "school", 7200), 60);
+    assert.equal(await reserve(a, "new", "other", 7200), 0);
+    assert.equal(await reserve(b, "new", "school", 7260), 0);
+    for (let i = 0; i < 600; i++)
+      assert.equal(await reserve(a, "daily", "home", i * 60), 0);
+    assert.equal(await reserve(b, "daily", "home", 36000), 50400);
+    assert.equal(await reserve(a, "daily", "home", 86400), 0);
   } finally {
     a.close();
     b.close();

@@ -15,6 +15,7 @@
   "dependencies": {
     "@google/genai": "^1.20.0",
     "@libsql/client": "^0.18.0",
+    "botid": "1.5.17",
     "chess.js": "^1.1.0",
     "katex": "^0.16.11",
     "next": "^15.1.0",

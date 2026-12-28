@@ -646,6 +646,7 @@ export async function POST(req: Request) {
   if (imgs === null) return fail("BAD_REQUEST", "Use up to four valid, compressed photos.", 413);
 
   const retryIn = await aiQuota(req);
+  if (retryIn === "bot") return fail("BAD_REQUEST", "Browser verification failed. Refresh Mobic and try again.", 403);
   if (retryIn === null) return fail("SERVER_ERROR", "AI is temporarily unavailable. Try again shortly.", 503, 60);
   if (retryIn > 0) return fail("RATE_LIMITED", "AI request limit reached. Please try again later.", 429, retryIn);
 
