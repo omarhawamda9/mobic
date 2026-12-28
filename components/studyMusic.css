@@ -41,7 +41,8 @@ label.study-row { margin-bottom: 8px; font-size: 12px; }
   display: block;
   width: 38px;
   height: 38px;
-  background: url('/study-covers.webp') 0 0 / 300% 300%;
+  flex: none;
+  overflow: hidden;
   border-radius: 8px;
 }
 .study-mini {

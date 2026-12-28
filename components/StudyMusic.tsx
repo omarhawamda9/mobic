@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { renderStudy, tracks } from "./studyAudio";
+import { durationLabel, renderStudy, tracks } from "./studyAudio";
 import "./studyMusic.css";
 
 const icons = {
@@ -16,8 +16,24 @@ function Icon({ name }: { name: keyof typeof icons }) {
       strokeLinecap="round" strokeLinejoin="round" fill={name === "next" || name === "play" ? "currentColor" : "none"} />
   </svg>;
 }
+// Small two-colour glyphs shared by the bank and floating player.
+const covers = [
+  ["#272556", "#ffdb89", <path d="M24 7a13 13 0 1 0 10 20A14 14 0 0 1 24 7ZM30 8l1.5 4.5L36 14l-4.5 1.5L30 20l-1.5-4.5L24 14l4.5-1.5Z"/>],
+  ["#c5ebd8", "#125649", <path d="M17 5 8 19h4L5 29h10v6h4v-6h9l-7-10h4Zm10 8-3 5 7 10h-4l3 4h7l-6-10h3Z"/>],
+  ["#fbe2bc", "#994125", <path d="M6 10q7-2 13 2v20q-6-4-13-2Zm28 0q-7-2-13 2v20q6-4 13-2Z"/>],
+  ["#cce6ff", "#2359ab", <path d="M12 7 8 16m15-9-4 9m15-9-4 9M12 23l-4 9m15-9-4 9m15-9-4 9" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>],
+  ["#462451", "#ffb6d4", <path fillRule="evenodd" d="M20 5a15 15 0 1 0 0 30 15 15 0 1 0 0-30Zm0 9a6 6 0 1 0 0 12 6 6 0 1 0 0-12Zm0 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4Z"/>],
+  ["#ffca91", "#963e20", <path d="M4 22Q14 5 24 13L36 23Q22 16 4 27Zm0 8Q20 20 36 26v5H4Z"/>],
+  ["#70282f", "#ffac60", <path d="M19 4c3 11-11 13-10 22q1 7 9 9-5-6 3-13 6 7 2 13 14-5 6-23l-3 6Q26 9 19 4Z"/>],
+  ["#ddd6ff", "#543695", <path d="M13 11 31 7v20a5 5 0 1 1-3-4.6V14l-12 2.7V30a5 5 0 1 1-3-4.6Z"/>],
+  ["#125166", "#ffe69d", <><path d="M9 21a11 11 0 0 1 22 0Z"/><path d="M6 26h28M12 31h16" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/></>],
+] as const;
+
 function Cover({ index }: { index: number }) {
-  return <span className="study-cover" aria-hidden style={{ backgroundPosition: (index%3)*50+"% "+Math.floor(index/3)*50+"%" }} />;
+  const [background, color, glyph] = covers[index];
+  return <span className="study-cover" aria-hidden style={{ background, color }}>
+    <svg width="38" height="38" viewBox="0 0 40 40" fill="currentColor">{glyph}</svg>
+  </span>;
 }
 
 type Session = { ctx: AudioContext; gain: GainNode; source: AudioBufferSourceNode; start: number };
@@ -160,7 +176,7 @@ export default function StudyMusic() {
             aria-label={(active && playing ? "Pause " : "Play ")+name}
             onClick={()=>{ if (active) { void toggle(); bank.current?.close(); } else void play(index); }}>
             <Cover index={index} />
-            <span>{name}<small>{style}</small></span>
+            <span>{name}<small>{style} · {durationLabel(index)}</small></span>
             <Icon name={active && playing ? "pause" : "play"} />
           </button>;
         })}
