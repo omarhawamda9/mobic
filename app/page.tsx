@@ -24,7 +24,7 @@ import { needsSupport, supportMessage } from "@/lib/studentSupport";
 import PaperAnswer from "@/components/PaperAnswer";
 import { compressImage, MAX_IMAGES } from "@/lib/photos";
 import ExamDiagram from "@/components/ExamDiagram";
-import { Overview, Samples } from "@/components/site/PublicPage";
+import { Overview } from "@/components/site/PublicPage";
 import ChatHistory from "@/components/ChatHistory";
 import InstallApp, { OfflineNotice } from "@/components/InstallApp";
 import rehypeKatex from "rehype-katex";
@@ -3418,7 +3418,7 @@ function StudyApp() {
                   }}
                 />
               </div>
-              <div className="home-directory print:hidden"><Samples /><Footer /></div>
+              <div className="home-directory print:hidden"><Footer /></div>
             </div>
           )}
 
